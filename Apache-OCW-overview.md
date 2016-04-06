@@ -42,3 +42,5 @@ The data object might be too limited for the intended uses of ECT, as it is cons
 The idea of separating processors that produce new datasets from processors that merely calculate different metrics is a good one. There are quite a few metrics implemented that we would need to have. From this point of view, it makes sense to put some effort in getting the OCW to run, even if in a standalone environment, in order to be able to run it and get inspiration with respect to how different metrics are implemented there.
 
 In general, OCW seems a lot like what we want to accomplish with ECT. If the Dataset implementation could handle out of memory datasets and we were fine with using a rigid 3D lat/lon/time dataset object, it could even make sense to just fork the project and continue from where they are now. Otherwise, this project makes me slightly cautious. It has taken them two years to create something that is simpler than what we have in mind and does less.
+
+EDIT: OK, it's not that scary actually, there's really not much code in the whole OCW. I assume Open Source projects can take time to grow.
