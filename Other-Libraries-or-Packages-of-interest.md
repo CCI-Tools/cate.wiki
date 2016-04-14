@@ -24,3 +24,9 @@ print(sum2d(a))
 ```
 
 See also [this](http://stephanhoyer.com/2015/04/09/numba-vs-cython-how-to-choose/) article on using Cython vs Numba for speeding up one's code.
+
+## Pyresample
+
+[Pyresample](https://pyresample.readthedocs.org/en/latest/index.html) is a Python package for resampling (reprojection) of earth observing satellite data. Pyresample handles both resampling of gridded data (e.g. geostationary satellites) and swath data (polar orbiting satellites). Pyresample can use multiple processor cores for resampling. Pyresample supports masked arrays.
+
+This can either be used explicitly or just for inspiration. The reason to use this would be to enable us to do correct regridding of geospatial data that takes into account that a lat/lon grid is projected on a sphere as opposed to approximating it to Euclidian space.
