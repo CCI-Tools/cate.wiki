@@ -7,6 +7,7 @@ An investigation how xarray can handle access to large number of file.
 * tested with  
   * 1 year of daily SST (366 files)
   * 10 years of monthly Aerosol (117 files
+* for a very large number of files see [open_mfdataset too many files #463](https://github.com/pydata/xarray/issues/463)
 
 ---
 # AEROSOL: "*-ESACCI-L3C_AEROSOL-AER_PRODUCTS-AATSR-ENVISAT-ADV_MOTNHLY-v2.30.nc"
