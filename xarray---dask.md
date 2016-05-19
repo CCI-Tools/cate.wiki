@@ -44,18 +44,23 @@ An investigation how xarray can handle access to large number of file.
     dimensions:  {'lat': 3600, 'lon': 7200, 'bnds': 2, 'time': 366}
     ===================================================
 ---
-* without the usage of dask 10 files leads to a memory usage above 15 GB !!!
-* so no comparison with a year worth of data :-(
-* on disk size of 1 year: 6.6 GB
+
+* without the usage of dask 10 files leads to a memory usage above **15 GB**
+* so no comparison with a year worth of data
+* on disk size of 1 year is 6.6 GB
+
 ---
 # time series / subsets
-* this xarray dataset can easily be used to create time series or space-time based subsets
+
+* this xarray dataset can be used to create time series or space-time based subsets
 
 ### time series (lat point / lon point)
-TIME for time_series:  0:00:00.575770
-TIME for ts_load     :  0:00:09.502877
+
+    TIME for time_series:  0:00:00.575770
+    TIME for ts_load     :  0:00:09.502877
 
 ### subset (lat slice / lon slice / time slice)
-TIME for subset      :  0:00:00.015677
-TIME for subset load :  0:00:00.187682
-dimensions of subset:  {'lat': 300, 'lon': 300, 'bnds': 2, 'time': 0}
+
+    TIME for subset      :  0:00:00.015677
+    TIME for subset load :  0:00:00.187682
+    dimensions of subset:  {'lat': 300, 'lon': 300, 'bnds': 2, 'time': 0}
