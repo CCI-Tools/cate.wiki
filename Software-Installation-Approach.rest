@@ -6,7 +6,7 @@ For the Python API only, we distribute ect-core to conda / pip(?) host so that u
 
     $ pip install ect-core  
 
-or 
+or::
 
     $ conda install ect-core  
    
@@ -34,6 +34,6 @@ Setup resources, for each platform:
 2. Create Electron resources 
    1. use a web packager like *webpack*, https://github.com/webpack/webpack (recommended by most JS developers)
    2. use the electron packager https://github.com/electron-userland/electron-packager
-      Other options:
-      * Use a Docker container, https://www.docker.com/
-      * For Windows, use NullSoft Install System, http://nsis.sourceforge.net/Main_Page
+      Other options include:
+      * Using a Docker container, https://www.docker.com/
+      * For Windows, we could use NullSoft Install System, http://nsis.sourceforge.net/Main_Page
