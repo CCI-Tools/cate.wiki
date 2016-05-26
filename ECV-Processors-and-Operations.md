@@ -6,11 +6,11 @@ When we currently say "processor", I can imagine at least three "API layers" to 
  * https://senbox.atlassian.net/wiki/display/SNAP/Sub-Systems+and+their+Extension+Points
  * http://step.esa.int/docs/v2.0/apidoc/engine/org/esa/snap/core/gpf/Operator.html
 
-If you agree, these three layers could serve also as an implementation guideline. If we want to add a new "processor" functionality to the ECT, we create a new Python module and
+These three layers could serve also as an implementation guideline. If we want to add a new "processor" functionality to the ECT, we create a new Python module and
 
 1. write one or more functions (with extensive API documentation and unit tests)
 2. write and expose a mixin class with the methods added to the ECT's CDM
 3. write and expose a processor class that describes its inputs and outputs and makes calls to the functions or methods
 
-Our own processor modules and also thrird party modules can "expose" their classes to ECT core via named plugin entry points "ect_cdm_mixin" and "ect_processor". See https://pythonhosted.org/setuptools/pkg_resources.html#entry-points. We do this in many other Python projects as well.
+Our own processor modules and also third party modules can "expose" their classes to ECT core via named plugin entry points "ect_cdm_mixin" and "ect_processor". See https://pythonhosted.org/setuptools/pkg_resources.html#entry-points. We do this in many other Python projects as well.
 
