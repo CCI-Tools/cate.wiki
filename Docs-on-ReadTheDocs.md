@@ -9,7 +9,7 @@ Using this allows for another RTD beta feature `conda`. See
 * http://read-the-docs.readthedocs.io/en/latest/conda.html
 * https://github.com/rtfd/readthedocs.org/issues/857
 
-Following the docs, I created a new conda environment, see
+Following the docs, I created a new conda environment on Ubuntu (RDT uses 64bit Linux servers), see
 
 * http://conda.pydata.org/docs/using/envs.html
 
