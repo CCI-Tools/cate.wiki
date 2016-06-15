@@ -33,7 +33,7 @@ Read, accept, and adhere to [PEP-8](https://www.python.org/dev/peps/pep-0008/).
 
 ## Private components and properties
 
-* According to PEP-8, we use a leading underscore to make components private.
+* According to PEP-8, we use a trailing underscore to make components private.
 * In most cases, class instance variables should be private. Use the `@property` annotation on a getter method to export them in a controlled way. Think twice if you want write access.   
 
 ## Docstrings
