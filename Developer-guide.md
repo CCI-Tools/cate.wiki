@@ -22,7 +22,33 @@ Don't use any platform-specific features of Python!
 
 ## Code style
 
-Read, accept, and adhere to [PEP-8](https://www.python.org/dev/peps/pep-0008/). No discussion needed.
+Read, accept, and adhere to [PEP-8](https://www.python.org/dev/peps/pep-0008/). 
+
+## Spaces or tabs, etc
+
+* According to PEP-8, we use 4 spaces for indention. 
+* Lines shall be no longer than 120 characters.
+* Put a 2-line space between global classes, functions, variable declarations. Put a 1-line space between class methods.
+
+## Private elements and properties
+
+* According to PEP-8, we use a trailing underscore to make components private.
+* In most cases, class instance variables should be private. Use the `@property` annotation on a getter method to export them in a controlled way. Think twice if you want write access.   
+
+## Docstrings
+
+* Use double quotes for docstrings `"""`.
+* Use single docstrings `"""bla bla bla."""` if you have no docstring attributes and if the text fits into one line. Otherwise, add a line break after the opening `"""` and before the closing `"""`. 
+* Use the Sphinx-style docstring attributes, e.g. `:param <name>:`, `:return:`, etc and references, e.g. `:py:class:\`<class>\`` or `:py:meth:\`<method>\`` etc.   **(This is TBC!)**
+* Use the Sphinx `#:` syntax to document variables.
+
+* All modules must have a docstring that explains the modules intend, content, usage, and requirements that lead to its design.
+* All public (API) classes must have a docstring that explains a class' (single!) purpose and its constructor parameters passed to the `__init__` method.
+* All public (API) functions or methods must have a docstring that explains a function's or method's (single!) behaviour, parameter values + types and return value + type (if any).
+* All public (API) variables must have a docstring that explains a variable's purpose, value and type.
+
+See also [PEP-257](https://www.python.org/dev/peps/pep-0257/) and [PEP-258](https://www.python.org/dev/peps/pep-0258/). 
+
 
 ## Type annotations
 
