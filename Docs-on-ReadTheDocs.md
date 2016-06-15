@@ -32,5 +32,9 @@ In the `readthedocs.yml` file, I then only have:
 
 If I don't remove `h5netcdf` from `environment.yml` the build will fail, because the latter can obviously not be told to use a specific channel (TBC!).
 
+Here is the documentation link:
+
+* http://ect-core.readthedocs.io/en/latest/
+
 
 -- Norman
