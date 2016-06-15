@@ -3,9 +3,7 @@
 ## Testing
 
 * We target at 100% code coverage.
-* We use `pytest` for testing, to run test with coverage type
-
-    $ py.test --cov=ect test
+* We use `pytest` for testing, to run test with coverage type `py.test --cov=ect test`
 
 ## Git
 
@@ -21,7 +19,7 @@
 
 ## TODO comments
 
-Try to avoid TODO comments on master branch, feel free to use them on your personal branches. If you need one, use following format
+Try to avoid TODO comments on `master`, feel free to use them on your personal branches. If you need one, use following format
 
     # todo (nf, 20160613) - bla bla bla
 
