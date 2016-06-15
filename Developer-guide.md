@@ -39,7 +39,7 @@ Read, accept, and adhere to [PEP-8](https://www.python.org/dev/peps/pep-0008/).
 
 * Use double quotes for docstrings `"""`.
 * Use single docstrings `"""bla bla bla."""` if you have no docstring attributes and if the text fits into one line. Otherwise, add a line break after the opening `"""` and before the closing `"""`. 
-* Use the Sphinx-style docstring attributes, e.g. `:param <name>:`, `:return:`, etc and references, e.g. `:py:class:\`<name>\`` or `:py:meth:\`<name>\`` etc.   **(This is TBC!)**
+* Use the Sphinx-style docstring attributes, e.g. `:param <name>:`, `:return:`, etc and references, e.g. `:py:class:\`<name>\`` or `:py:meth:\`<name>\`` etc.   **(This is TBC, there is an alternative for Sphinx that is nicer for IPython, see [numpydoc](https://pypi.python.org/pypi/numpydoc))**
 * Use the Sphinx `#:` syntax to document variables.
 
 * All modules must have a docstring that explains a module's intend, content, usage, and requirements that lead to its design.
