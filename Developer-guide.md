@@ -30,7 +30,7 @@ Read, accept, and adhere to [PEP-8](https://www.python.org/dev/peps/pep-0008/).
 * Lines shall be no longer than 120 characters.
 * Put a 2-line space between global classes, functions, variable declarations. Put a 1-line space between class methods.
 
-## Private elements and properties
+## Private components and properties
 
 * According to PEP-8, we use a leading underscore to make components private.
 * In most cases, class instance variables should be private. Use the `@property` annotation on a getter method to export them in a controlled way. Think twice if you want write access.   
