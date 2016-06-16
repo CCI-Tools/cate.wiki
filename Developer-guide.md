@@ -23,7 +23,7 @@ Don't use any platform-specific features of Python!
 
 ## Code style
 
-Read, accept, and adhere to [PEP-8](https://www.python.org/dev/peps/pep-0008/). 
+Like most Python projects, we try to adhere to [PEP-8](https://www.python.org/dev/peps/pep-0008/) (Style Guide for Python Code) and [PEP-257](https://www.python.org/dev/peps/pep-0257/) (Docstring Conventions) with any modifications documented here. Be sure to read those documents if you intend to contribute code to ECT.
 
 ## Spaces or tabs, etc
 
