@@ -5,6 +5,7 @@ When we currently say "processor", I can imagine at least three "API layers" to 
 * ECT Processor (also "Operation"): The actual processor/operation implementations adhere to a common ECT Operation interface. They "know" about their parameter types, value ranges as well as their inputs and outputs. They can act as nodes in an acyclic processing graph. Users may create such graphs using JSON/XML files or using a graph builder tool (not in this version!). Processors are plugable software components that are registered in the ECT's global processor registry. When a processor is invoked (as part of a graph, a workflow, a command-line call, as an action from the desktop GUI), they make use of the corresponding low level ECT API Function or the (new) CDM mixin methods. The ECT frontend can dynamically create processor GUIs from the selected processor's input output descriptions. As an advanced example, you may look at  the GPF (graph processing framework) and Operator interface in the SNAP toolbox:
  * https://senbox.atlassian.net/wiki/display/SNAP/Sub-Systems+and+their+Extension+Points
  * http://step.esa.int/docs/v2.0/apidoc/engine/org/esa/snap/core/gpf/Operator.html
+
 It has currently gained even more attention due to its integration as a QGIS processing provider in the DHI GRAS software:
  * https://github.com/DHI-GRAS/processing_gpf
 
