@@ -59,8 +59,8 @@ Use type annotations when it makes sense. It makes sense, when it helps the IDE 
 
 Feel free to use TODO comments in the code on your personal branches, but avoid them on `master`. If you need one, use following format
 
-    # todo (forman, 20160613) - bla bla bla
+    # TODO (forman, 20160613) - bla bla bla
 
 Ideally, TODO comments are backed by a GitHub issue providing more background info
 
-    # todo (forman, 20160613) - bla bla bla, see https://github.com/CCI-Tools/ect-core/issues/39
+    # TODO (forman, 20160613) - bla bla bla, see https://github.com/CCI-Tools/ect-core/issues/39
