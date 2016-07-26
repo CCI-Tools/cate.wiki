@@ -19,3 +19,10 @@ There could be default values in operations. But this again does not really solv
 
 -- Jānis
 
+Note it is not ` --input1 SOME_DATASET` but `input1=SOME_DATASET` instead. I proposed `--output NAME=FILE` or `-o NAME=FILE` to explicitly provide a FILE sink for the output named `NAME`. `NAME` must of course not necessarily be a `Dataset`.
+
+What about `out_dir=...  -o output1=$out_dir/fig1.png  -o output2=$out_dir/fig2.png` to shorten things? We can also register *data_writers* so we have a mapping from format name, file extension, or data type to a function `write_data(data, file)` to make it more convenient for users.
+
+Note that you could also combine the analysis in a Python function `correlation_analysis` that would take two datasets and pairs of variables plus a few options as inputs and just the output directory as output. Use case 9 is generic enough to live in its own function!
+
+-- Norman
