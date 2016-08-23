@@ -7,15 +7,15 @@ From thinking about how we let users perform the [use case #9 workflow](http://e
 
 ### 1. 
 
-   ect ds list --pattern aero
-   ect sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
-   ect ds list --pattern cloud
-   ect sync CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007
+    ect ds list --pattern aero
+    ect sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
+    ect ds list --pattern cloud
+    ect sync CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007
 
 Here, we had the idea of creating _named datasets_ in the current _workspace_ by providing a target name and an operation with arguments, e.g.:
 
-   ect set aero2007 extract AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
-   ect set cloud2007 CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007
+    ect set aero2007 extract AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
+    ect set cloud2007 CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007
 
 
 ### 2. 
