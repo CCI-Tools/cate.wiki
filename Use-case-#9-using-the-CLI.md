@@ -38,11 +38,11 @@ will print help and list all parameters of operation 'ect.ops.coregister'.
 
 according what has bee discussed on page [Reading and writing datasets with the CLI](https://github.com/CCI-Tools/ect-core/wiki/Reading-and-writing-datasets-with-the-CLI). When taking into account the suggestion made in point 1., we could write
 
-    ect run ect.ops.geom_adjust master=aero2007 slave=cloud2007 method=nearest
+    ect run ect.ops.coregister master=aero2007 slave=cloud2007 method=nearest
 
 Following more consequently the suggestion made in point 1., we could also write:
 
-    ect set cloud2007ga ect.ops.geom_adjust master=aero2007 slave=cloud2007 method=nearest
+    ect set cloud2007ga ect.ops.coregister master=aero2007 slave=cloud2007 method=nearest
 
 which doesn't write any data but remembers how to compute cloud2007ga when required. This concept could be extended to derive a workflow JSON at any time from current variable assignments made by the `ect set` command.
 
