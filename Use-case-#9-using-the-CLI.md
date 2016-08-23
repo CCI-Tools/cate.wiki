@@ -27,4 +27,6 @@ will print help and list all parameters of operation 'ect.ops.geom_adjust'.
 
 4. `ect run ect.ops.geom_adjust ds1=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY,2007 ds2=CLOUD_L3S_MERGED_PHASE1_V1.0,2007 param1=value1 param2=value2 ...` 
 
-according what has bee discussed on page 
+according what has bee discussed on page [Reading and writing datasets with the CLI] 
+
+bbbb       <https://github.com/CCI-Tools/ect-core/wiki/Reading-and-writing-datasets-with-the-CLI>
