@@ -7,20 +7,20 @@ From thinking about how we let users perform the [use case #9 workflow](http://e
 
 ### 1. 
 
-   `ect ds list --pattern aero` 
-   `ect sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007`
-   `ect ds list --pattern cloud` 
-   `ect sync CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007`
+   ect ds list --pattern aero
+   ect sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
+   ect ds list --pattern cloud
+   ect sync CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007
 
 Here, we had the idea of creating _named datasets_ in the current _workspace_ by providing a target name and an operation with arguments, e.g.:
 
-   `ect set aero2007 extract AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007`
-   `ect set cloud2007 CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007`
+   ect set aero2007 extract AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
+   ect set cloud2007 CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007
 
 
 ### 2. 
 
-    `ect op list --tag geom` 
+    ect op list --tag geom
 
 will list all commands that have a tag that matches '*geom*'.
 
@@ -28,21 +28,21 @@ Here, we recognised that we need to equip operations with tags (in the API) that
 
 ### 3. 
 
-    `ect op help ect.ops.coregister` 
+    ect op help ect.ops.coregister
 
 will print help and list all parameters of operation 'ect.ops.coregister'.
 
 ### 4. 
 
-    `ect run ect.ops.coregister master=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY,2007 slave=CLOUD_L3S_MERGED_PHASE1_V1.0,2007 method=nearest` 
+    ect run ect.ops.coregister master=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY,2007 slave=CLOUD_L3S_MERGED_PHASE1_V1.0,2007 method=nearest
 
 according what has bee discussed on page [Reading and writing datasets with the CLI](https://github.com/CCI-Tools/ect-core/wiki/Reading-and-writing-datasets-with-the-CLI). When taking into account the suggestion made in point 1., we could write
 
-    `ect run ect.ops.geom_adjust master=aero2007 slave=cloud2007 method=nearest`
+    ect run ect.ops.geom_adjust master=aero2007 slave=cloud2007 method=nearest
 
 Following more consequently the suggestion made in point 1., we could also write:
 
-    `ect set cloud2007ga ect.ops.geom_adjust master=aero2007 slave=cloud2007 method=nearest` 
+    ect set cloud2007ga ect.ops.geom_adjust master=aero2007 slave=cloud2007 method=nearest
 
 which doesn't write any data but remembers how to compute cloud2007ga when required. This concept could be extended to derive a workflow JSON at any time from current variable assignments made by the `ect set` command.
 
