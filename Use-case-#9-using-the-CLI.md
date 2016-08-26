@@ -18,7 +18,7 @@ Here, we had the idea of creating _named datasets_ in the current _workspace_ by
     ect set cloud2007 extract name=CLOUD_L3S_MERGED_PHASE1_V1.0 time_range=2007
 
 
-### 2. 
+### 2. Co-Registration
 
     ect op list --tag geom
 
@@ -32,7 +32,7 @@ Here, we recognised that we need to equip operations with tags (in the API) that
 
 will print help and list all parameters of operation 'ect.ops.coregister'.
 
-### 4. Co-Registration
+### 4.
 
     ect run ect.ops.coregister master=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY,2007 slave=CLOUD_L3S_MERGED_PHASE1_V1.0,2007 method=nearest
 
