@@ -68,6 +68,13 @@ n.a.
 
 Here no difference between the two ways, because a file is written immediately.
 
+    ect set timeseries_graph ect.ops.timeseries aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true
+    ect write timeseries_graph file=ts.png
+
+This would be an alternative way to get to the same result. Or with a bit different syntax:
+
+    ect run image_writer timeseries_graph file=ts.png
+
 ### 18. to 22.
 
     ect op list --tag compare
