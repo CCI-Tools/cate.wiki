@@ -61,25 +61,25 @@ according to 2. to 4.
 ### 13.
 n.a.
 
-### 14. to 17.
+### 14. to 17. Time Series Plot
     ect op list --tag visual
-    ect op help ect.ops.timeseries
-    ect run ect.ops.timeseries aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true file=ts.png
+    ect op help ect.ops.timeseriesplot
+    ect run ect.ops.timeseriesplot aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true file=ts.png
 
 Here no difference between the two ways, because a file is written immediately.
 
-    ect set timeseries_graph ect.ops.timeseries aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true
-    ect write timeseries_graph file=ts.png
+    ect set tsplot ect.ops.timeseriesplot aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true
+    ect write ts_plot file=ts.png
 
 This would be an alternative way to get to the same result. Or with a bit different syntax:
 
-    ect run image_writer timeseries_graph file=ts.png
+    ect run image_writer ts_plot file=ts.png
 
 ### 18. to 22.
 
     ect op list --tag compare
     ect op help ect.ops.pearson
-    ect run ect.ops.pearson aero2007 cloud2007 mode=scatterplot file=pearson.png
+    ect run ect.ops.pearson aero2007 cloud2007ga mode=scatterplot file=pearson.png
 
 See 14. to 17.
 
@@ -88,7 +88,7 @@ See 14. to 17.
     ect op list --tag filter
     ect op help ect.ops.spatial_filter
     ect set aero2007_sub ect.ops.spatial_filter aero2007 region=POLYGON((......))
-    ect set cloud2007_sub ect.ops.spatial_filter cloud2007 region=POLYGON((......))
+    ect set cloud2007_sub ect.ops.spatial_filter cloud2007ga region=POLYGON((......))
 
 See 2. to 4.
 
@@ -96,7 +96,7 @@ See 2. to 4.
 
     ect op list --tag animation
     ect op help ect.ops.animated_map
-    ect run ect.ops.animated_map aero2007 cloud2007 mode=multiple file=animation.gif
+    ect run ect.ops.animated_map aero2007 cloud2007ga mode=multiple file=animation.gif
 
 See 14. to 17.
 
@@ -104,4 +104,15 @@ See 14. to 17.
 
     ect run ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map stat_file=correlation_statistics.txt map_file=grid_correlation.png
 
-See 14. to 17.
+Here the alternative pattern would be:
+
+    ect set correlation ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map
+    ect write correlation.map file=grid_correlation.png
+    ect write correlation.stat file=correlation_statistics.txt
+
+It has to be seen if the specification of an attribute on the `correlation` object is really required or
+if the output type can be inferred from the file type:
+
+    ect write correlation file=grid_correlation.png
+    ect write correlation file=correlation_statistics.txt
+
