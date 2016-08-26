@@ -61,3 +61,40 @@ according to 2. to 4.
 ### 13.
 n.a.
 
+### 14. to 17.
+    ect op list --tag visual
+    ect op help ect.ops.timeseries
+    ect run ect.ops.timeseries aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true file=ts.png
+
+Here no difference between the two ways, because a file is written immediately.
+
+### 18. to 22.
+
+    ect op list --tag compare
+    ect op help ect.ops.pearson
+    ect run ect.ops.pearson aero2007 cloud2007 mode=scatterplot file=pearson.png
+
+See 14. to 17.
+
+### 23. to 27.
+
+    ect op list --tag filter
+    ect op help ect.ops.spatial_filter
+    ect set aero2007_sub ect.ops.spatial_filter aero2007 region=POLYGON((......))
+    ect set cloud2007_sub ect.ops.spatial_filter cloud2007 region=POLYGON((......))
+
+See 2. to 4.
+
+### 28. to 32.
+
+    ect op list --tag animation
+    ect op help ect.ops.animated_map
+    ect run ect.ops.animated_map aero2007 cloud2007 mode=multiple file=animation.gif
+
+See 14. to 17.
+
+### 33. to 37.
+
+    ect run ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map stat_file=correlation_statistics.txt map_file=grid_correlation.png
+
+See 14. to 17.
