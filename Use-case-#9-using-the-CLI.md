@@ -32,7 +32,7 @@ Here, we recognised that we need to equip operations with tags (in the API) that
 
 will print help and list all parameters of operation 'ect.ops.coregister'.
 
-### 4. 
+### 4. Co-Registration
 
     ect run ect.ops.coregister master=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY,2007 slave=CLOUD_L3S_MERGED_PHASE1_V1.0,2007 method=nearest
 
@@ -49,13 +49,13 @@ which doesn't write any data but remembers how to compute cloud2007ga when requi
 ### 5. 
 n.a.
 
-### 6. to 8. 
+### 6. to 8. Spatial Filtering
 according to 2. to 4.
 
 ### 9.
 n.a
 
-### 10. to 12. 
+### 10. to 12. Temporal Filtering 
 according to 2. to 4.
 
 ### 13.
@@ -75,7 +75,7 @@ This would be an alternative way to get to the same result. Or with a bit differ
 
     ect run image_writer ts_plot file=ts.png
 
-### 18. to 22.
+### 18. to 22. Product-Moment Correlation (Pearson)
 
     ect op list --tag compare
     ect op help ect.ops.pearson
@@ -83,7 +83,7 @@ This would be an alternative way to get to the same result. Or with a bit differ
 
 See 14. to 17.
 
-### 23. to 27.
+### 23. to 27. Spatial Filtering 
 
     ect op list --tag filter
     ect op help ect.ops.spatial_filter
@@ -92,7 +92,7 @@ See 14. to 17.
 
 See 2. to 4.
 
-### 28. to 32.
+### 28. to 32. Animated Map
 
     ect op list --tag animation
     ect op help ect.ops.animated_map
@@ -100,7 +100,7 @@ See 2. to 4.
 
 See 14. to 17.
 
-### 33. to 37.
+### 33. to 37. Product-Moment Correlation (Pearson)
 
     ect run ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map stat_file=correlation_statistics.txt map_file=grid_correlation.png
 
