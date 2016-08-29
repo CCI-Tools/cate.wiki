@@ -130,16 +130,25 @@ if the output type can be inferred from the file type:
     ect write ts_plot file=ts.png
 
 Idea: instead of having commands named `extract` and `write` commands named `load` and `save` would be a better fit:
+(Other ideas are  load + store, read + write, open + save)
 
     ect ds list --pattern aero
-    ect sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
-    ect load aero2007 name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY time_range=2007
+    ect ds sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
+    ect set aero2007 load name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY time_range=2007
     ect op list --tag geom
     ect op help ect.ops.coregister
     ect set cloud2007ga ect.ops.coregister master=aero2007 slave=cloud2007 method=nearest
     ect set tsplot ect.ops.timeseriesplot aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true
     ect save ts_plot file=ts.png
 
-Additional the `run` command could be used for executing pre-defined workflows ?!?
+The `run` command could be used for executing pre-defined workflows (from *.json files) or operators.
+
+## The CLI and the workspace
+
+The idea is to have a (temporary) workspace that is shared between the CLI and GUI.
+It would be on the CLi manipulated with 3 commands:
+* The `set` operation would add a new _element_ to the workspace. These are dataset, plots, statistics... This happens by executing an operation (in the example above: "load", "ect.ops.coregister", ..) and assigning the result to an _element_ name. If the operation produces multiple results (a dataset and a plot, e.g.) either tuple is returned (this means two names can be defined: `ect set (map,stat) ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` or the _element_ name get attributes: `ect set res ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` and `ect write res.map file=map.png`. 
+* The `remove` or `delete` operation would an _element_ from the workspace. If _elements_ are depending on such a removed _element_ they get unusable until a new _element_ fo the same type and the same name is created using the `set` operation.
+* The `ws` or `workspace` operation would list all _element_ together with their definition. Currently unusable _elements_ are marked.
 
     
