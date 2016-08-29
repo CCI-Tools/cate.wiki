@@ -146,9 +146,13 @@ The `run` command could be used for executing pre-defined workflows (from *.json
 ## The CLI and the workspace
 
 The idea is to have a (temporary) workspace that is shared between the CLI and GUI.
-It would be on the CLi manipulated with 3 commands:
-* The `set` operation would add a new _element_ to the workspace. These are dataset, plots, statistics... This happens by executing an operation (in the example above: "load", "ect.ops.coregister", ..) and assigning the result to an _element_ name. If the operation produces multiple results (a dataset and a plot, e.g.) either tuple is returned (this means two names can be defined: `ect set (map,stat) ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` or the _element_ name get attributes: `ect set res ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` and `ect write res.map file=map.png`. 
-* The `remove` or `delete` operation would an _element_ from the workspace. If _elements_ are depending on such a removed _element_ they get unusable until a new _element_ fo the same type and the same name is created using the `set` operation.
+(For the term _element_ a better term has to be found !!)
+Interaction with the workspace is possible using the following commands:
+* The `set` operation would add a new _element_ to the workspace. These are dataset, plots, statistics... This happens by executing an operation (in the example above: "load", "ect.ops.coregister", ..) and assigning the result to an _element_ name. If the operation produces multiple results (a dataset and a plot, e.g.) either a tuple is returned (this means two names can be defined: `ect set (map,stat) ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` or the _element_ name gets attributes: `ect set res ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` and `ect write res.map file=map.png`. 
+* The `remove`, `delete` or `close` operation would remove an _element_ from the workspace. If _elements_ are depending on such a removed _element_ they get unusable until a new _element_ of the same type and the same name is created using the `set` operation.
 * The `ws` or `workspace` operation would list all _element_ together with their definition. Currently unusable _elements_ are marked.
+* The `save` operation write the content of an _element_ to a file. For this either the `to_format_X` of the _element_ is invoked or a registered `Writer` is taken from a registry.
+
+In the GUI all _elements_ are listed and can be used for operations. This includes the operations mentioned above plus visualization operations.
 
     
