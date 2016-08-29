@@ -141,7 +141,7 @@ Idea: instead of having commands named `extract` and `write` commands named `loa
     ect set tsplot ect.ops.timeseriesplot aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true
     ect save ts_plot file=ts.png
 
-The `run` command could be used for executing pre-defined workflows (from *.json files) or operators.
+The `run` command could be used for executing pre-defined workflows (from *.json files) or operators. It would not alter the state of the current workspace.
 
 ## The CLI and the workspace
 
