@@ -4,6 +4,8 @@ From thinking about how we let users perform the [use case #9 workflow](http://e
   This way users can switch between CLI and GUI and use the same input and intermediate and output datasets as they would 
   be persisted in the file system.
 
+A summary of all used command can be found at the bottom of the page.
+
 
 ### 1. 
 
@@ -116,3 +118,28 @@ if the output type can be inferred from the file type:
     ect write correlation file=grid_correlation.png
     ect write correlation file=correlation_statistics.txt
 
+## Summary of commands
+
+    ect ds list --pattern aero
+    ect sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
+    ect set aero2007 extract name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY time_range=2007
+    ect op list --tag geom
+    ect op help ect.ops.coregister
+    ect set cloud2007ga ect.ops.coregister master=aero2007 slave=cloud2007 method=nearest
+    ect set tsplot ect.ops.timeseriesplot aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true
+    ect write ts_plot file=ts.png
+
+Idea: instead of having commands named `extract` and `write` commands named `load` and `save` would be a better fit:
+
+    ect ds list --pattern aero
+    ect sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
+    ect load aero2007 name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY time_range=2007
+    ect op list --tag geom
+    ect op help ect.ops.coregister
+    ect set cloud2007ga ect.ops.coregister master=aero2007 slave=cloud2007 method=nearest
+    ect set tsplot ect.ops.timeseriesplot aero2007 cloud2007 lat=13 lon=42 all_in_one_graph=true
+    ect save ts_plot file=ts.png
+
+Additional the `run` command could be used for executing pre-defined workflows ?!?
+
+    
