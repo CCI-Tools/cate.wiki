@@ -16,4 +16,4 @@ Logging                                Yes, but... [3]_     Yes, but... [3]_    
 
 .. [2] Users must start the REPL (IPython, Python) interpreter first. They must still know the ECT API. Importing ECT libs may be implicit. 
 
-.. [3] Behaviour must be programmed. API functions must support the feature. Users must know, how to use the API correctly.
+.. [3] Behavior must be programmed. API functions must support the feature. Users must know, how to use the API correctly.
