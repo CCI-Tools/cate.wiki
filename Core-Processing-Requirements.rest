@@ -1,17 +1,13 @@
-=============================== ==================== ==================== ==================== ====================
-Requirement/Application         API Script           API REPL             CLI                  GUI
-=============================== ==================== ==================== ==================== ====================
-Get help for individual         Yes, but...          Yes                  Yes                  Yes 
-ECT operation or workflow	
-Call an individual ECT          Yes                  No                   Yes                  Yes
-operation or workflow	        
-Parameterise individual         Yes                  No                   Yes                  Yes
-operation calls                 
-Call ECT from OS shell scripts	Yes, but...          No                   Yes                  Yes
-Batch processing	        Yes                  Yes, but...          Yes                  Yes, but...
-Service implementation	        Yes                  No                   Yes                  No
-Progress observation and        Yes, but...          Yes, but...          Yes                  Yes
-cancellation
-Logging                         Yes, but...          Yes, but...          Yes                  Yes
-=============================== ==================== ==================== ==================== ====================
-
+====================================== ==================== ==================== ==================== ====================
+Requirement/Application                API Script           API REPL             CLI                  GUI
+====================================== ==================== ==================== ==================== ====================
+Get help for operation or workflow     Yes, but...          Yes                  Yes                  Yes 
+Call operation or workflow             Yes                  No                   Yes                  Yes    
+Parameterise operation calls           Yes                  No                   Yes                  Yes                
+Call ECT from OS shell scripts	       Yes, but...          No                   Yes                  Yes
+Batch processing	               Yes                  Yes, but...          Yes                  Yes, but...
+Service implementation	               Yes                  No                   Yes                  No
+Progress observation                   Yes, but...          Yes, but...          Yes                  Yes
+Progress cancellation                  Yes, but...          Yes, but...          Yes                  Yes
+Logging                                Yes, but...          Yes, but...          Yes                  Yes
+====================================== ==================== ==================== ==================== ====================
