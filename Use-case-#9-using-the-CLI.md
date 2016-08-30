@@ -155,4 +155,8 @@ Interaction with the workspace is possible using the following commands:
 
 In the GUI all _elements_ are listed and can be used for operations. This includes the operations mentioned above plus visualization operations.
 
+## Problems to consider
+
+When creating a workspace using the CLI, the operations needed to affect the changes are recorded but not executed before a dedicated `write` operation is triggered
+
     
