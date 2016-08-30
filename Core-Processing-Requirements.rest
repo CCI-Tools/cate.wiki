@@ -1,5 +1,6 @@
 =============================== ==================== ==================== ==================== ====================
-Requirement/Application	                API Script           API REPL             CLI                  GUI =============================== ==================== ==================== ==================== ====================
+Requirement/Application         API Script           API REPL             CLI                  GUI
+=============================== ==================== ==================== ==================== ====================
 Get help for individual         Yes, but...          Yes                  Yes                  Yes 
 ECT operation or workflow	
 Call an individual ECT          Yes                  No                   Yes                  Yes
