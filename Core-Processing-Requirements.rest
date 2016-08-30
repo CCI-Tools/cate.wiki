@@ -1,5 +1,5 @@
 ====================================== ==================== ==================== ==================== ====================
-Requirement/Application                API Script           API REPL             CLI                  GUI
+Requirement/Application                API Script [1]_      API REPL [2]_        CLI                  GUI
 ====================================== ==================== ==================== ==================== ====================
 Get help for operation or workflow     Yes, but...          Yes                  Yes                  Yes 
 Call operation or workflow             Yes                  No                   Yes                  Yes    
@@ -11,3 +11,7 @@ Progress observation                   Yes, but...          Yes, but...         
 Progress cancellation                  Yes, but...          Yes, but...          Yes                  Yes
 Logging                                Yes, but...          Yes, but...          Yes                  Yes
 ====================================== ==================== ==================== ==================== ====================
+
+.. [1] Users must first write the Python script and therefore know the ECT API (e.g. read the API reference or copy sample code).  Even the simplest script uses some boilerplate: import ECT, read parameter values from the command-line, read some data file, call ECT API, write some data files.
+
+.. [2] Users must start the REPL (IPython, Python) interpreter first. They must still know the ECT API. Importing ECT libs may be implicit. 
