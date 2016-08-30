@@ -1,3 +1,5 @@
+This page lists various ECT processing requirements and applications and how they are addressed by the various ECT interfaces. See also: [https://github.com/CCI-Tools/ect-core/wiki/Reasons-for-CLI]
+
 ====================================== ==================== ==================== ==================== ====================
 Requirement/Application                API Script [1]_      API REPL [2]_        CLI                  GUI
 ====================================== ==================== ==================== ==================== ====================
