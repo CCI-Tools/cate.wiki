@@ -1,6 +1,8 @@
 Every now and the we ask our self the question. Do we (or better: does the user) need  a CLI for the CCI Toolbox ?
 This page should summarize all argument pro and contra a CLI.
 
+See also: `Core Processing Requirements <https://github.com/CCI-Tools/ect-core/wiki/Core-Processing-Requirements>`_
+
 ### An usage exmaple for the CLI
     $ ect set aero2007 load name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY time_range=2007
     $ ect set cloud2007 extract name=CLOUD_L3S_MERGED_PHASE1_V1.0 time_range=2007
