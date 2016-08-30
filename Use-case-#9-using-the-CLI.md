@@ -160,6 +160,7 @@ In the GUI all _elements_ are listed and can be used for operations. This includ
 When creating a workspace using the CLI, the operations needed to affect the changes are recorded but not executed before a dedicated `write` operation is triggered. This has the positive effect that computation are done as late as possible. But when after some assignments multiple write operations are triggered for each the computation has be be started from the beginning as the CLI has no state between invocations.
 
 Example:
+
     ect set aero2007 load name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY time_range=2007
     ect set cloud2007 extract name=CLOUD_L3S_MERGED_PHASE1_V1.0 time_range=2007
     ect set cloud2007ga ect.ops.coregister master=aero2007 slave=cloud2007 method=nearest
@@ -171,6 +172,8 @@ Example:
 
 #### Solutions
 
+#### multiple outputs write command
+
 A Solution would be to trigger all write action in a single step:
 
     ect set aero2007 load name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY time_range=2007
@@ -180,10 +183,23 @@ A Solution would be to trigger all write action in a single step:
     ect set correlation ect.ops.pearson ds1=aero2007_sub ds2=cloud2007_sub mode=grid_map
     ect save movie file=movie.gif; correlation.map file=grid_correlation.png; correlation.stat file=correlation_statistics.txt
 
-Disadvantage is that the save command get longer and longer.
+Disadvantage is that the save command line gets very long and unreadable.
 
-Another option would be to keep intermediate results (either by default or on request) by using the `setp` (set persistent) instead of the `set` command. This would persist the  _element_ in the workspace. This ma only be possible for specific data types e.g. `xarray. Datasets` an not for `matplotlib.plot` _elements_. The user would have to know for which operations this is possible, aslo the amount of data couild be *huge* if applied at the wrong place (e.g. after opening a big dataset and before resampling it to a coarser resolution).
+#### persistent set command
 
+Another option would be to keep intermediate results (either by default or on request) by using the `setp` (set persistent) instead of the `set` command. This would persist the  _element_ in the workspace. This ma only be possible for specific data types e.g. `xarray. Datasets` an not for `matplotlib.plot` _elements_. The user would have to know for which operations this is possible, also the amount of data could be *huge* if applied at the wrong place (e.g. after opening a big dataset and before re-sampling it to a coarser resolution).
+
+#### long running backend
+
+A solution would be to have the CLI talk with the exact same backend as the GUI would do using REST calls. The backend would run all the time and keep the the object once evaluates in memory.
+This would harmonize the code paths for GUI and CLI, but lead to problems in batch processing:
+* Each pair of frontend and backend would need it's own port for communication
+* Always 2 processes would have to be launched
+* The simple CLI could get very complicated
+
+#### No CLI at all
+
+See [[To CLI or not to CLI|Reasons for CLI]]
 
 
 
