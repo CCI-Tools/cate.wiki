@@ -7,11 +7,13 @@ Parameterise operation calls           Yes                  No                  
 Call ECT from OS shell scripts	       Yes, but...          No                   Yes                  Yes
 Batch processing	               Yes                  Yes, but...          Yes                  Yes, but...
 Service implementation	               Yes                  No                   Yes                  No
-Progress observation                   Yes, but...          Yes, but...          Yes                  Yes
-Progress cancellation                  Yes, but...          Yes, but...          Yes                  Yes
-Logging                                Yes, but...          Yes, but...          Yes                  Yes
+Progress observation                   Yes, but... [3]_     Yes, but... [3]_     Yes                  Yes
+Progress cancellation                  Yes, but... [3]_     Yes, but... [3]_     Yes                  Yes
+Logging                                Yes, but... [3]_     Yes, but... [3]_     Yes                  Yes
 ====================================== ==================== ==================== ==================== ====================
 
 .. [1] Users must first write the Python script and therefore know the ECT API (e.g. read the API reference or copy sample code).  Even the simplest script uses some boilerplate: import ECT, read parameter values from the command-line, read some data file, call ECT API, write some data files.
 
 .. [2] Users must start the REPL (IPython, Python) interpreter first. They must still know the ECT API. Importing ECT libs may be implicit. 
+
+.. [3] Behaviour must be programmed. API functions must support the feature. Users must know, how to use the API correctly.
