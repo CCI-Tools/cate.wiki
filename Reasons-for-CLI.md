@@ -34,7 +34,7 @@ Arguments
 * (+) rely on python documentation (search for syntax errors)
 * (-) syntax out-of-our-hands, in case of bad syntax pyhton is reporting the error (is this good or bad)
 * (+) still possible to have a single command (for batch, if don't want to write *.py file)  
-    `$ ectpython "aero2007 = ect.load(name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY, time_range=2007);cloud2007 = ect.load(name=CLOUD_L3S_MERGED_PHASE1_V1.0, time_range=2007); ..."`
+    `$ ectpython -c "aero2007 = ect.load(name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY, time_range=2007);cloud2007 = ect.load(name=CLOUD_L3S_MERGED_PHASE1_V1.0, time_range=2007); ..."`
 * (-) logging must happen within the ops  instead of in the CLI
 
 
