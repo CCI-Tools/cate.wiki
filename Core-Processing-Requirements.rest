@@ -1,0 +1,16 @@
+=============================== ==================== ==================== ==================== ====================
+Requirement/Application	                API Script           API REPL             CLI                  GUI =============================== ==================== ==================== ==================== ====================
+Get help for individual         Yes, but...          Yes                  Yes                  Yes 
+ECT operation or workflow	
+Call an individual ECT          Yes                  No                   Yes                  Yes
+operation or workflow	        
+Parameterise individual         Yes                  No                   Yes                  Yes
+operation calls                 
+Call ECT from OS shell scripts	Yes, but...          No                   Yes                  Yes
+Batch processing	        Yes                  Yes, but...          Yes                  Yes, but...
+Service implementation	        Yes                  No                   Yes                  No
+Progress observation and        Yes, but...          Yes, but...          Yes                  Yes
+cancellation
+Logging                         Yes, but...          Yes, but...          Yes                  Yes
+=============================== ==================== ==================== ==================== ====================
+
