@@ -29,13 +29,13 @@ The alternative solution to having a CLI would be to use python for all user int
 
 ### Arguments why we need a CLI indead of a REPL
 
-* (+) we control the syntax and the error message to the users. In case of the REPL we stick with the python syntax. Syntax errors are reported by the python parser. Especially for users without prior python knowledge this can be a problem.
-* (+) The REPL make single command from the Shell complicated. (if you don't want to write a *.py file)  
+* :+1: we control the syntax and the error message to the users. In case of the REPL we stick with the python syntax. Syntax errors are reported by the python parser. Especially for users without prior python knowledge this can be a problem.
+* :+1: The REPL make single command from the Shell complicated. (if you don't want to write a *.py file)  
     `$ ectpython -c "aero2007 = ect.load(name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY, time_range=2007);cloud2007 = ect.load(name=CLOUD_L3S_MERGED_PHASE1_V1.0, time_range=2007); ..."`
-* (+) logging must happen within the individual operations.  The CLI can handle this externally.
-* (-) possible to use the power of python (libraries, control structures)
-* (-) no parsing has to be developed, tested
-* (-) rely on python documentation (searching for syntax errors)
+* :+1: logging must happen within the individual operations.  The CLI can handle this externally.
+* :-1: possible to use the power of python (libraries, control structures)
+* :-1: no parsing has to be developed, tested
+* :-1: rely on python documentation (searching for syntax errors)
 
 
 
