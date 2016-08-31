@@ -39,8 +39,10 @@ Subscribe to ECT WS state changes (e.g. indirectly by starting state polls)
 
 ### Up-and-Running Phase
 
-* Manipulate workspace.
-* React to workspace state changes
+* Create or open workspace
+* Manipulate opened workspace
+* React to opened workspace state changes
+* Close, save workspace
 
 ### Shutdown Phase
 
