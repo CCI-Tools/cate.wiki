@@ -27,11 +27,25 @@ Must be possible to subscribe for state changes or at least to retrieve a delta 
 
 ## ECT CLI
 
+All ECT CLI commands that require or imply state rely on a running ECT WS (see []()). They are
+
+* `ect set <var-name> <op> ...`
+* `ect del <var-name>`
+* `ect write <var-name> <file> [<format>]`
+
+Any command that requires a running ECT WS will either reuse an existing one (headless or not) or start a new one before it executes. It will shutdown the ECT WS if has created it. As this is very inefficient, there could be commands that actually start and stop a ECT WS instance so that it can be reused for a session. Even a GUI can launched on an ECT WS that has been created from the CLI:
+
+* `ect ws start`
+* `ect ws stop`
+* `ect ws list`
+
+These commands may have options that allow to start/stop the WS on a given port, e.g. to create multiple WS processes. The `set`, `del`, and `write` commands may then also have options to use a specific WS instance at a given port. 
+
 ## ECT GUI
 
 ### Startup Phase
 
-* Either connect to an existing local, "headless" ECT WS or start a new local one. TBD: possibility to connect to a remote ECT WS.
+* Either connect to an existing local, "headless" ECT WS or start a new local one (with a "head" = GUI). TBD: possibility to connect to a remote ECT WS.
 * Start with an empty default workspace or the last one opened before (that will be a user preference setting). 
 Subscribe to ECT WS state changes (e.g. indirectly by starting state polls)
 
