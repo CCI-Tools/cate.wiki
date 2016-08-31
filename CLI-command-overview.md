@@ -1,0 +1,17 @@
+A list of all command supported by the CLI:
+
+    ect ds list --pattern <pattern>
+    ect ds sync <data-store-name>  [--time date[,date]]
+
+    ect op list [--tag <tag>]
+    ect op help <op-name>
+
+    ect set <var-name> <op-name> [key=value] [key2=value2]
+    ect pset <var-name> <op-name> [key=value] [key2=value2]
+    ect run <op-name> [key=value] [key2=value2]
+    ect save <var-name> [key=value] [key2=value2]
+
+For loading either `ect.load` operation or a special command:
+
+    ect load <var-name> [key=value] [key2=value2]
+    ect set <var-name> ect.load [key=value] [key2=value2]
