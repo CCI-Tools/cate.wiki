@@ -11,6 +11,12 @@ A list of all command supported by the CLI:
     ect run <op-name> [key=value] [key2=value2]
     ect save <var-name> [key=value] [key2=value2]
     ect info <var-name>
+    ect del <var-name>
+
+Additional commands are only available when the workspace webservice is running:
+
+    ect ws set <var-name> <op-name> [key=value] [key2=value2]
+    ect ws list
 
 For loading either `ect.load` operation or a special command:
 
