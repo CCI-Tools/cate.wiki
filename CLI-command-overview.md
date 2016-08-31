@@ -20,7 +20,7 @@ Additional commands are only available when the workspace webservice is running.
     ect info <var-name>
     ect ws copy <ws-name> <new-ws-name>
     ect ws rename <ws-name> <new-ws-name>
-    ect ws crrent <ws-name>
+    ect ws current <ws-name>
     ect ws list
 
 For loading either `ect.load` operation or a special command:
