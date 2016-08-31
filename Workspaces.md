@@ -19,27 +19,10 @@ In the following some random notes regarding the implementation of workspaces in
 * ECT CLI which uses the ECT WS
 * ECT GUI which uses the ECT WS
 
-## ECT Workspace API
 
 ## ECT WS
 
 Must be possible to subscribe for state changes or at least to retrieve a delta change given the timestamp of a preceding state poll.
-
-## ECT CLI
-
-All ECT CLI commands that require or imply state rely on a running ECT WS (see []()). They are
-
-* `ect set <var-name> <op> ...`
-* `ect del <var-name>`
-* `ect write <var-name> <file> [<format>]`
-
-Any command that requires a running ECT WS will either reuse an existing one (headless or not) or start a new one before it executes. It will shutdown the ECT WS if has created it. As this is very inefficient, there could be commands that actually start and stop a ECT WS instance so that it can be reused for a session. Even a GUI can launched on an ECT WS that has been created from the CLI:
-
-* `ect ws start`
-* `ect ws stop`
-* `ect ws list`
-
-These commands may have options that allow to start/stop the WS on a given port, e.g. to create multiple WS processes. The `set`, `del`, and `write` commands may then also have options to use a specific WS instance at a given port. 
 
 ## ECT GUI
 
@@ -58,3 +41,39 @@ Subscribe to ECT WS state changes (e.g. indirectly by starting state polls)
 
 * Unsubscribe from ECT WS state changes (e.g. indirectly by stopping state polls)
 * ECT WS will be shutdown only if it has exclusively been created for the GUI.
+
+## ECT CLI
+
+All ECT CLI commands that require or imply state rely on a running ECT WS (see [CLI command overview](https://github.com/CCI-Tools/ect-core/wiki/CLI-command-overview)). They are
+
+* `ect set <var-name> <op> ...`
+* `ect del <var-name>`
+* `ect write <var-name> <file> [<format>]`
+
+Any command that requires a running ECT WS will either reuse an existing one (headless or not) or start a new one before it executes. It will shutdown the ECT WS if has created it. As this is very inefficient, there could be commands that actually start and stop a ECT WS instance so that it can be reused for a session. Even a GUI can launched on an ECT WS that has been created from the CLI:
+
+* `ect ws start`
+* `ect ws stop`
+* `ect ws list`
+
+These commands may have options that allow to start/stop the WS on a given port, e.g. to create multiple WS processes. The `set`, `del`, and `write` commands may then also have options to use a specific WS instance at a given port. 
+
+## ECT Workspace API
+
+### WorkspaceManager
+
+* new_workspace(name): Workspace 
+* open_workspace(name): Workspace 
+* get_workspace_names(): List[string]
+* get_workspace(name): Workspace
+
+### Workspace
+
+* name(): string
+* delete() 
+* rename(new_name) 
+* save()
+* get_var(name): WorkspaceVar
+* set_var(name, op, *args): WorkspaceVar
+* get_var_names(): List[string]
+
