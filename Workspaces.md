@@ -23,10 +23,11 @@ In the following some random notes regarding the implementation of workspaces in
 ## ECT WS
 
 Although it maintains state, it may be implemented using a RESTful style.
+See https://github.com/CCI-Tools/demo/blob/master/backend/ccitbxws/main.py
 
-See 
+The ECT WS code should be in package `ect.webapi` (TBC: `ect.ws` may be confused with ws=workspace) and included in the `ect-core` repository to minimise deployment problems and configuration control issues. 
 
-Must be possible to subscribe for state changes or at least to retrieve a delta change given the timestamp of a preceding state poll.
+Must be possible for clients to subscribe for state changes or at least to retrieve a delta change given the timestamp of a preceding state poll.
 
 ## ECT GUI
 
