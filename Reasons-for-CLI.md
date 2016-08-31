@@ -3,7 +3,7 @@ This page should summarize all argument pro and contra a CLI.
 
 See also: [Core Processing Requirements](https://github.com/CCI-Tools/ect-core/wiki/Core-Processing-Requirements).
 
-### An usage exmaple for the CLI
+### Using the CLI
     $ ect set aero2007 load name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY time_range=2007
     $ ect set cloud2007 load name=CLOUD_L3S_MERGED_PHASE1_V1.0 time_range=2007
     $ ect set cloud2007ga ect.ops.coregister master=aero2007 slave=cloud2007 method=nearest
@@ -13,7 +13,7 @@ See also: [Core Processing Requirements](https://github.com/CCI-Tools/ect-core/w
     $ ect save correlation.map file=grid_correlation.png
     $ ect save correlation.stat file=correlation_statistics.txt
 
-### Python as the CLI
+### Using the ECT REPL
 
 The alternative solution to having a CLI would be to use python for all user interaction. Instead of allowing the user to interact with the CCI Toolbox from the command line he first would have to launch a python (ectpython, it would automatically do the ect imports) REPL to interact with.
 
@@ -27,15 +27,15 @@ The alternative solution to having a CLI would be to use python for all user int
     > ect.save(correlation.map, file=grid_correlation.png)
     > ect.save(correlation.stat, file=correlation_statistics.txt)
 
-Arguments
+### Arguments why we need a CLI indead of a REPL
 
-* (+) possible to use the power of python (libraries, control structures)
-* (+) no parsing to be developed, tested
-* (+) rely on python documentation (search for syntax errors)
-* (-) syntax out-of-our-hands, in case of bad syntax pyhton is reporting the error (is this good or bad)
-* (+) still possible to have a single command (for batch, if you don't want to write a *.py file)  
+* (-) possible to use the power of python (libraries, control structures)
+* (-) no parsing to be developed, tested
+* (-) rely on python documentation (search for syntax errors)
+* (+) we control the syntax and the error message to the users. In case of the REPL we stick with the python syntax. Syntax errors are reported by the python parser. Especially for users without prior python knowledge this can be a problem.
+* (+) The REPL make single command from the Shell complicated. (if you don't want to write a *.py file)  
     `$ ectpython -c "aero2007 = ect.load(name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY, time_range=2007);cloud2007 = ect.load(name=CLOUD_L3S_MERGED_PHASE1_V1.0, time_range=2007); ..."`
-* (-) logging must happen within the ops  instead of in the CLI
+* (+) logging must happen within the individual operations.  The CLI can handle this externally.
 
 
 
