@@ -147,16 +147,16 @@ The `run` command could be used for executing pre-defined workflows (from *.json
 
 The idea is to have a workspace that is shared between the CLI and GUI.
 Interaction with the workspace is possible using the following commands:
-* The `set` operation would add a new (python) object to the workspace. These are usually datasets, plots, statistics... This happens by executing an operation (in the example above: "load", "ect.ops.coregister", ..) and assigning the result to an workspace object name. If the operation produces multiple results (a dataset and a plot, e.g.) either a tuple is returned (this means two names can be defined: `ect set map,stat ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` or the workspace objects gets attributes: `ect set res ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` and `ect write res.map file=map.png`. 
-* The `remove`, `delete` or `close` operation would remove an _element_ from the workspace. If _elements_ are depending on such a removed _element_ they get unusable until a new _element_ of the same type and the same name is created using the `set` operation.
-* The `ws` or `workspace` operation would list all _element_ together with their definition. Currently unusable _elements_ are marked.
-* The `save` operation write the content of an _element_ to a file. For this either the `to_format_X` of the _element_ is invoked or a registered `Writer` is taken from a registry.
+* The `set` operation would add a new (python) object to the workspace. These are usually datasets, plots, statistics... This happens by executing an operation (in the example above: "load", "ect.ops.coregister", ..) and assigning the result to an workspace object name. If the operation produces multiple results (a dataset and a plot, e.g.) either a tuple is returned (this means two names can be defined: `ect set map,stat ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` or the workspace objects gets attributes: `ect set res ect.ops.pearson aero2007_sub cloud2007_sub mode=grid_map` followed by `ect write res.map file=map.png`. 
+* The `del` operation would remove an object from the workspace. If other objects are depending on such a removed object they get unusable until a new object of the same type and with the same name is created using the `set` operation.
+* The `ws` (or `workspace`) operation would list all objects together with their definition. Currently unusable objects are marked. (See *DeDop* for further workspace operations)
+* The `save` operation write the content of an object to a file. For this either the `__to_format_X` of the object is invoked or a registered `Writer` is taken from a registry.
 
-In the GUI all _elements_ are listed and can be used for operations. This includes the operations mentioned above plus visualization operations.
+In the GUI all objects are listed and can be used for operations. This includes the operations mentioned above plus visualization operations.
 
 ## Problems to consider
 
-When creating a workspace using the CLI, the operations needed to affect the changes are recorded but not executed before a dedicated `write` operation is triggered. This has the positive effect that computation are done as late as possible. But when after some assignments multiple write operations are triggered for each the computation has be be started from the beginning as the CLI has no state between invocations.
+When creating a workspace using the CLI, the operations are recorded but not executed before a dedicated `write` operation is triggered. This has the positive effect that computations are done as late as possible. But if after some assignments multiple write operations are happening the computation has be be started every time from the beginning as the CLI has no state between invocations.
 
 Example:
 
@@ -171,7 +171,7 @@ Example:
 
 #### Solutions
 
-#### multiple outputs write command
+#### write command can write multiple output at once
 
 A Solution would be to trigger all write action in a single step:
 
@@ -182,15 +182,15 @@ A Solution would be to trigger all write action in a single step:
     ect set correlation ect.ops.pearson ds1=aero2007_sub ds2=cloud2007_sub mode=grid_map
     ect save movie file=movie.gif; correlation.map file=grid_correlation.png; correlation.stat file=correlation_statistics.txt
 
-Disadvantage is that the save command line gets very long and unreadable.
+Disadvantage is that the save command line gets very long and unreadable. 
 
 #### persistent set command
 
-Another option would be to keep intermediate results (either by default or on request) by using the `setp` (set persistent) instead of the `set` command. This would persist the  _element_ in the workspace. This ma only be possible for specific data types e.g. `xarray. Datasets` an not for `matplotlib.plot` _elements_. The user would have to know for which operations this is possible, also the amount of data could be *huge* if applied at the wrong place (e.g. after opening a big dataset and before re-sampling it to a coarser resolution).
+Another option would be to keep intermediate results (either by default or on request) by using the `setp` (set persistent) instead of the `set` command. This would persist the object in the workspace. This may only be possible for specific data types e.g. `xarray.Dataset` and not for `matplotlib.plot` objects. The user would have to know for which operations this is possible, also the amount of data could be *huge* if applied to the wrong object (e.g. after opening a big dataset and before re-sampling it to a coarser resolution).
 
-#### long running backend
+#### backend as a service
 
-A solution would be to have the CLI talk with the exact same backend as the GUI would do using REST calls. The backend would run all the time and keep the the object once evaluates in memory.
+A solution would be to have the CLI talk with the exact same backend service as the GUI would do using REST calls. The backend would run all the time and keep the the object once evaluates in memory.
 This would harmonize the code paths for GUI and CLI, but lead to problems in batch processing:
 * Each pair of frontend and backend would need it's own port for communication
 * Always 2 processes would have to be launched
