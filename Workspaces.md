@@ -22,6 +22,10 @@ In the following some random notes regarding the implementation of workspaces in
 
 ## ECT WS
 
+Although it maintains state, it may be implemented using a RESTful style.
+
+See 
+
 Must be possible to subscribe for state changes or at least to retrieve a delta change given the timestamp of a preceding state poll.
 
 ## ECT GUI
