@@ -49,7 +49,7 @@ Subscribe to ECT WS state changes (e.g. indirectly by starting state polls)
 
 ## ECT CLI
 
-All ECT CLI commands that require or imply state rely on a running ECT WS (see [CLI command overview](https://github.com/CCI-Tools/ect-core/wiki/CLI-command-overview)). They are
+Some ECT CLI commands require or imply state and therefore rely on a running ECT WS (see [CLI command overview](https://github.com/CCI-Tools/ect-core/wiki/CLI-command-overview)). They are
 
 * `ect set <var-name> <op> ...`
 * `ect del <var-name>`
