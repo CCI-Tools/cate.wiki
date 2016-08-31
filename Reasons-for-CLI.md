@@ -5,7 +5,7 @@ See also: [Core Processing Requirements](https://github.com/CCI-Tools/ect-core/w
 
 ### An usage exmaple for the CLI
     $ ect set aero2007 load name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY time_range=2007
-    $ ect set cloud2007 extract name=CLOUD_L3S_MERGED_PHASE1_V1.0 time_range=2007
+    $ ect set cloud2007 load name=CLOUD_L3S_MERGED_PHASE1_V1.0 time_range=2007
     $ ect set cloud2007ga ect.ops.coregister master=aero2007 slave=cloud2007 method=nearest
     $ ect set movie ect.ops.animated_map ds=aero2007,cloud2007ga mode=multiple
     $ ect save movie file=movie.gif
