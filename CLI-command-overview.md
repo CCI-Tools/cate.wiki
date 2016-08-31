@@ -13,7 +13,7 @@ A list of all command supported by the CLI:
     ect info <var-name>
     ect del <var-name>
 
-Additional commands are only available when the workspace webservice is running:
+Additional commands are only available when the workspace webservice is running. For mode workspace relatec commands have a look at [DeDop](https://github.com/DeDop)
 
     ect ws set <var-name> <op-name> [key=value] [key2=value2]
     ect ws list
