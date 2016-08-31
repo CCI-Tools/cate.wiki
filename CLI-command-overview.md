@@ -6,7 +6,7 @@ A list of all command **_intended_** to be supported by the CLI:
     ect op list [--tag <tag>]
     ect op help <op-name>
 
-    ect run <op-name> [key=value] [key2=value2]
+    ect run <op-name|workflow.json> [key=value] [key2=value2]
 
     ect gui
 
