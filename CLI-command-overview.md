@@ -12,10 +12,16 @@ A list of all command supported by the CLI:
     ect save <var-name> [key=value] [key2=value2]
     ect info <var-name>
     ect del <var-name>
+    ect list (list all vars)
 
 Additional commands are only available when the workspace webservice is running. For mode workspace related commands have a look at [DeDop](https://github.com/DeDop)
 
     ect ws set <var-name> <op-name> [key=value] [key2=value2]
+    ect ws add <ws-name>
+    ect ws del <ws-name>
+    ect ws copy <ws-name> <new-ws-name>
+    ect ws rename <ws-name> <new-ws-name>
+    ect ws crrent <ws-name>
     ect ws list
 
 For loading either `ect.load` operation or a special command:
