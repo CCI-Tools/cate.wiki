@@ -14,6 +14,8 @@ A list of all command supported by the CLI:
     ect del <var-name>
     ect list (list all vars)
 
+    ect gui
+
 Additional commands are only available when the workspace webservice is running. For mode workspace related commands have a look at [DeDop](https://github.com/DeDop)
 
     ect ws set <var-name> <op-name> [key=value] [key2=value2]
