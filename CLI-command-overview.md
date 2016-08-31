@@ -1,4 +1,4 @@
-A list of all command supported by the CLI:
+A list of all command **_intended_** to be supported by the CLI:
 
     ect ds list [--pattern <pattern>]
     ect ds sync <data-store-name> [--time date[,date]]
