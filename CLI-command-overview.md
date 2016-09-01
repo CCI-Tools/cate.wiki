@@ -16,7 +16,7 @@ The basic CLI commands are:
 
 Note that `OP_NAME` above may also refer to a workflow JSON file path.
 
-Additional commands require a user [Workspace](https://github.com/CCI-Tools/ect-core/wiki/Workspaces). There is always a _current workspace_, so that the target workspace given by `--workspace WS_NAME` in the commands below is an option. 
+Additional commands require a user [[Workspaces|Workspace]]. There is always a _current workspace_, so that the target workspace given by `--workspace WS_NAME` in the commands below is an option. 
 
 The following commands manage workspaces:
 
