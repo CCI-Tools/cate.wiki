@@ -58,9 +58,9 @@ Some ECT CLI commands require or imply state and therefore rely on a running ECT
 
 Any command that requires a running ECT WS will either reuse an existing one (headless or not) or start a new one before it executes. It will shutdown the ECT WS if has created it. As this is very inefficient, there could be commands that actually start and stop a ECT WS instance so that it can be reused for a session. Even a GUI can launched on an ECT WS that has been created from the CLI:
 
-* `ect ws start`
-* `ect ws stop`
-* `ect ws list`
+* `ect webapi start`
+* `ect webapi stop`
+* `ect webapi list`
 
 These commands may have options that allow to start/stop the WS on a given port, e.g. to create multiple WS processes. The `set`, `del`, and `write` commands may then also have options to use a specific WS instance at a given port. 
 
