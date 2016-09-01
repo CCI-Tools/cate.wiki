@@ -1,6 +1,6 @@
 This page describes how [use case #9 workflow](http://ect-core.readthedocs.io/en/latest/op_specs/uc_workflows/uc09_workflow.html) can be executed using the ECT CLI.
 
-### 1. 
+### 1. Data product selection
 
     ect ds list --pattern aero
     ect ds sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
