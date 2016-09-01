@@ -38,3 +38,9 @@ The following commands manage _workspace resources_, which are the return values
     ect res rename [--workspace WS_NAME] OLD_RES_NAME NEW_RES_NAME 
     ect res status [--workspace WS_NAME] RES_NAME 
 
+The following commands are used to manage the ECT WebAPI service:
+
+    ect webapi start
+    ect webapi stop
+    ect webapi status
+    ect webapi list
