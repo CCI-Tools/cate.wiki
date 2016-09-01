@@ -47,18 +47,18 @@ n.a.
     ect op list --tag visual
     ect op help ect.ops.timeseriesplot
 
-    ect run --file tsplot.png ect.ops.timeseriesplot cloud2007ga.aerosol_optical_depth cloud2007.cloud_cover lat=13 lon=42 multiple_datasets=true
+    ect run --write tsplot.png ect.ops.timeseriesplot cloud2007ga.aerosol_optical_depth cloud2007.cloud_cover lat=13 lon=42 multiple_datasets=true
 
 An alternative way would be to assign the timeseries plot in a first step to a resource name and plot it in a second step.
 
     ect res set tsplot ect.ops.timeseriesplot ds=aero2007.aerosol_optical_depth,cloud2007ga.cloud_cover lat=13 lon=42 multiple_datasets=true
-    ect res write tsplot --file tsplot.png
+    ect res write tsplot tsplot.png
 
 ### 18. to 22. Product-Moment Correlation (Pearson)
 
     ect op list --tag compare
     ect op help ect.ops.pearson
-    ect run --file pearson.png ect.ops.pearson ds1=aero2007.aerosol_optical_depth ds2=cloud2007ga.cloud_cover
+    ect run --write pearson.png ect.ops.pearson ds1=aero2007.aerosol_optical_depth ds2=cloud2007ga.cloud_cover
 
 See 14. to 17.
 
@@ -75,17 +75,17 @@ See 2. to 4.
 
     ect op list --tag animation
     ect op help ect.ops.animated_map
-    ect run --file animation.gif ect.ops.animated_map ds=aero2007_sub,cloud2007_sub multiple_datasets=true
+    ect run --write animation.gif ect.ops.animated_map ds=aero2007_sub,cloud2007_sub multiple_datasets=true
 
 See 14. to 17.
 
 ### 33. to 37. Product-Moment Correlation (Pearson)
 
-    ect run --file correlation_map.png, correlation.txt ect.ops.pearson ds1=aero2007_sub ds2=cloud2007_sub mode=grid_map
+    ect run --write correlation_map.png, correlation.txt ect.ops.pearson ds1=aero2007_sub ds2=cloud2007_sub mode=grid_map
 
 Here the alternative pattern would be:
 
     ect res set correlation ect.ops.pearson ds1=aero2007_sub ds2=cloud2007_sub mode=grid_map
-    ect res write correlation.map --file correlation_map.png
-    ect res write correlation.stat --file correlation_statistics.txt
+    ect res write correlation map=correlation_map.png
+    ect res write correlation stat=correlation_statistics.txt
 
