@@ -9,7 +9,7 @@ The basic CLI commands are:
     ect op list [--tag TAG]
     ect op info OP_NAME 
 
-    ect run {--output [NAME=]FILE[,FORMAT]} OP_NAME [OP_ARGS...] 
+    ect run {--write [ATTR_NAME=]FILE[,FORMAT,[WRITER_ARGS...]]} OP_NAME [OP_ARGS...] 
 
     ect gui
 
@@ -34,7 +34,7 @@ The following commands manage _workspace resources_, which are the return values
     ect res del [--workspace WS_NAME] RES_NAME 
     ect res load [--workspace WS_NAME] RES_NAME DATA_SOURCE_NAME [--time TIME] 
     ect res read [--workspace WS_NAME] RES_NAME FILE[,FORMAT[,READER_ARGS...]]
-    ect res write [--workspace WS_NAME] RES_NAME {[VAR_NAME=]FILE[,FORMAT[,WRITER_ARGS...]]}
+    ect res write [--workspace WS_NAME] RES_NAME {[ATTR_NAME=]FILE[,FORMAT[,WRITER_ARGS...]]}
     ect res write-all [--workspace WS_NAME]  :)
     ect res rename [--workspace WS_NAME] OLD_RES_NAME NEW_RES_NAME 
     ect res status [--workspace WS_NAME] RES_NAME 
