@@ -8,6 +8,13 @@ This page describes how [use case #9 workflow](http://ect-core.readthedocs.io/en
     ect res load aero2007 AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY --time 2007
     ect res load cloud2007 CLOUD_L3S_MERGED_PHASE1_V1.0 --time 2007
 
+The `ect res load` command automatically downloads the data, if it not already available on the local computer.
+This process, called _syncing_, can be invoked manually, too:
+
+    ect ds sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
+    ect ds sync CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007
+ 
+
 ### 2. Co-Registration
 
     ect op list --tag geom
