@@ -4,10 +4,10 @@ The basic CLI commands are:
 
     ect ds list [--pattern PATTERN]
     ect ds sync DATA_SOURCE_NAME [--time TIME[,TIME]]
-    ect ds status DATA_SOURCE_NAME
+    ect ds info DATA_SOURCE_NAME
 
     ect op list [--tag TAG]
-    ect op help OP_NAME 
+    ect op info OP_NAME 
 
     ect run [--file FILE{,FILE}] [--format FORMAT{,FORMAT}] OP_NAME [OP_ARGS...] 
 
