@@ -1,8 +1,8 @@
 This page is no longer in use. Its content has been input to the following more up-to-date pages
 
-* [CLI command overview](https://github.com/CCI-Tools/ect-core/wiki/CLI-command-overview)
-* [Use case #9 using the CLI](https://github.com/CCI-Tools/ect-core/wiki/Use-case-%239-using-the-CLI)
-* [Workspaces](https://github.com/CCI-Tools/ect-core/wiki/Workspaces)
+* [[CLI command overview]]
+* [[Use case #9 using the CLI]]
+* [[Workspaces]]
 
 ***
 
