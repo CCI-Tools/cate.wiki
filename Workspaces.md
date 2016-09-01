@@ -22,8 +22,7 @@ In the following some random notes regarding the implementation of workspaces in
 
 ## ECT WS
 
-Although the WS is intended to maintain state (workspace variables, dataset cache files), it may be implemented using a RESTful style once workspaces, workspace variables, datasets, data sources are modelled as service resources and each REST call contains all identifiers of all participating resources. We may not need to address full REST-enabled scalability now, which would require location-independent resources shared over multiple WS instances.
-(see demo server in https://github.com/CCI-Tools/demo/blob/master/backend/ccitbxws/main.py)
+Although the WS is intended to maintain state (workspace variables, dataset cache files), it may be implemented using a RESTful style. To make this possible, workspaces, workspace variables, datasets, data sources would be modeled as service resources and each REST call would contain all identifiers of all participating resources in that call. We may not need to address full REST-enabled scalability now, which would require location-independent resources shared over multiple WS instances. (See demo server in https://github.com/CCI-Tools/demo/blob/master/backend/ccitbxws/main.py)
 
 The ECT WS code should be in package `ect.webapi` (TBC: `ect.ws` may be confused with ws=workspace) and included in the `ect-core` repository to minimise deployment problems and configuration control issues. 
 
