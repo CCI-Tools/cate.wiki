@@ -1,29 +1,40 @@
-A list of all command **_intended_** to be supported by the CLI:
+This page describes a list of all CLI command that we intend to implement.
+
+The basic CLI commands are:
 
     ect ds list [--pattern <pattern>]
-    ect ds sync <data-store-name> [--time date[,date]]
+    ect ds sync DATA_SOURCE_NAME [--time date[,date]]
 
-    ect op list [--tag <tag>]
-    ect op help <op-name>
+    ect op list [--tag TAG]
+    ect op help OP_NAME 
 
-    ect run <op-name|workflow.json> [key=value] [key2=value2]
+    ect run [--file FILE{,FILE}] [--format FORMAT{,FORMAT}] OP_NAME [OP_ARGS...] 
 
     ect gui
 
-Additional commands are only available when the workspace webservice is running. For mode workspace related commands have a look at [DeDop](https://github.com/DeDop)
 
-    ect ws set <var-name> <op-name> [key=value] [key2=value2]
-    ect save <var-name> [key=value] [key2=value2]
-    ect ws add <ws-name>
-    ect ws del <ws-name>
-    ect del <var-name>
-    ect info <var-name>
-    ect ws copy <ws-name> <new-ws-name>
-    ect ws rename <ws-name> <new-ws-name>
-    ect ws current <ws-name>
+Note that `OP_NAME` above may also refer to a workflow JSON file path.
+
+Additional commands require a user [Workspace](https://github.com/CCI-Tools/ect-core/wiki/Workspaces). There is always a _current workspace_, so that the target workspace given by `<ws-name>` in the commands below is optional. 
+
+The following commands manage workspaces:
+
+    ect ws new WS_NAME
+    ect ws del [--workspace WS_NAME]
+    ect ws copy [--workspace WS_NAME] NEW_WS_NAME
+    ect ws rename [--workspace WS_NAME] NEW_WS_NAME
+    ect ws status [--workspace WS_NAME] 
+    ect ws current [WS_NAME]
     ect ws list
 
-For loading either `ect.load` operation or a special command:
+The following commands manage _workspace resources_, which are the return values of former operation calls. Workspace resources can be of any data type:
 
-    ect load <var-name> [key=value] [key2=value2]
-    ect set <var-name> ect.load [key=value] [key2=value2]
+    ect res set [--workspace WS_NAME] RES_NAME OP_NAME [OP_ARGS...] 
+    ect res del [--workspace WS_NAME] RES_NAME 
+    ect res load [--workspace WS_NAME] RES_NAME DATA_SOURCE_NAME [--time TIME] 
+    ect res read [--workspace WS_NAME] RES_NAME FILE [--format FORMAT] [READER_ARGS...]
+    ect res write [--workspace WS_NAME] RES_NAME [--file FILE{,FILE}] [--format FORMAT{,FORMAT}] [WRITER_ARGS...] 
+    ect res write-all [--workspace WS_NAME]  :)
+    ect res rename [--workspace WS_NAME] OLD_RES_NAME NEW_RES_NAME 
+    ect res status [--workspace WS_NAME] RES_NAME 
+
