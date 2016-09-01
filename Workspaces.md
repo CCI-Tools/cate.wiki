@@ -58,9 +58,7 @@ Some ECT CLI commands require or imply state and therefore rely on a running ECT
 
 These commands may have options that allow to start/stop the WS on a given port, e.g. to create multiple WebAPI service instances. Commands that require the WebAPI may then also have options to use a specific WebAPI service instance at a given port. 
 
-See [CLI command overview](https://github.com/CCI-Tools/ect-core/wiki/CLI-command-overview).
-
- [[CLI command overview]]
+See [[CLI command overview]].
 
 ## ECT Workspace API (Python)
 
