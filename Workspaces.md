@@ -60,6 +60,8 @@ These commands may have options that allow to start/stop the WS on a given port,
 
 See [CLI command overview](https://github.com/CCI-Tools/ect-core/wiki/CLI-command-overview).
 
+ [[CLI command overview]]
+
 ## ECT Workspace API (Python)
 
 ### WorkspaceManager
