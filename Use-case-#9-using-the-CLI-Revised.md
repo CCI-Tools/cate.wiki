@@ -3,9 +3,7 @@ This page describes how [use case #9 workflow](http://ect-core.readthedocs.io/en
 ### 1. Data product selection
 
     ect ds list --pattern aero
-    ect ds sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
     ect ds list --pattern cloud
-    ect ds sync CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007
 
     ect res load aero2007 AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY --time 2007
     ect res load cloud2007 CLOUD_L3S_MERGED_PHASE1_V1.0 --time 2007
@@ -60,8 +58,6 @@ An alternative way would be to assign the timeseries plot in a first step to a r
     ect op help ect.ops.pearson
     ect run --write pearson.png ect.ops.pearson ds1=aero2007.aerosol_optical_depth ds2=cloud2007ga.cloud_cover
 
-See 14. to 17.
-
 ### 23. to 27. Spatial Filtering 
 
     ect op list --tag filter
@@ -69,15 +65,11 @@ See 14. to 17.
     ect res set aero2007_sub ect.ops.spatial_filter ds=aero2007.aerosol_optical_depth region=POLYGON((......))
     ect res set cloud2007_sub ect.ops.spatial_filter ds=cloud2007ga.cloud_cover region=POLYGON((......))
 
-See 2. to 4.
-
 ### 28. to 32. Animated Map
 
     ect op list --tag animation
     ect op help ect.ops.animated_map
     ect run --write animation.gif ect.ops.animated_map ds=aero2007_sub,cloud2007_sub multiple_datasets=true
-
-See 14. to 17.
 
 ### 33. to 37. Product-Moment Correlation (Pearson)
 
