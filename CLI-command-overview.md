@@ -2,8 +2,8 @@ This page describes a list of all CLI command that we intend to implement.
 
 The basic CLI commands are:
 
-    ect ds list [--pattern <pattern>]
-    ect ds sync DATA_SOURCE_NAME [--time date[,date]]
+    ect ds list [--pattern PATTERN]
+    ect ds sync DATA_SOURCE_NAME [--time TIME[,TIME]]
 
     ect op list [--tag TAG]
     ect op help OP_NAME 
@@ -15,7 +15,7 @@ The basic CLI commands are:
 
 Note that `OP_NAME` above may also refer to a workflow JSON file path.
 
-Additional commands require a user [Workspace](https://github.com/CCI-Tools/ect-core/wiki/Workspaces). There is always a _current workspace_, so that the target workspace given by `<ws-name>` in the commands below is optional. 
+Additional commands require a user [Workspace](https://github.com/CCI-Tools/ect-core/wiki/Workspaces). There is always a _current workspace_, so that the target workspace given by `--workspace WS_NAME` in the commands below is an option. 
 
 The following commands manage workspaces:
 
