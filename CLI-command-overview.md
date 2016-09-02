@@ -16,28 +16,23 @@ The basic CLI commands are:
 
 Note that `OP_NAME` above may also refer to a workflow JSON file path.
 
-Additional commands require a user [[Workspace|Workspaces]]. There is always a _current workspace_, so that the target workspace given by `--workspace WS_NAME` in the commands below is an option. 
+Additional commands require a current [[Workspace|Workspaces]] which is a current working directory containing a sub-directory `.ect-workspace`. (This is similar to the `git` tool, whose sub-commands expect that the current working directory is a repository, i.e. a directory containing a `.git` sub-directory.). 
 
 The following commands manage workspaces:
 
-    ect ws new WS_NAME
-    ect ws del [--workspace WS_NAME]
-    ect ws copy [--workspace WS_NAME] NEW_WS_NAME
-    ect ws rename [--workspace WS_NAME] NEW_WS_NAME
-    ect ws status [--workspace WS_NAME] 
-    ect ws current [WS_NAME]
-    ect ws list
+    ect ws init WS_NAME
+    ect ws status
 
-The following commands manage _workspace resources_, which are the return values of former operation calls. Workspace resources can be of any data type:
+The following commands require a current workspace and manage _workspace resources_, which are the return values of former operation calls. Workspace resources can be of any (Python) data type:
 
-    ect res set [--workspace WS_NAME] RES_NAME OP_NAME [OP_ARGS...] 
-    ect res del [--workspace WS_NAME] RES_NAME 
-    ect res load [--workspace WS_NAME] RES_NAME DATA_SOURCE_NAME [--time TIME] 
-    ect res read [--workspace WS_NAME] RES_NAME FILE[,FORMAT[,READER_ARGS...]]
-    ect res write [--workspace WS_NAME] RES_NAME {[ATTR_NAME=]FILE[,FORMAT[,WRITER_ARGS...]]}
-    ect res write-all [--workspace WS_NAME]  :)
-    ect res rename [--workspace WS_NAME] OLD_RES_NAME NEW_RES_NAME 
-    ect res status [--workspace WS_NAME] RES_NAME 
+    ect res set RES_NAME OP_NAME [OP_ARGS...] 
+    ect res del RES_NAME 
+    ect res load RES_NAME DATA_SOURCE_NAME [--time TIME] 
+    ect res read RES_NAME FILE[,FORMAT[,READER_ARGS...]]
+    ect res write RES_NAME {[ATTR_NAME=]FILE[,FORMAT[,WRITER_ARGS...]]}
+    ect res write-all  :)
+    ect res rename OLD_RES_NAME NEW_RES_NAME 
+    ect res status RES_NAME 
 
 The following commands are used to manage the ECT WebAPI service:
 
