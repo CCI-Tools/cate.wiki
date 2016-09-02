@@ -22,7 +22,7 @@ In the following some random notes regarding the implementation of workspaces in
 
 ## ECT WebAPI (Webservice)
 
-Although the WebAPI webservice is intended to maintain state (workspace variables, dataset cache files), it may be implemented using a RESTful style. To make this possible, workspaces, workspace variables, datasets, data sources would be modeled as service resources and each REST call would contain all identifiers of all participating resources in that call. We may not need to address full REST-enabled scalability now, which would require location-independent resources shared over multiple WS instances. (See demo server in https://github.com/CCI-Tools/demo/blob/master/backend/ccitbxws/main.py)
+Although the WebAPI webservice is intended to maintain state (workspace variables, dataset cache files), it may be implemented using a [RESTful style](https://de.wikipedia.org/wiki/Representational_State_Transfer). To make this possible, workspaces, workspace variables, datasets, data sources would be modeled as service resources and each REST call would contain all identifiers of all participating resources in that call. We may not need to address full REST-enabled scalability now, which would require location-independent resources shared over multiple WS instances. (See demo server in https://github.com/CCI-Tools/demo/blob/master/backend/ccitbxws/main.py)
 
 The ECT WebAPI code should be in package `ect.webapi` and included in the `ect-core` repository to minimise deployment problems and configuration control issues. 
 
@@ -42,6 +42,8 @@ Subscribe to ECT WebAPI state changes (e.g. indirectly by starting state polls)
 * Manipulate opened workspace
 * React to opened workspace state changes
 * Close, save workspace
+
+The WebAPI should set a _lock_ on a webspace when the user opens it and remove the lock when user closes it. This way, we avoid that a second WebAPI process (or any other client using the Webspaces API) can unintentionally modify workspace resources whose new values wouldn't be reflected in the WebAPI that opened the workspace.
 
 ### Shutdown Phase
 
