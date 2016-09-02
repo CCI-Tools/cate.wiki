@@ -39,4 +39,3 @@ The following commands are used to manage the ECT WebAPI service:
     ect webapi start
     ect webapi stop
     ect webapi status
-    ect webapi list
