@@ -12,11 +12,12 @@
 
 
 ## Example 1
-This is an example ESGF search query which returns a JSON serialisation: 
+An ESGF JSON query for `type=Dataset` and `project=esacci`:
 
     https://esgf-index1.ceda.ac.uk/esg-search/search/?type=Dataset&offset=0&limit=10000&replica=false&latest=true&project=esacci&format=application%2Fsolr%2Bjson
 
 ## Example 2
+An ESGF JSON query for `type=File` and `dataset_id=esacci.OC.day.L3S.RRS.multi-sensor.multi-platform.MERGED.1-0.r1.v20160704|esgf-data1.ceda.ac.uk`:
 
     http://esgf-index1.ceda.ac.uk/esg-search/search/?type=File&offset=0&limit=10000&replica=false&fields=url%2Ctitle&dataset_id=esacci.OC.day.L3S.RRS.multi-sensor.multi-platform.MERGED.1-0.r1.v20160704%7Cesgf-data1.ceda.ac.uk&format=application%2Fsolr%2Bjson
 
