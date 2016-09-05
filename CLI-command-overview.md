@@ -6,8 +6,10 @@ The basic CLI commands are:
     ect ds sync DATA_SOURCE_NAME [--time TIME[,TIME]]
     ect ds info DATA_SOURCE_NAME
 
-    ect op list [--tag TAG]
-    ect op info OP_NAME 
+    ect op list [--pattern PATTERN][--tag TAG]
+    ect op info OP_NAME
+
+    ect pi list [--pattern PATTERN] 
 
     ect run {--write [ATTR_NAME=]FILE[,FORMAT,[WRITER_ARGS...]]} OP_NAME [OP_ARGS...] 
 
