@@ -14,11 +14,11 @@
 ## Example 1
 This is an example ESGF search query which returns a JSON serialisation: 
 
-    https://esgf-index1.ceda.ac.uk/esg-search/search/?offset=0&limit=10000&type=Dataset&replica=false&latest=true&project=esacci&cci_project=GHRSST&facets=project%2Ccci_project%2Ctime_frequency%2Cprocessing_level%2Cdata_type%2Csensor_id%2Cplatform_id%2Cproduct_string%2Cproduct_version%2Crealization%2Cvariable%2Cvariable_long_name%2Ccf_standard_name%2Cdata_node&format=application%2Fsolr%2Bjson
+    https://esgf-index1.ceda.ac.uk/esg-search/search/?type=Dataset&offset=0&limit=10000&replica=false&latest=true&project=esacci&format=application%2Fsolr%2Bjson
 
 ## Example 2
 
-    http://esgf-index1.ceda.ac.uk/esg-search/search/?offset=0&limit=10000&type=File&replica=false&dataset_id=esacci.OC.day.L3S.RRS.multi-sensor.multi-platform.MERGED.1-0.r1.v20160704%7Cesgf-data1.ceda.ac.uk&format=application%2Fsolr%2Bjson
+    http://esgf-index1.ceda.ac.uk/esg-search/search/?type=File&offset=0&limit=10000&replica=false&fields=url%2Ctitle&dataset_id=esacci.OC.day.L3S.RRS.multi-sensor.multi-platform.MERGED.1-0.r1.v20160704%7Cesgf-data1.ceda.ac.uk&format=application%2Fsolr%2Bjson
 
 ## Example 3
 
