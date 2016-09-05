@@ -18,7 +18,7 @@ This is an example ESGF search query which returns a JSON serialisation:
 
 ## Example 2
 
-    http://esgf-index1.ceda.ac.uk/esg-search/search/?offset=0&limit=10000&dataset_id=esacci.OC.day.L3S.RRS.multi-sensor.multi-platform.MERGED.1-0.r1.v20160704%7Cesgf-data1.ceda.ac.uk&type=File&format=application%2Fsolr%2Bjson
+    http://esgf-index1.ceda.ac.uk/esg-search/search/?offset=0&limit=10000&type=File&replica=false&dataset_id=esacci.OC.day.L3S.RRS.multi-sensor.multi-platform.MERGED.1-0.r1.v20160704%7Cesgf-data1.ceda.ac.uk&format=application%2Fsolr%2Bjson
 
 ## Example 3
 
