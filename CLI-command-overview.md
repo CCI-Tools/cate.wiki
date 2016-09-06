@@ -2,21 +2,21 @@ This page describes a list of all CLI command that we intend to implement.
 
 The basic CLI commands are:
 
-    ect ds list [--pattern PATTERN]
-    ect ds sync DATA_SOURCE_NAME [--time TIME[,TIME]]
-    ect ds info DATA_SOURCE_NAME
+    ect ds list [--query QUERY_EXPR]
+    ect ds sync DS_ID [--time DATE1[,DATE2]]
+    ect ds info DS_ID 
 
-    ect op list [--pattern PATTERN][--tag TAG]
+    ect op list [--query QUERY_EXPR]
     ect op info OP_NAME
 
-    ect pi list [--pattern PATTERN] 
+    ect pi list [--query QUERY_EXPR] 
 
-    ect run {--write [ATTR_NAME=]FILE[,FORMAT,[WRITER_ARGS...]]} OP_NAME [OP_ARGS...] 
+    ect run {--load DS_NAME=DS_ID[,DATE1[,DATE2]]} {--read INP_NAME=FILE[,FORMAT]} {--write [OUT_NAME=]FILE[,FORMAT]} OP_NAME [OP_ARGS...] 
 
     ect gui
 
 
-Note that `OP_NAME` above may also refer to a workflow JSON file path.
+Note that `OP_NAME` above may also refer to a workflow JSON file path. QUERY_EXPR may be a simple wildcard string, or a dictionary comprising FIELD_NAME:PATTERN elements separated by comma. See also query syntax used by the [ESGF Search RESTful API](https://www.earthsystemcog.org/projects/cog/esgf_search_restful_api).
 
 Additional commands require a current [[Workspace|Workspaces]] which is a current working directory containing a sub-directory `.ect-workspace`. (This is similar to the `git` tool, whose sub-commands expect that the current working directory is a repository, i.e. a directory containing a `.git` sub-directory.). 
 
@@ -31,7 +31,7 @@ The following commands require a current workspace and manage _workspace resourc
     ect res del RES_NAME 
     ect res load RES_NAME DATA_SOURCE_NAME [--time TIME] 
     ect res read RES_NAME FILE[,FORMAT[,READER_ARGS...]]
-    ect res write RES_NAME {[ATTR_NAME=]FILE[,FORMAT[,WRITER_ARGS...]]}
+    ect res write RES_NAME {[OUT_NAME=]FILE[,FORMAT[,WRITER_ARGS...]]}
     ect res write-all  :)
     ect res rename OLD_RES_NAME NEW_RES_NAME 
     ect res status RES_NAME 
