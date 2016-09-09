@@ -16,3 +16,5 @@ We first given some basic design constraints/requirements (ordered by priority):
 
 * The data model is basically defined and implemented in the Python backend and follows the concept of the [Redux](http://redux.js.org/) state container.
 * Actual data model state changes only occur in the backend webapi state. The frontend polls for changes in regular intervals, e.g. 100ms. On change, only the sub-path including the changed nodes of the data model tree are returned to the frontend. The frontend will apply the node changes into it's own data model representation and update it's GUI accordingly.
+* Because all state is in the backend, user could use the CLI to basically perform the majority of functions that are available through the GUI. This also includes creating a new data model instance, modifying it's state and then saving it. If the CLI operates through the webapi, the CLI changes would propagated to a running frontend (and vice versa)!
+* The data model we are talking about here is basically the [[Workspace]] which includes a _workflow_ of _parameterised data operations_.
