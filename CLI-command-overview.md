@@ -18,7 +18,7 @@ The basic CLI commands are:
 
 Note that `OP_NAME` above may also refer to a workflow JSON file path. QUERY_EXPR may be a simple wildcard string, or a dictionary comprising FIELD_NAME:PATTERN elements separated by comma. See also query syntax used by the [ESGF Search RESTful API](https://www.earthsystemcog.org/projects/cog/esgf_search_restful_api).
 
-Additional commands require a current [[Workspace|Workspaces]] which is a current working directory containing a sub-directory `.ect-workspace`. (This is similar to the `git` tool, whose sub-commands expect that the current working directory is a repository, i.e. a directory containing a `.git` sub-directory.). 
+Additional commands require a current [[Workspace|Workspace Concept]] which is a current working directory containing a sub-directory `.ect-workspace`. (This is similar to the `git` tool, whose sub-commands expect that the current working directory is a repository, i.e. a directory containing a `.git` sub-directory.). 
 
 The following commands manage workspaces:
 
