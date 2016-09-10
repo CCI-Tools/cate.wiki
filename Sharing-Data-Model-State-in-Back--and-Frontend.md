@@ -20,4 +20,23 @@ We first given some basic design constraints/requirements (ordered by priority):
 * The data model we are talking about here is basically the [[Workspace Concept]] which includes a _workflow_ of _parameterised data operations_.
 
 ## See also
-* https://github.com/alexkuz/flask-react-boilerplate
+
+1. TUTORIAL: TOUR OF HEROES: https://angular.io/docs/ts/latest/tutorial/
+2. ANGULAR RESOURCES: https://angular.io/docs/ts/latest/resources.html
+3. MANAGING STATE IN ANGULAR 2 APPLICATIONS: http://victorsavkin.com/post/137821436516/managing-state-in-angular-2-applications
+4. Getting Started with React/Redux: 
+   * https://egghead.io/series/getting-started-with-redux
+   * https://github.com/tayiorbeii/egghead.io_redux_course_notes
+   * https://github.com/sadams/todo-redux-react-webpack
+   * https://github.com/reactjs/redux/blob/master/docs/FAQ.md#general-when-to-use
+   * http://stackoverflow.com/questions/32461229/why-use-redux-over-facebook-flux
+   * https://github.com/evancz/elm-architecture-tutorial/
+   * https://github.com/petehunt/react-howto
+   * http://redux.js.org/docs/introduction/Motivation.html
+
+## Random notes
+
+* [PhosphorJS](https://github.com/phosphorjs) the Desktop Toolkit von Continuum Analytics, is written in [TypeScript](https://www.typescriptlang.org/) (TS).
+* PhosphorJS also works with Electron. Norman has a prototype.
+* Angular 2 works also with plain JavaScript, not just TypeScript
+* Flask backend + React frontend: https://github.com/alexkuz/flask-react-boilerplate
