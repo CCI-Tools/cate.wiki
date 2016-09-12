@@ -15,9 +15,12 @@ We first given some basic design constraints/requirements (ordered by priority):
 ## Design ideas
 
 * The data model is basically defined and implemented in the Python backend and follows the concept of the [Redux](http://redux.js.org/) state container.
-* Actual data model state changes only occur in the backend webapi state. The frontend polls for changes in regular intervals, e.g. 100ms. On change, only the sub-path including the changed nodes of the data model tree are returned to the frontend. The frontend will apply the node changes into it's own data model representation and update it's GUI accordingly.
+* Actual data model state changes only occur in the backend WebAPI state. The frontend polls for changes in regular intervals, e.g. 50 ms. On change, only the sub-path including the changed nodes of the data model tree are returned to the frontend, or just the _actions_ that manipulated the data model state are returned. The frontend will apply the node changes (i.e. applying the actions) into it's own data model representation and update it's GUI accordingly. The UML sequence diagram below explains this idea.
 * Because all state is in the backend, user could use the CLI to basically perform the majority of functions that are available through the GUI. This also includes creating a new data model instance, modifying it's state and then saving it. If the CLI operates through the WebAPI, the CLI changes would propagated to a running frontend (and vice versa)!
 * The data model we are talking about here is basically the [[Workspace Concept]] which includes a _workflow_ of _parameterised data operations_.
+
+
+!["React" pattern](https://github.com/CCI-Tools/ect-core/blob/workspace/doc/source/_static/uml/webapi_seq.png)
 
 ## See also
 
