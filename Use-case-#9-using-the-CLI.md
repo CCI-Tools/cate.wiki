@@ -7,7 +7,7 @@ For all CLI commands see [[CLI command overview]].
     ect ds list -n cloud
 
     ect ws init
-    ect res open aero2007 ds_name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY start_time 2007 end_time=2007
+    ect res open aero2007 ds_name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY start_time=2007 end_time=2007
     ect res open cloud2007 ds_name=CLOUD_L3S_MERGED_PHASE1_V1.0 start_time=2007 end_time=2007
 
 The `ect res load` command automatically downloads the data, if it not already available on the local computer.
