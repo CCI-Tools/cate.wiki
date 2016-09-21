@@ -25,13 +25,13 @@ will list all commands that have a tag that matches '*geom*'.
 
 ### 3. 
 
-    ect op info ect.ops.coregister
+    ect op info ect.ops.coregistration.coregister
 
-will print help and list all parameters of operation 'ect.ops.coregister'.
+will print help and list all parameters of operation `ect.ops.coregistration.coregister`.
 
 ### 4.
 
-    ect res set cl07cr ect.ops.coregister ds_master=oz07 ds_slave=cl07 method=nearest
+    ect res set cl07cr ect.ops.coregistration.coregister ds_master=oz07 ds_slave=cl07 method=nearest
 
 
 ### 5. 
