@@ -7,14 +7,14 @@ For all CLI commands see [[CLI command overview]].
     ect ds list -n cloud
 
     ect ws init
-    ect res open aero2007 ds_name=AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY start_time=2007 end_time=2007
-    ect res open cloud2007 ds_name=CLOUD_L3S_MERGED_PHASE1_V1.0 start_time=2007 end_time=2007
+    ect res open cl07 esacci.CLOUD.mon.L3C.CLD_PRODUCTS.MODIS.Terra.MODIS_TERRA.1-0.r1 2007
+    ect res open oz07 esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007
 
 The `ect res load` command automatically downloads the data, if it not already available on the local computer.
 This process, called _syncing_, can be invoked manually, too:
 
-    ect ds sync AEROSOL_ATSR2_ORAC_L3_V3.02_MONTHLY  --time 2007
-    ect ds sync CLOUD_L3S_MERGED_PHASE1_V1.0  --time 2007
+    ect ds sync esacci.CLOUD.mon.L3C.CLD_PRODUCTS.MODIS.Terra.MODIS_TERRA.1-0.r1 2007
+    ect ds sync esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007
  
 
 ### 2. Co-Registration
@@ -25,13 +25,13 @@ will list all commands that have a tag that matches '*geom*'.
 
 ### 3. 
 
-    ect op help ect.ops.coregister
+    ect op info ect.ops.coregister
 
 will print help and list all parameters of operation 'ect.ops.coregister'.
 
 ### 4.
 
-    ect res set cloud2007ga ect.ops.coregister master=aero2007 slave=cloud2007 method=nearest
+    ect res set cl07cr ect.ops.coregister ds_master=oz07 ds_slave=cl07 method=nearest
 
 
 ### 5. 
@@ -51,7 +51,7 @@ n.a.
 
 ### 14. to 17. Time Series Plot
 
-    ect op list --tag visual
+    ect op list -t plot
     ect op help ect.ops.timeseriesplot
 
     ect run --write tsplot.png ect.ops.timeseriesplot cloud2007ga.aerosol_optical_depth cloud2007.cloud_cover lat=13 lon=42 multiple_datasets=true
