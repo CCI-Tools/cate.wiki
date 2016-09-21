@@ -48,3 +48,11 @@ An ESGF JSON query for `type=File` and `dataset_id=esacci.OC.day.L3S.RRS.multi-s
           </csw:Constraint>
       </csw:Query>
     </csw:GetRecords>' http://csw1.cems.rl.ac.uk/geonetwork-CEDA/srv/eng/csw-CEDA-CCI
+
+
+## Example 4
+
+OPeNDAP accesss:
+
+    http://esgf-data1.ceda.ac.uk/thredds/dodsC/esg_esacci/sst/data/lt/ATSR/L3U/v01.1/AATSR/2002/07/30/20020730174408-ESACCI-L3U_GHRSST-SSTskin-AATSR-LT-v02.0-fv01.1.nc.html
+
