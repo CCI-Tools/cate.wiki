@@ -42,7 +42,7 @@ Prioritization:
 * B: make it possible to access local data
 * B: when an ect command starts the service and then fails to execute the actual command,
      the service is still up and running --> auto close required, must detect service inactivity
-* B: "ect res plot" sould be able to also plot multi-variables, plots shall include images (or "ect res imshow")
+* B: "ect res plot" should be able to also plot multi-variables, plots shall include images (or "ect res imshow")
 * H: "ect res plot" blocks the caller --> service response timeout
 * H: service logging shall not occur on stdout if it is called by other than ect-webapi
 * H: "ect ws status" should also say how many workspaces are opened & modified/saved
@@ -70,26 +70,30 @@ Prioritization:
 * H: "ect ws status [WS]" must print nicely all workflow steps (SoW requirement!)
 * H: "ect op info OP" must print op parameters and return values 
 * H: Catch exceptions when calling into ECT API functions, print kind error messages, add -e option to print stack traces
-* H: Print data sources (from ODP) and data sourcesvariable names 
+* H: Print data sources (from ODP) and a data source's variable names 
 * H: "ect run --read p=2010_precipitation.nc --write ts.nc ect.ops.timeseries.timeseries ds=p lat=53 lon=10"
 * H: Workspaces:
   "ect init"
   "ect read p 2010_precipitation.nc"
   "ect set ts ect.ops.timeseries.timeseries ds=p lat=53 lon=10
   "ect write ts ts.nc
-* M: Harmonise all error messages and their formats 
+* M: Harmonize all error messages and their formats 
 * M: Use common query syntax to search and explore things that can be listed 
 
 ## WebAPI service requirements
 
 ### Open
 
-* B: when service process starts, its CWD remains the initial one, although the CLI's CWD changes which results in different interpretations of "."
-* H: service exceptions shall be reported by tracebacks
 * H: service logging shall not occur on stdout if it is called by other than ect-webapi
 * H: WebAPI shall write log file, currently it prints to the console
 * M: "ect run" and "ect res write" implementations in the WebAPI must execute asynchronously, 
   WebAPI requires a get_workspace_resource_state()
+
+### Done
+
+* B: when service process starts, its CWD remains the initial one, although the CLI's CWD changes which results in different interpretations of "."
+* H: service exceptions shall be reported by tracebacks
+
 
 ## Other
 
