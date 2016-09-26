@@ -39,6 +39,7 @@ Prioritization:
 
 ### Open
 
+* B: make it possible to access local data
 * B: when an ect command starts the service and then fails to execute the actual command,
      the service is still up and running --> auto close required, must detect service inactivity
 * B: "ect res plot" sould be able to also plot multi-variables, plots shall include images (or "ect res imshow")
