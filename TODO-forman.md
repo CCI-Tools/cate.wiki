@@ -48,6 +48,7 @@ Prioritization:
 * H: "ect res rename N1 N2" 
 * H: "ect ds sync ..." --> should be able to configure ECT data root directory, by deafault it is '~/.ect/data_stores'
 * H: CLI needs auto-completion for many commands that require input of long, unhandy names (data sources, operations, variables)
+* M: rename "ect ws clean" into "ect ws clear"
 * M: Adapt progress bar length to terminal size, use shutil.get_terminal_size()
 * M: "ect ds del DS" to get rid of locally cached datasets
 * M: "ect ds info DS" should print sync status (temporal coverage required) incl. local data allocation
