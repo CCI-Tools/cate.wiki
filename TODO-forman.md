@@ -84,6 +84,7 @@ Prioritization:
 
 ### Open
 
+* H: service exceptions shall be reported by tracebacks
 * H: service logging shall not occur on stdout if it is called by other than ect-webapi
 * H: WebAPI shall write log file, currently it prints to the console
 * M: "ect run" and "ect res write" implementations in the WebAPI must execute asynchronously, 
