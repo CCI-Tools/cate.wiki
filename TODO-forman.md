@@ -1,4 +1,4 @@
-This page lists any ECT TODOs that come into [my](https://github.com/forman) mind regarding the upcoming ECT release. Some of them can already be found in the ECT [Issue Tracker](https://github.com/CCI-Tools/ect-core/issues) while others are temporary tasks that don't need a representation as a publicly visible issue.
+This page lists any ECT ideas, tasks, issues that come into [my](https://github.com/forman) mind regarding the upcoming ECT release. Some of them can already be found in the ECT [Issue Tracker](https://github.com/CCI-Tools/ect-core/issues) while others are temporary tasks that don't need a representation as a publicly visible issue.
 
 Prioritization:
 
