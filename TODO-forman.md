@@ -39,10 +39,8 @@ Prioritization:
 
 ### Open
 
-* B: make it possible to access local data
-* B: when an ect command starts the service and then fails to execute the actual command,
-     the service is still up and running --> auto close required, must detect service inactivity
-* B: "ect res plot" should be able to also plot multi-variables, plots shall include images (or "ect res imshow")
+* B: "ect res open" should allow for accessing a local dataset comprising multiple files
+* H: "ect res plot" should be able to also plot multi-variables, plots shall include images (or "ect res imshow")
 * H: "ect res plot" blocks the caller --> service response timeout
 * H: service logging shall not occur on stdout if it is called by other than ect-webapi
 * H: "ect ws status" should also say how many workspaces are opened & modified/saved
@@ -60,6 +58,8 @@ Prioritization:
 
 ### Done
 
+* B: when an ect command starts the service and then fails to execute the actual command,
+     the service is still up and running --> auto close required, must detect service inactivity
 * H: "ect res del" 
 * H: "ect run" --> if return type of op is NoneType, we should not write anything to terminal 
 * H: "ect res set" shall validate OP arguments #25
