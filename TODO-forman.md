@@ -84,6 +84,7 @@ Prioritization:
 
 ### Open
 
+* B: when service process starts, its CWD remains the initial one, although the CLI's CWD changes which results in different interpretations of "."
 * H: service exceptions shall be reported by tracebacks
 * H: service logging shall not occur on stdout if it is called by other than ect-webapi
 * H: WebAPI shall write log file, currently it prints to the console
