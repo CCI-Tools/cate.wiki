@@ -24,7 +24,7 @@ Prioritization:
 * M: Op: derive additional operation header info: file, module, version, etc
 * M: Op: @op(aliases=[name1, ...])
 * M: util/io/cli: we should harmonize/revise time range usage, e.g. use of TimeRange tuple, use of date and datetime instances
-* L: WorkspaceManager: use base directory to resolve rel. paths
+* L: WorkspaceManager: use base directory to resolve relative paths
 * L: Use NodePort.has_value when converting workflow to JSON
 * L: Op: support positional arguments
 
@@ -39,14 +39,15 @@ Prioritization:
 
 ### Open
 
-* B: "ect res open" should allow for accessing a local dataset comprising multiple files
+* B: "ect res open" should allow for accessing a local dataset comprising multiple files (#41)
 * H: "ect res plot" should be able to also plot multi-variables, plots shall include images (or "ect res imshow")
 * H: "ect res plot" blocks the caller --> service response timeout
 * H: service logging shall not occur on stdout if it is called by other than ect-webapi
-* H: "ect ws status" should also say how many workspaces are opened & modified/saved
+* H: "ect ws list" should list all open workspaces & if they are modified/saved
 * H: "ect res rename N1 N2" 
 * H: "ect ds sync ..." --> should be able to configure ECT data root directory, by deafault it is '~/.ect/data_stores'
 * H: CLI needs auto-completion for many commands that require input of long, unhandy names (data sources, operations, variables)
+* M: add command that lists all the sub-commands at once
 * M: rename "ect ws clean" into "ect ws clear"
 * M: Adapt progress bar length to terminal size, use shutil.get_terminal_size()
 * M: "ect ds del DS" to get rid of locally cached datasets
