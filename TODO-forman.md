@@ -16,6 +16,7 @@ Prioritization:
 * H: Ops: tag them all!
 * H: Write Op development guide including descriptions of the various properties to be used
 * H: milestone v2: Model image outputs for CLI (write image) and WebAPI (start image tile service)
+* M: extract magic constants from code and identify those which may become ECT configuration settings, mark them by `# {{ect-config}}`
 * M: Workflow: invoke() --> execute()
 * M: remove mist of unnecessary @op_input
 * M: rename Monitor.NULL to Monitor.NONE
