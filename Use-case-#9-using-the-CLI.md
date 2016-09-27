@@ -62,8 +62,14 @@ The clouds dataset does not use datetime for time definition. Hence subset by in
     ect res set cc_africa_janoct ect.ops.subset.subset_temporal_index ds=cc_africa time_ind_min=0 time_ind_max=9
  
 
-### 13.
-n.a.
+### 13. Extract time series
+
+We'll extract spatial mean timeseries from both datasets.
+
+    ect res set cc_africa_ts ect.ops.timeseries.tseries_mean ds=cc_africa_janoct var=cc_total
+    ect res set oz_africa_ts ect.ops.timeseries.tseries_mean ds=oz_africa_janoct var=O3_du_tot
+
+This creates datasets that are like respective *_janoct datasets in all aspects with additional one dimensional (time) timeseries dataset variable, such as `cc_total_ts_mean`.
 
 ### 14. to 17. Time Series Plot
 
