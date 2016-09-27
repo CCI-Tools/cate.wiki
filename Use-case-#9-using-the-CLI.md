@@ -87,7 +87,7 @@ An alternative way would be to assign the timeseries plot in a first step to a r
 
     ect op list --tag compare
     ect op help ect.ops.pearson
-    ect run --write pearson.png ect.ops.pearson ds1=aero2007.aerosol_optical_depth ds2=cloud2007ga.cloud_cover
+    ect run --write pearson.txt ect.ops.pearson ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total_ts_mean var_x=O3_du_tot_ts_mean file=pearson.txt
 
 ### 23. to 27. Spatial Filtering 
 
