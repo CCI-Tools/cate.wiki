@@ -3,7 +3,7 @@ For all CLI commands see [[CLI command overview]].
 
 ### 1. Data product selection
 
-    ect ds list -n aero
+    ect ds list -n ozone
     ect ds list -n cloud
 
     ect ws init
@@ -15,8 +15,12 @@ This process, called _syncing_, can be invoked manually, too:
 
     ect ds sync esacci.CLOUD.mon.L3C.CLD_PRODUCTS.MODIS.Terra.MODIS_TERRA.1-0.r1 2007
     ect ds sync esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007
- 
 
+To select particular geophysical quantities to work with, use the 'select_var' operation:
+
+    ect res set cc_tot ect.ops.select.select_var ds=cl07 var=cc_total
+    ect res set oz_tot ect.ops.select.select_var ds=oz07 var=O3_du_tot
+ 
 ### 2. Co-Registration
 
     ect op list --tag geom
@@ -31,7 +35,7 @@ will print help and list all parameters of operation `ect.ops.coregistration.cor
 
 ### 4.
 
-    ect res set cl07cr ect.ops.coregistration.coregister ds_master=oz07 ds_slave=cl07 method=nearest
+    ect res set cl07cr ect.ops.coregistration.coregister ds_master=cc_tot ds_slave=oz_tot
 
 
 ### 5. 
