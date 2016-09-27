@@ -51,6 +51,13 @@ n.a
 ### 10. to 12. Temporal Filtering 
 according to 2. to 4.
 
+    ect res set oz_africa_janoct ect.ops.subset.subset_temporal ds=oz_africa time_min=2007-01-01 time_max=2007-10-30
+
+The clouds dataset does not use datetime for time definition. Hence subset by indices
+
+    ect res set cc_africa_janoct ect.ops.subset.subset_temporal_index ds=cc_africa time_ind_min=0 time_ind_max=9
+ 
+
 ### 13.
 n.a.
 
