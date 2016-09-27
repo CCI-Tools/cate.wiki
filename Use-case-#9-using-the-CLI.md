@@ -16,29 +16,30 @@ This process, called _syncing_, can be invoked manually, too:
     ect ds sync esacci.CLOUD.mon.L3C.CLD_PRODUCTS.MODIS.Terra.MODIS_TERRA.1-0.r1 2007
     ect ds sync esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007
 
+### 2.
 To select particular geophysical quantities to work with, use the 'select_var' operation:
 
     ect res set cc_tot ect.ops.select.select_var ds=cl07 var=cc_total
     ect res set oz_tot ect.ops.select.select_var ds=oz07 var=O3_du_tot
  
-### 2. Co-Registration
+### 3. Co-Registration
 
     ect op list --tag geom
 
 will list all commands that have a tag that matches '*geom*'.
 
-### 3. 
+### 4. 
 
     ect op info ect.ops.coregistration.coregister
 
 will print help and list all parameters of operation `ect.ops.coregistration.coregister`.
 
-### 4.
+### 5.
 
     ect res set cl07cr ect.ops.coregistration.coregister ds_master=cc_tot ds_slave=oz_tot
 
 
-### 5. 
+### 6. 
 n.a.
 
 ### 6. to 8. Spatial Filtering
