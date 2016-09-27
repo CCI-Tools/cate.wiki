@@ -7,8 +7,8 @@ For all CLI commands see [[CLI command overview]].
     ect ds list -n cloud
 
     ect ws init
-    ect res open cl07 esacci.CLOUD.mon.L3C.CLD_PRODUCTS.MODIS.Terra.MODIS_TERRA.1-0.r1 2007
-    ect res open oz07 esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007
+    ect res open cl07 esacci.CLOUD.mon.L3C.CLD_PRODUCTS.MODIS.Terra.MODIS_TERRA.1-0.r1 2007-01-01 2007-12-30
+    ect res open oz07 esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007-01-01 2007-12-30
 
 The `ect res load` command automatically downloads the data, if it not already available on the local computer.
 This process, called _syncing_, can be invoked manually, too:
