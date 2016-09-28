@@ -11,30 +11,30 @@ Prioritization:
 
 ### Open
 
-* H: Ops: provide a "var" function, which will be important for workflows/workspaces: def variable(ds:Dataset, name:str) -> DataArray AND/OR introduce a common op argument "variable: Union[None, str, List[str]]" which will be used to select variables
-* H: Ops: make sure all ops use "simple" values which can be converted from/to text or JSON. The @op_input decorators could make appropriate checks.
-* H: Ops: tag them all!
 * H: Write Op development guide including descriptions of the various properties to be used
 * H: milestone v2: Model image outputs for CLI (write image) and WebAPI (start image tile service)
-* M: extract magic constants from code and identify those which may become ECT configuration settings, mark them by `# {{ect-config}}`
 * M: Workflow: invoke() --> execute()
 * M: remove mist of unnecessary @op_input
-* M: rename Monitor.NULL to Monitor.NONE
 * M: io: find_reader/find_writer: if no file format given: extract ext and find all formats with that ext. Then continue as if format was given.
 * M: Op: skip operation of type Class. Rather, allow for registration of bound methods (instance functions)
 * M: Op: derive additional operation header info: file, module, version, etc
-* M: Op: @op(aliases=[name1, ...])
-* M: util/io/cli: we should harmonize/revise time range usage, e.g. use of TimeRange tuple, use of date and datetime instances
-* L: WorkspaceManager: use base directory to resolve relative paths
-* L: Use NodePort.has_value when converting workflow to JSON
 * L: Op: support positional arguments
 
 ### Done
 
+* B: Use NodePort.has_value when converting workflow to JSON (blocker because executed workspaces may include non-serializable values)
+* H: Ops: make sure all ops use "simple" values which can be converted from/to text or JSON. The @op_input decorators could make appropriate checks.
+* H: Ops: tag them all!
+* H: Ops: provide a "var" function, which will be important for workflows/workspaces: def variable(ds:Dataset, name:str) -> DataArray AND/OR introduce a common op argument "variable: Union[None, str, List[str]]" which will be used to select variables
 * H: Workflow: add __str__ method to all Nodes, so that command "ect ws status" can display nicely the workspace's workflow state 
+* M: extract magic constants from code and identify those which may become ECT configuration settings, mark them by `# {{ect-config}}`
 * M: Op: replace input property 'required' (bool) by 'position' (int) 
 * M: Op: perform same input validation for ops and workflows 
+* M: rename Monitor.NULL to Monitor.NONE
+* M: Op: @op(aliases=[name1, ...]) --> new solution: use short name "XXX" for "ect.ops.YYY.XXX"
+* M: util/io/cli: we should harmonize/revise time range usage, e.g. use of TimeRange tuple, use of date and datetime instances
 * L: So far we don't have any own exception types (partly DONE: we have WorkflowError, CommandError now)
+* L: WorkspaceManager: use base directory to resolve relative paths
 
 ## CLI requirements
 
@@ -42,13 +42,12 @@ Prioritization:
 
 * B: "ect res open" should allow for accessing a local dataset comprising multiple files (#41)
 * H: "ect res plot" should be able to also plot multi-variables, plots shall include images (or "ect res imshow")
-* H: "ect res plot" blocks the caller --> service response timeout
 * H: service logging shall not occur on stdout if it is called by other than ect-webapi
 * H: "ect ws list" should list all open workspaces & if they are modified/saved
 * H: "ect res rename N1 N2" 
-* H: "ect ds sync ..." --> should be able to configure ECT data root directory, by deafault it is '~/.ect/data_stores'
+* H: "ect ds sync ..." --> should be able to configure ECT data root directory, by deafault it is '~/.ect/data_stores' (#41)
 * H: CLI needs auto-completion for many commands that require input of long, unhandy names (data sources, operations, variables)
-* M: add command that lists all the sub-commands at once
+* M: "ect help" would lists all the sub-commands at once
 * M: rename "ect ws clean" into "ect ws clear"
 * M: Adapt progress bar length to terminal size, use shutil.get_terminal_size()
 * M: "ect ds del DS" to get rid of locally cached datasets
@@ -62,6 +61,7 @@ Prioritization:
 
 * B: when an ect command starts the service and then fails to execute the actual command,
      the service is still up and running --> auto close required, must detect service inactivity
+* H: "ect res plot" blocks the caller --> service response timeout
 * H: "ect res del" 
 * H: "ect run" --> if return type of op is NoneType, we should not write anything to terminal 
 * H: "ect res set" shall validate OP arguments #25
@@ -88,8 +88,8 @@ Prioritization:
 
 * H: service logging shall not occur on stdout if it is called by other than ect-webapi
 * H: WebAPI shall write log file, currently it prints to the console
-* M: "ect run" and "ect res write" implementations in the WebAPI must execute asynchronously, 
-  WebAPI requires a get_workspace_resource_state()
+* M: All "ect res" implementations in the WebAPI must execute asynchronously, 
+  therefore WebAPI requires a get_workspace_resource_state() which would be fed into a special Monitor
 
 ### Done
 
