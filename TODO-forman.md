@@ -86,13 +86,13 @@ Prioritization:
 
 ### Open
 
-* H: service logging shall not occur on stdout if it is called by other than ect-webapi
-* H: WebAPI shall write log file, currently it prints to the console
-* M: All "ect res" implementations in the WebAPI must execute asynchronously, 
+* H: All "ect res" implementations in the WebAPI must execute asynchronously, 
   therefore WebAPI requires a get_workspace_resource_state() which would be fed into a special Monitor
 
 ### Done
 
+* H: service logging shall not occur on stdout if it is called by other than ect-webapi
+* H: WebAPI shall write log file, currently it prints to the console
 * B: when service process starts, its CWD remains the initial one, although the CLI's CWD changes which results in different interpretations of "."
 * H: service exceptions shall be reported by tracebacks
 
