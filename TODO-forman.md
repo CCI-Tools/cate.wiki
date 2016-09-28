@@ -101,8 +101,6 @@ Prioritization:
 
 ### Open
 
-* H: Create software installer
-* H: gridtools geom arguments (Norman, Janis)
 * M: automated system testing approach (all)
 * H: giant ops clean-up (Janis)
   - filter --> select, also make sure aux-variables are included in the output dataset (option?)
@@ -113,5 +111,7 @@ Prioritization:
 
 ### Done
 
+* H: Create software installer
+* H: gridtools geom arguments (Norman, Janis)
 * H: 'sphinx_autodoc_annotation', so that Python 3 type annotations go into docs  (DONE)
 * H: cli with workspaces (Marco + Norman)
