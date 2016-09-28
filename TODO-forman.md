@@ -14,7 +14,7 @@ Prioritization:
 * H: Write Op development guide including descriptions of the various properties to be used
 * H: milestone v2: Model image outputs for CLI (write image) and WebAPI (start image tile service)
 * M: Workflow: invoke() --> execute()
-* M: remove mist of unnecessary @op_input
+* M: remove most of now unnecessary @op_input() calls, they slow down import of `ect.ops` modules
 * M: io: find_reader/find_writer: if no file format given: extract ext and find all formats with that ext. Then continue as if format was given.
 * M: Op: skip operation of type Class. Rather, allow for registration of bound methods (instance functions)
 * M: Op: derive additional operation header info: file, module, version, etc
@@ -40,15 +40,13 @@ Prioritization:
 
 ### Open
 
-* B: "ect res open" should allow for accessing a local dataset comprising multiple files (#41)
+* H: "ect ds sync ..." --> should be able to configure ECT data root directory, by default it is '~/.ect/data_stores' (#41)
 * H: "ect res plot" should be able to also plot multi-variables, plots shall include images (or "ect res imshow")
 * H: service logging shall not occur on stdout if it is called by other than ect-webapi
 * H: "ect ws list" should list all open workspaces & if they are modified/saved
 * H: "ect res rename N1 N2" 
-* H: "ect ds sync ..." --> should be able to configure ECT data root directory, by deafault it is '~/.ect/data_stores' (#41)
-* H: CLI needs auto-completion for many commands that require input of long, unhandy names (data sources, operations, variables)
+* M: CLI needs auto-completion for many commands that require input of long, unhandy names (data sources, operations, variables)
 * M: "ect help" would lists all the sub-commands at once
-* M: rename "ect ws clean" into "ect ws clear"
 * M: Adapt progress bar length to terminal size, use shutil.get_terminal_size()
 * M: "ect ds del DS" to get rid of locally cached datasets
 * M: "ect ds info DS" should print sync status (temporal coverage required) incl. local data allocation
@@ -59,6 +57,7 @@ Prioritization:
 
 ### Done
 
+* B: "ect res open" should allow for accessing a local dataset comprising multiple files (#41)
 * B: when an ect command starts the service and then fails to execute the actual command,
      the service is still up and running --> auto close required, must detect service inactivity
 * H: "ect res plot" blocks the caller --> service response timeout
