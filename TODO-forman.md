@@ -42,15 +42,13 @@ Prioritization:
 
 * H: "ect ds sync ..." --> should be able to configure ECT data root directory, by default it is '~/.ect/data_stores' (#41)
 * H: "ect res plot" should be able to also plot multi-variables, plots shall include images (or "ect res imshow")
-* H: service logging shall not occur on stdout if it is called by other than ect-webapi
-* H: "ect ws list" should list all open workspaces & if they are modified/saved
 * H: "ect res rename N1 N2" 
-* M: CLI needs auto-completion for many commands that require input of long, unhandy names (data sources, operations, variables)
 * M: "ect help" would lists all the sub-commands at once
 * M: Adapt progress bar length to terminal size, use shutil.get_terminal_size()
 * M: "ect ds del DS" to get rid of locally cached datasets
-* M: "ect ds info DS" should print sync status (temporal coverage required) incl. local data allocation
+* M: "ect ds info DS" should print sync status (temporal coverage required) incl. local data allocation (#14, #16)
 * M: "ect ds dashboard" --> ASCII art time coverage overview, cool!
+* M: CLI needs auto-completion for many commands that require input of long, unhandy names (data sources, operations, variables)
 * L: "ect res read NAME FILE [FORMAT] ..." --> Support reader-specific arguments (...)
 * L: "ect op register [--global|-g] WORKFLOW"
 * L: "ect ds list -q variable:temperature" --> use Lucense/Solr-like query syntax
@@ -60,6 +58,8 @@ Prioritization:
 * B: "ect res open" should allow for accessing a local dataset comprising multiple files (#41)
 * B: when an ect command starts the service and then fails to execute the actual command,
      the service is still up and running --> auto close required, must detect service inactivity
+* H: service logging shall not occur on stdout if it is called by other than ect-webapi
+* H: "ect ws list" should list all open workspaces & if they are modified/saved
 * H: "ect res plot" blocks the caller --> service response timeout
 * H: "ect res del" 
 * H: "ect run" --> if return type of op is NoneType, we should not write anything to terminal 
@@ -86,7 +86,7 @@ Prioritization:
 ### Open
 
 * H: All "ect res" implementations in the WebAPI must execute asynchronously, 
-  therefore WebAPI requires a get_workspace_resource_state() which would be fed into a special Monitor
+  therefore WebAPI requires a get_workspace_resource_state() which would be fed into a special Monitor (#51)
 
 ### Done
 
