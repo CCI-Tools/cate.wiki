@@ -13,8 +13,8 @@ For all CLI commands see [[CLI command overview]].
 The `ect res load` command automatically downloads the data, if it not already available on the local computer.
 This process, called _syncing_, can be invoked manually, too:
 
-    ect ds sync esacci.CLOUD.mon.L3C.CLD_PRODUCTS.MODIS.Terra.MODIS_TERRA.1-0.r1 2007
-    ect ds sync esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007
+    ect ds sync esacci.CLOUD.mon.L3C.CLD_PRODUCTS.AVHRR.NOAA-15.AVHRR_NOAA.1-0.r1 2007-01-01 2007-12-30
+    ect ds sync esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007-01-01 2007-12-30
 
 ### 2.
 To select particular geophysical quantities to work with, use the 'select_var' operation:
