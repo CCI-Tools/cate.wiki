@@ -19,8 +19,8 @@ This process, called _syncing_, can be invoked manually, too:
 ### 2.
 To select particular geophysical quantities to work with, use the 'select_var' operation:
 
-    ect res set cc_tot ect.ops.select.select_var ds=cl07 var=cc_total
-    ect res set oz_tot ect.ops.select.select_var ds=oz07 var=O3_du_tot
+    ect res set cc_tot select_var ds=cl07 var=cc_total
+    ect res set oz_tot select_var ds=oz07 var=O3_du_tot
  
 ### 3. Co-Registration
 
@@ -36,14 +36,14 @@ will print help and list all parameters of operation `ect.ops.coregistration.cor
 
 ### 5.
 
-    ect res set oz_tot_res ect.ops.coregistration.coregister ds_master=cc_tot ds_slave=oz_tot
+    ect res set oz_tot_res coregister ds_master=cc_tot ds_slave=oz_tot
 
 
 ### 6. to 8. Spatial Filtering
 according to 2. to 4.
 
-    ect res set oz_africa ect.ops.subset.subset_spatial ds=oz_tot_res lat_min=-40 lat_max=40 lon_min=-20 lon_max=60
-    ect res set cc_africa ect.ops.subset.subset_spatial ds=cc_tot lat_min=-40 lat_max=40 lon_min=-20 lon_max=60
+    ect res set oz_africa subset_spatial ds=oz_tot_res lat_min=-40 lat_max=40 lon_min=-20 lon_max=60
+    ect res set cc_africa subset_spatial ds=cc_tot lat_min=-40 lat_max=40 lon_min=-20 lon_max=60
 
 ### 9.
 n.a
@@ -51,23 +51,23 @@ n.a
 ### 10. to 12. Temporal Filtering 
 according to 2. to 4.
 
-    ect res set oz_africa_janoct ect.ops.subset.subset_temporal ds=oz_africa time_min='2007-01-01' time_max='2007-10-30'
+    ect res set oz_africa_janoct subset_temporal ds=oz_africa time_min='2007-01-01' time_max='2007-10-30'
 
 If on Linux, quotes enclosing datetime strings should be additionally escaped:
 
-    ect res set oz_africa_janoct ect.ops.subset.subset_temporal ds=oz_africa time_min=\'2007-01-01\' time_max=\'2007-10-30\'
+    ect res set oz_africa_janoct subset_temporal ds=oz_africa time_min=\'2007-01-01\' time_max=\'2007-10-30\'
 
 The clouds dataset does not use datetime for time definition. Hence subset by indices
 
-    ect res set cc_africa_janoct ect.ops.subset.subset_temporal_index ds=cc_africa time_ind_min=0 time_ind_max=9
+    ect res set cc_africa_janoct subset_temporal_index ds=cc_africa time_ind_min=0 time_ind_max=9
  
 
 ### 13. Extract time series
 
 We'll extract spatial mean timeseries from both datasets.
 
-    ect res set cc_africa_ts ect.ops.timeseries.tseries_mean ds=cc_africa_janoct var=cc_total
-    ect res set oz_africa_ts ect.ops.timeseries.tseries_mean ds=oz_africa_janoct var=O3_du_tot
+    ect res set cc_africa_ts tseries_mean ds=cc_africa_janoct var=cc_total
+    ect res set oz_africa_ts tseries_mean ds=oz_africa_janoct var=O3_du_tot
 
 This creates datasets that are like respective *_janoct datasets in all aspects with additional one dimensional (time) timeseries dataset variable, such as `cc_total_ts_mean`.
 
@@ -87,7 +87,7 @@ An alternative way would be to assign the timeseries plot in a first step to a r
 
     ect op list --tag compare
     ect op help ect.ops.pearson
-    ect run --write pearson.txt ect.ops.pearson ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total_ts_mean var_x=O3_du_tot_ts_mean file=pearson.txt
+    ect run --write pearson.txt pearson_correlation ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total_ts_mean var_x=O3_du_tot_ts_mean file=pearson.txt
 
 ### 23. to 27. Spatial Filtering 
 
