@@ -42,8 +42,8 @@ will print help and list all parameters of operation `ect.ops.coregistration.cor
 ### 6. to 8. Spatial Filtering
 according to 2. to 4.
 
-    ect res set oz_africa subset_spatial ds=oz_tot_res lat_min=30 lat_max=20 lon_min=25 lon_max=40
-    ect res set cc_africa subset_spatial ds=cc_tot lat_min=30 lat_max=20 lon_min=25 lon_max=40
+    ect res set oz_africa subset_spatial ds=oz_tot_res lat_min=20 lat_max=30 lon_min=25 lon_max=40
+    ect res set cc_africa subset_spatial ds=cc_tot lat_min=20 lat_max=30 lon_min=25 lon_max=40
 
 ### 9.
 n.a
