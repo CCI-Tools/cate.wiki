@@ -6,7 +6,7 @@ For all CLI commands see [[CLI command overview]].
     ect ds list -n ozone
     ect ds list -n cloud
 
-    ect ws init
+    ect ws start
     ect res open cl07 esacci.CLOUD.mon.L3C.CLD_PRODUCTS.AVHRR.NOAA-15.AVHRR_NOAA.1-0.r1 2007-01-01 2007-12-30
     ect res open oz07 esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007-01-01 2007-12-30
 
