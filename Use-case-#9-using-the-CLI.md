@@ -87,7 +87,7 @@ An alternative way would be to assign the timeseries plot in a first step to a r
 
     ect op list --tag correlation
     ect op help pearson_correlation
-    ect res set pearson pearson_correlation ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total_ts_mean var_x=O3_du_tot_ts_mean file=pearson.txt
+    ect res set pearson pearson_correlation ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total var_x=O3_du_tot file=pearson.txt
     ect res write pearson pearson.nc
 
 ### 23. to 27. Spatial Filtering 
