@@ -30,7 +30,7 @@ will list all commands that have a tag that matches '*geom*'.
 
 ### 4. 
 
-    ect op info ect.ops.coregistration.coregister
+    ect op info coregister
 
 will print help and list all parameters of operation `ect.ops.coregistration.coregister`.
 
