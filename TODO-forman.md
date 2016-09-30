@@ -42,8 +42,17 @@ Prioritization:
 
 * H: "ect ds sync ..." --> should be able to configure ECT data root directory, by default it is '~/.ect/data_stores' (#41)
 * H: "ect res plot" should be able to also plot multi-variables, plots shall include images (or "ect res imshow")
-* H: "ect res rename N1 N2" 
+* H: "ect res rename N1 N2"
+* H: "ect op tags" shows all operation tags in use with their frequencies
+* H: "ect op add WORKFLOW" adds a new WORKFLOW to operation registry
+* H: "ect op rem WORKFLOW" removes a WORKFLOW from operation registry
+* M: allow to configure visible data stores
+* M: develop generic data stores, e.g. based on OPeNDAP, so users can add new data stores by configuring the generic ones
 * M: "ect help" would lists all the sub-commands at once
+* M: "ect ds list" should also show timestamp of last remote metadata fetch
+* M: "ect ds list --fetch" forces fetching new up-to-date metadata (rather than using cache)
+* M: "ect ds list --stores" would lists all configured data stores
+* M: "ect ds list --tag TAG" would lists all data sources whose metadata fields textually contain TAG
 * M: Adapt progress bar length to terminal size, use shutil.get_terminal_size()
 * M: "ect ds del DS" to get rid of locally cached datasets
 * M: "ect ds info DS" should print sync status (temporal coverage required) incl. local data allocation (#14, #16)
