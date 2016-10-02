@@ -40,6 +40,7 @@ Prioritization:
 
 ### Open
 
+* H: "ect ws run OP" --> once this works fine, we may consider "ect res plot", "ect res print", "ect res write" just delegate to "ect ws run OP" with OP=plot, print, write
 * H: "ect ds sync ..." --> should be able to configure ECT data root directory, by default it is '~/.ect/data_stores' (#41)
 * H: "ect res plot" should be able to also plot multi-variables, plots shall include images (or "ect res imshow")
 * H: "ect res rename N1 N2"
