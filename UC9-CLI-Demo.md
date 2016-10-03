@@ -100,8 +100,6 @@ To plot the time-series and save the plot `plot_1D` operation can be used togeth
 
     ect ws run plot_1D ds=cc_africa_ts var=cc_total file=fig6.png
 
-On Linux, again, escape the quotes:
-
     ect ws run plot_1D ds=oz_africa_ts var=O3_du_tot file=fig7.png
 
 ### 8. Product-Moment Correlation (Pearson)
