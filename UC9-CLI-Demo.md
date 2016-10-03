@@ -39,10 +39,12 @@ We can plot the datasets and save the plots using the `plot_map` operation:
 
     ect ws run plot_map ds=cc_tot var=cc_total file=fig1.png
 
-![](ect-core/wiki_img/fig1.png)
+![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig1.png)
 
     ect ws run plot_map ds=oz_tot var=O3_du_tot file=fig2.png
- 
+
+![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig2.png) 
+
 ### 3. Co-Register the datasets
 
 The datasets now have different lat/lon definitions. This can be verified by using `ect res print`
@@ -63,6 +65,7 @@ To carry out coregistration, use `ect res set` again with appropriate operation 
 
     ect ws run plot_map ds=cc_tot_res var=cc_total file=fig3.png
 
+![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig3.png)
 
 ### 4. Spatial Filtering
 
@@ -73,7 +76,11 @@ To filter the datasets to contain only a particular region use the `subset_spati
 
     ect ws run plot_map ds=cc_africa var=cc_total file=fig4.png
 
+![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig4.png)
+
     ect ws run plot_map ds=cc_africa var=cc_total lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig5.png
+
+![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig5.png)
 
 ### 5. Temporal Filtering 
 
@@ -102,7 +109,11 @@ To plot the time-series and save the plot `plot_1D` operation can be used togeth
 
     ect ws run plot_1D ds=cc_africa_ts var=cc_total file=fig6.png
 
+![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig6.png)
+
     ect ws run plot_1D ds=oz_africa_ts var=O3_du_tot file=fig7.png
+
+![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig7.png)
 
 ### 8. Product-Moment Correlation (Pearson)
 
@@ -119,3 +130,5 @@ If both variables provided to the pearson_correlation operation have time/lat/lo
 
     ect res set pearson_map pearson_correlation ds_y=cc_africa_janoct ds_x=oz_africa_janoct var_y=cc_total var_x=O3_du_tot
     ect ws run plot_map ds=pearson_map var=corr_coef lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig8.png
+
+![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig8.png)
