@@ -71,6 +71,7 @@ To further filter the datasets to contain only a particular time-span, use `subs
 If on Linux, quotes enclosing datetime strings should be additionally escaped:
 
     ect res set oz_africa_janoct subset_temporal ds=oz_africa time_min=\'2007-01-01\' time_max=\'2007-10-30\'
+    ect res set cc_africa_janoct subset_temporal ds=cc_africa time_min=\'2007-01-01\' time_max=\'2007-10-30\'
 
 ### 6. Extract time series
 
@@ -83,7 +84,11 @@ This creates datasets that contain mean and std variables for both time-series.
 
 ### 7. Time Series Plot
 
-To plot the time-series and save the plot `plot_1D` operation can be used together with `ect res run` operation
+To plot the time-series and save the plot `plot_1D` operation can be used together with `ect res run` operation:
+
+    ect res run plot_1D ds=cc_africa_ts var=cc_total file='/home/ccitbx/Desktop/tseries.png'
+
+On Linux, again, escape the quotes:
 
     ect res run plot_1D ds=cc_africa_ts var=cc_total file=\'/home/ccitbx/Desktop/tseries.png\'
 
