@@ -57,7 +57,7 @@ To find out more about a particular operation, use `ect op info`
 
 To carry out coregistration, use `ect res set` again with appropriate operation parameters
 
-    ect res set oz_tot_res coregister ds_master=cc_tot ds_slave=oz_tot
+    ect res set cc_tot_res coregister ds_master=oz_tot ds_slave=cc_tot
 
     ect ws run plot_map ds=cc_tot_res var=cc_total file=fig3.png
 
@@ -66,8 +66,8 @@ To carry out coregistration, use `ect res set` again with appropriate operation 
 
 To filter the datasets to contain only a particular region use the `subset_spatial` operation.
 
-    ect res set oz_africa subset_spatial ds=oz_tot_res lat_min=20 lat_max=30 lon_min=25 lon_max=40
-    ect res set cc_africa subset_spatial ds=cc_tot lat_min=20 lat_max=30 lon_min=25 lon_max=40
+    ect res set oz_africa subset_spatial ds=oz_tot lat_min=20 lat_max=30 lon_min=25 lon_max=40
+    ect res set cc_africa subset_spatial ds=cc_tot_res lat_min=20 lat_max=30 lon_min=25 lon_max=40
 
     ect ws run plot_map ds=cc_africa var=cc_total file=fig4.png
 
