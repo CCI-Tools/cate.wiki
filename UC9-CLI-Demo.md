@@ -39,6 +39,8 @@ We can plot the datasets and save the plots using the `plot_map` operation:
 
     ect ws run plot_map ds=cc_tot var=cc_total file=fig1.png
 
+[[/wiki_img/fig1.png]]
+
     ect ws run plot_map ds=oz_tot var=O3_du_tot file=fig2.png
  
 ### 3. Co-Register the datasets
