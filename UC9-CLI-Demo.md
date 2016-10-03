@@ -102,7 +102,7 @@ To plot the time-series and save the plot `plot_1D` operation can be used togeth
 
 On Linux, again, escape the quotes:
 
-    ect ws run plot_1D ds=cc_africa_ts var=cc_total file=fig7.png
+    ect ws run plot_1D ds=oz_africa_ts var=cc_total file=fig7.png
 
 ### 8. Product-Moment Correlation (Pearson)
 
@@ -118,4 +118,4 @@ This will calculate the correlation coefficient along with the associated p_valu
 If both variables provided to the pearson_correlation operation have time/lat/lon dimensions and the lat/lon definition is the same, a pixel by pixel correlation will be carried out and result in the creation of two variables of the same lat/lon dimension - corr_coeff and p_value that can then be plotted on a map.
 
     ect res set pearson_map pearson_correlation ds_y=cc_africa_janoct ds_x=oz_africa_janoct var_y=cc_total var_x=O3_du_tot
-    ect ws run plot_map ds=pearson_map var=corr_coef file=fig8.png
+    ect ws run plot_map ds=pearson_map var=corr_coef lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig8.png
