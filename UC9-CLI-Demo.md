@@ -50,6 +50,7 @@ To find out more about a particular operation, use `ect op info`
     ect op info coregister
 
 To carry out coregistration, use `ect res set` again with appropriate operation parameters
+
     ect res set oz_tot_res coregister ds_master=cc_tot ds_slave=oz_tot
 
 
