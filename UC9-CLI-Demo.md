@@ -71,7 +71,7 @@ To filter the datasets to contain only a particular region use the `subset_spati
 
     ect ws run plot_map ds=cc_africa var=cc_total file=fig4.png
 
-    ect ws run plot_map ds=c_tot_africa var=cc_total lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig5.png
+    ect ws run plot_map ds=cc_tot_africa var=cc_total lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig5.png
 
 ### 5. Temporal Filtering 
 
