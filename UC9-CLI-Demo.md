@@ -34,6 +34,12 @@ To select particular geophysical quantities to work with, use the 'select_var' o
 
     ect res set cc_tot select_var ds=cl07 var=cc_total
     ect res set oz_tot select_var ds=oz07 var=O3_du_tot
+
+We can plot the datasets and save the plots using the `plot_map` operation:
+
+    ect ws run plot_map ds=cc_tot var=cc_total file=fig1.png
+
+    ect ws run plot_map ds=oz_tot var=O3_du_t0t file=fig2.png
  
 ### 3. Co-Register the datasets
 
@@ -53,6 +59,8 @@ To carry out coregistration, use `ect res set` again with appropriate operation 
 
     ect res set oz_tot_res coregister ds_master=cc_tot ds_slave=oz_tot
 
+    ect ws run plot_map ds=cc_tot_res var=cc_total file=fig3.png
+
 
 ### 4. Spatial Filtering
 
@@ -60,6 +68,10 @@ To filter the datasets to contain only a particular region use the `subset_spati
 
     ect res set oz_africa subset_spatial ds=oz_tot_res lat_min=20 lat_max=30 lon_min=25 lon_max=40
     ect res set cc_africa subset_spatial ds=cc_tot lat_min=20 lat_max=30 lon_min=25 lon_max=40
+
+    ect ws run plot_map ds=cc_africa var=cc_total file=fig4.png
+
+    ect ws run plot_map ds=c_tot_africa var=cc_total lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig5.png
 
 ### 5. Temporal Filtering 
 
@@ -86,18 +98,18 @@ This creates datasets that contain mean and std variables for both time-series.
 
 To plot the time-series and save the plot `plot_1D` operation can be used together with `ect ws run` operation:
 
-    ect ws run plot_1D ds=cc_africa_ts var=cc_total file='/home/ccitbx/Desktop/tseries.png'
+    ect ws run plot_1D ds=cc_africa_ts var=cc_total file=fig5.png
 
 On Linux, again, escape the quotes:
 
-    ect ws run plot_1D ds=cc_africa_ts var=cc_total file=\'/home/ccitbx/Desktop/tseries.png\'
+    ect ws run plot_1D ds=cc_africa_ts var=cc_total file=fig6.png
 
 ### 8. Product-Moment Correlation (Pearson)
 
 To carry out Pearson correlation on the mean time-series, `pearson_correlation` operation can be used.
 
     ect op list --tag correlation
-    ect res set pearson pearson_correlation ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total var_x=O3_du_tot file=\'/home/ccitbx/Desktop/pearson.txt\'
+    ect res set pearson pearson_correlation ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total var_x=O3_du_tot file=pearson.txt
 
 This will calculate the correlation coefficient along with the associated p_value for both mean time-series, as well as save the information in the given file. We can view the result using `ect res print`:
 
@@ -106,4 +118,4 @@ This will calculate the correlation coefficient along with the associated p_valu
 If both variables provided to the pearson_correlation operation have time/lat/lon dimensions and the lat/lon definition is the same, a pixel by pixel correlation will be carried out and result in the creation of two variables of the same lat/lon dimension - corr_coeff and p_value that can then be plotted on a map.
 
     ect res set pearson_map ds_y=cc_africa_janoct ds_x=oz_africa_janoct var_y=cc_total var_x=O3_du_tot
-    ect ws run plot_map ds=pearson_map var=corr_coef file=\'/home/ccitbx/corr_coeff.png\'
+    ect ws run plot_map ds=pearson_map var=corr_coef file=fig7.png
