@@ -99,7 +99,9 @@ To carry out Pearson correlation on the mean time-series, `pearson_correlation` 
     ect op list --tag correlation
     ect res set pearson pearson_correlation ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total var_x=O3_du_tot file=\'/home/ccitbx/Desktop/pearson.txt\'
 
-This will calculate the correlation coefficient along with the associated p_value for both mean time-series, as well as save the information in the given file.
+This will calculate the correlation coefficient along with the associated p_value for both mean time-series, as well as save the information in the given file. We can view the result using `ect res print`:
+
+    ect res print pearson
 
 If both variables provided to the pearson_correlation operation have time/lat/lon dimensions and the lat/lon definition is the same, a pixel by pixel correlation will be carried out and result in the creation of two variables of the same lat/lon dimension - corr_coeff and p_value that can then be plotted on a map.
 
