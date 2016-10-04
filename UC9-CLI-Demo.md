@@ -17,6 +17,12 @@ A climate scientist wishes to analyse potential correlations between Ozone and C
 Use `ds list` to list available products. You can filter them according to some name.
 
     ect ds list -n ozone
+
+    3 data sources found
+       1: esacci.OZONE.day.L3S.TC.GOME-2.Metop-A.MERGED.fv0100.r1
+       2: esacci.OZONE.day.L3S.TC.GOME.ERS-2.MERGED.fv0100.r1
+       3: esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1
+
     ect ds list -n cloud
 
 Create a new workspace.
