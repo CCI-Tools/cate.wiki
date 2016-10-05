@@ -1,7 +1,7 @@
 # Services
 
 * Main site: http://cci.esa.int/
-* ESA CCI ESGF at CEDA: https://esgf-index1.ceda.ac.uk/search/esacci-ceda/ (see example 1)
+* ESA CCI in [ESGF](http://esgf.llnl.gov/) at CEDA: https://esgf-index1.ceda.ac.uk/search/esacci-ceda/ (see example 1)
 * The ESGF Search RESTful API : https://www.earthsystemcog.org/projects/cog/esgf_search_restful_api
 * ESA CCI CSW at CEDA: http://csw1.cems.rl.ac.uk/geonetwork-CEDA/srv/eng/csw-CEDA-CCI (see example 2)
 * ESA CCI Vocabulary server at CEDA: http://vocab-test.ceda.ac.uk/
