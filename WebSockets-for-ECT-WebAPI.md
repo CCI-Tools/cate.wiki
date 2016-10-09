@@ -6,6 +6,8 @@ Why do we consider WebSockets for WebAPI - GUI communication? Here are a few rea
 ** Data (workflow step) changes to multiple views
 * This multiplies by number of users which we'll later have when using the WebAPI in the cloud
 
+*But*: By using [Cesium](https://cesiumjs.org/) and/or [OpenLayers](http://openlayers.org/) for the GUI, we may still be forced to implement a local, RESTful tiled image service so we can display tiled image layers such as [Web Map Tile Service](http://www.opengeospatial.org/standards/wmts) and similar.
+
 ## WebSockets Intro
 
 * https://en.wikipedia.org/wiki/WebSocket
@@ -20,3 +22,4 @@ Why do we consider WebSockets for WebAPI - GUI communication? Here are a few rea
 ## Getting Started
 
 * https://www.tutorialspoint.com/html5/html5_websocket.htm
+* https://www.html5rocks.com/en/tutorials/websockets/basics/
