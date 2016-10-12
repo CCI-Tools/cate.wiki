@@ -1,3 +1,13 @@
+
+***
+
+This page is outdated and should be deleted ASAP.
+The up-to-date information provided here is in [UC9 CLI Demo](https://github.com/CCI-Tools/ect-core/wiki/UC9-CLI-Demo).
+
+***
+
+
+
 This page describes how [use case #9 workflow](http://ect-core.readthedocs.io/en/latest/op_specs/uc_workflows/uc09_workflow.html) can be executed using the ECT CLI.  
 For all CLI commands see [[CLI command overview]].
 
