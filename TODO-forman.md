@@ -13,12 +13,13 @@ Prioritization:
 
 * H: Write Op development guide including descriptions of the various properties to be used
 * H: milestone v2: Model image outputs for CLI (write image) and WebAPI (start image tile service)
-* M: Workflow: invoke() --> execute()
+* M: milestone v2: op: rename `OpRegistration` --> `Operation`
+* M: milestone v2: workflow: rename `invoke()` --> `execute()`
 * M: remove most of now unnecessary @op_input() calls, they slow down import of `ect.ops` modules
 * M: io: find_reader/find_writer: if no file format given: extract ext and find all formats with that ext. Then continue as if format was given.
-* M: Op: skip operation of type Class. Rather, allow for registration of bound methods (instance functions)
-* M: Op: derive additional operation header info: file, module, version, etc
-* L: Op: support positional arguments
+* M: op: skip operation of type Class. Rather, allow for registration of bound methods (instance functions)
+* M: op: derive additional operation header info: file, module, version, etc
+* L: op: support positional arguments
 
 ### Done
 
