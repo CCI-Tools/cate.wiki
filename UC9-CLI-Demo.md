@@ -94,7 +94,7 @@ Running operation 'plot_map': Executing 4 workflow step(s)
 Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 2065.44ms
 ```
-![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig1.png)
+![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig1.png)
 
     ect ws run plot_map ds=oz_tot var=O3_du_tot file=fig2.png
 ```shell
@@ -103,7 +103,7 @@ Running operation 'plot_map': Executing 4 workflow step(s)
 Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 492.28ms
 ```
-![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig2.png) 
+![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig2.png) 
 
 ### 3. Co-Register the datasets
 
@@ -216,7 +216,7 @@ Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 661.99ms
 ```
 
-![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig3.png)
+![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig3.png)
 
 ### 4. Spatial Filtering
 
@@ -245,7 +245,7 @@ Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 512.15ms
 ```
 
-![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig4.png)
+![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig4.png)
 
     ect ws run plot_map ds=cc_africa var=cc_total lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig5.png
 ```shell
@@ -254,7 +254,7 @@ Running operation 'plot_map': Executing 7 workflow step(s)
 Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 451.17ms
 ```
-![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig5.png)
+![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig5.png)
 
 ### 5. Temporal Filtering 
 
@@ -312,7 +312,7 @@ Running operation 'plot_1D': Executing 11 workflow step(s)
 Operation 'plot_1D' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 543.42ms
 ```
-![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig6.png)
+![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig6.png)
 
     ect ws run plot_1D ds=oz_africa_ts var=O3_du_tot file=fig7.png
 ```shell
@@ -323,7 +323,7 @@ INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-cor
 (ect_env)ccitbx@ccitbx-VirtualBox:~/Development/ect-core$ 
 ```
 
-![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig7.png)
+![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig7.png)
 
 ### 8. Product-Moment Correlation (Pearson)
 
@@ -378,4 +378,4 @@ Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 458.77ms
 ```
 
-![](https://github.com/CCI-Tools/ect-core/blob/master/wiki_img/fig8.png)
+![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig8.png)
