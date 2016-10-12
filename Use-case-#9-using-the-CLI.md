@@ -1,7 +1,8 @@
 
 ***
 
-This page is outdated and should be deleted ASAP.
+# This page is outdated
+
 The up-to-date information provided here is in [UC9 CLI Demo](https://github.com/CCI-Tools/ect-core/wiki/UC9-CLI-Demo).
 
 ***
