@@ -2,7 +2,7 @@
 
 ## Environment
 
-We use Python 3.5+ and exploit its features. Developers are encouraged to use the [Miniconda](http://conda.pydata.org/miniconda.html) 64-bit environment. You can create a new development environment by using the `environment.yml` file located in the project root, type `conda create --file environment.yml`. This is also used by RDT to generate our docs, see [Docs on ReadTheDocs](https://github.com/CCI-Tools/ect-core/wiki/Docs-on-ReadTheDocs). 
+We use Python 3.5+ and exploit its features. Developers are encouraged to use the [Miniconda](http://conda.pydata.org/miniconda.html) 64-bit environment. You can create a new development environment by using the `environment.yml` file located in the project root, type `conda env create --file environment.yml`. This is also used by RDT to generate our docs, see [Docs on ReadTheDocs](https://github.com/CCI-Tools/ect-core/wiki/Docs-on-ReadTheDocs). 
 
 Don't use any platform-specific features of Python!
 
