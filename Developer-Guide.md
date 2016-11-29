@@ -10,7 +10,7 @@ Don't use any platform-specific features of Python!
 
 * Write good tests. Good tests are ones that test expected core behaviour. Bad tests make it hard to refactor production code towards better architecture. See article [Why Most Unit Testing is Waste](http://pythontesting.net/strategy/why-most-unit-testing-is-waste/). _Thanks, Ralf!_  
 * Target at 100% code coverage to make sure we don't access inexistent attributes, at least for a given test context. But remember that 100% code coverage does not imply 100% coverage of the possible configuration permutations (which can be close to infinity). Therefore it is still the quality of tests that provide value to the software and that result in high code coverage.  
-* Use `pytest` for testing, to run test with coverage type `py.test --cov=ect test`
+* Use `pytest` for testing, to run test with coverage type `pytest --cov=cate test`
 
 ## Git
 
@@ -23,7 +23,7 @@ Don't use any platform-specific features of Python!
 
 ## Code style
 
-Like most Python projects, we try to adhere to [PEP-8](https://www.python.org/dev/peps/pep-0008/) (Style Guide for Python Code) and [PEP-257](https://www.python.org/dev/peps/pep-0257/) (Docstring Conventions) with any modifications documented here. Be sure to read those documents if you intend to contribute code to ECT.
+Like most Python projects, we try to adhere to [PEP-8](https://www.python.org/dev/peps/pep-0008/) (Style Guide for Python Code) and [PEP-257](https://www.python.org/dev/peps/pep-0257/) (Docstring Conventions) with any modifications documented here. Be sure to read those documents if you intend to contribute code to Cate project.
 
 ## Spaces or tabs, etc
 
