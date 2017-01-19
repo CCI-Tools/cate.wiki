@@ -7,13 +7,16 @@
 
 ## Walkthrough
 To gather info about new operations use
+
     cate op list
     cate op info <op_name>
 
 To find data sources:
+
     cate ds list -n <name>
 
 To initialize the workspace:
+
     cate ws new
 
 ### LTA tool
