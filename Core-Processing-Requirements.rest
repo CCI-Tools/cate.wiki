@@ -1,4 +1,4 @@
-This page lists various ECT processing requirements and applications and how they are addressed by the various ECT interfaces. See also: `Reasons for CLI <https://github.com/CCI-Tools/ect-core/wiki/Reasons-for-CLI>`_
+This page lists various Cate processing requirements and applications and how they are addressed by the various Cate interfaces. See also: `Reasons for CLI <https://github.com/CCI-Tools/cate-core/wiki/Reasons-for-CLI>`_
 
 ====================================== ==================== ==================== ==================== ====================
 Requirement/Application                API Script [1]_      API REPL [2]_        CLI                  GUI
@@ -6,7 +6,7 @@ Requirement/Application                API Script [1]_      API REPL [2]_       
 Get help for operation or workflow     Yes, but...          Yes                  Yes                  Yes 
 Call operation or workflow             Yes                  No                   Yes                  Yes    
 Parameterise operation calls           Yes                  No                   Yes                  Yes                
-Call ECT from OS shell scripts	       Yes, but...          No                   Yes                  Yes
+Call Cate from OS shell scripts	       Yes, but...          No                   Yes                  Yes
 Batch processing	               Yes                  Yes, but...          Yes                  Yes, but...
 Service implementation	               Yes                  No                   Yes                  No
 Progress observation                   Yes, but... [3]_     Yes, but... [3]_     Yes                  Yes
@@ -14,8 +14,8 @@ Progress cancellation                  Yes, but... [3]_     Yes, but... [3]_    
 Logging                                Yes, but... [3]_     Yes, but... [3]_     Yes                  Yes
 ====================================== ==================== ==================== ==================== ====================
 
-.. [1] Users must first write the Python script and therefore know a little Python and the ECT API (e.g. read the API reference or copy sample code).  Even the simplest script uses some boilerplate: import ECT, read parameter values from the command-line, read some data file, call ECT API, write some data files.
+.. [1] Users must first write the Python script and therefore know a little Python and the Cate API (e.g. read the API reference or copy sample code).  Even the simplest script uses some boilerplate: import Cate, read parameter values from the command-line, read some data file, call Cate API, write some data files.
 
-.. [2] Users must start the REPL (IPython, Python) interpreter first. They must still know the ECT API. Importing ECT libs may be implicit. 
+.. [2] Users must start the REPL (IPython, Python) interpreter first. They must still know the Cate API. Importing Cate libs may be implicit. 
 
 .. [3] Behavior must be programmed. API functions must support the feature. Users must know, how to use the API correctly.
