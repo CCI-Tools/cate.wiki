@@ -1,4 +1,4 @@
-The following tags are used to annotate operation in ECT
+The following tags are used to annotate operation in Cate
 
 * `io` for I/O operations
 * `geometric` for geometric operations
