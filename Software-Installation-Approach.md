@@ -2,18 +2,18 @@
 Python API only
 ===============
    
-For the Python API only, we distribute ect-core to conda / pip(?) host so that users can install ECT using::
+For the Python API only, we distribute cate-core to conda / pip(?) host so that users can install Cate using::
 
-    $ pip install ect-core  
+    $ pip install cate-core  
 
 or::
 
-    $ conda install ect-core  
+    $ conda install cate-core  
    
 Developers should always be able to get the latest version and install from sources::
 
-    $ git clone https://github.com/CCI-Tools/ect-core.git
-    $ cd ect-core
+    $ git clone https://github.com/CCI-Tools/cate-core.git
+    $ cd cate-core
     $ python setup.py install
    
 
