@@ -10,31 +10,31 @@ Because a workspace solely comprises operation calls it could be converted into 
 
 # Implementation
 
-In the following some random notes regarding the implementation of workspaces in ECT are given.
+In the following some random notes regarding the implementation of workspaces in Cate are given.
 
 ## Involved Components
 
-* ECT Workspace API (public Python API, for manipulating workspaces directly from Python)
-* ECT WebAPI (= webservice) which uses the Workspace API and holds references to the workspace variables
-* ECT CLI which uses the ECT WebAPI
-* ECT GUI which uses the ECT WebAPI
+* Cate Workspace API (public Python API, for manipulating workspaces directly from Python)
+* Cate WebAPI (= webservice) which uses the Workspace API and holds references to the workspace variables
+* Cate CLI which uses the Cate WebAPI
+* Cate GUI which uses the Cate WebAPI
 
 
-## ECT WebAPI (Webservice)
+## Cate WebAPI (Webservice)
 
 Although the WebAPI webservice is intended to maintain state (workspace variables, dataset cache files), it may be implemented using a [RESTful style](https://de.wikipedia.org/wiki/Representational_State_Transfer). To make this possible, workspaces, workspace variables, datasets, data sources would be modeled as service resources and each REST call would contain all identifiers of all participating resources in that call. We may not need to address full REST-enabled scalability now, which would require location-independent resources shared over multiple WS instances. (See demo server in https://github.com/CCI-Tools/demo/blob/master/backend/ccitbxws/main.py)
 
-The ECT WebAPI code should be in package `ect.webapi` and included in the `ect-core` repository to minimise deployment problems and configuration control issues. 
+The Cate WebAPI code should be in package `cate.webapi` and included in the `cate-core` repository to minimise deployment problems and configuration control issues. 
 
 Must be possible for clients to subscribe for state changes or at least to retrieve a delta change given the timestamp of a preceding state poll.
 
-## ECT GUI
+## Cate GUI
 
 ### Startup Phase
 
-* Either connect to an existing local, "headless" ECT WebAPI or start a new local one (with a "head" = GUI). TBD: possibility to connect to a remote ECT WebAPI.
+* Either connect to an existing local, "headless" Cate WebAPI or start a new local one (with a "head" = GUI). TBD: possibility to connect to a remote Cate WebAPI.
 * Start with an empty default workspace or the last one opened before (that will be a user preference setting). 
-Subscribe to ECT WebAPI state changes (e.g. indirectly by starting state polls)
+Subscribe to Cate WebAPI state changes (e.g. indirectly by starting state polls)
 
 ### Up-and-Running Phase
 
@@ -47,22 +47,22 @@ The WebAPI should set a _lock_ on a webspace when the user opens it and remove t
 
 ### Shutdown Phase
 
-* Unsubscribe from ECT WebAPI state changes (e.g. indirectly by stopping state polls)
-* ECT WebAPI will be shutdown only if it has exclusively been created for the GUI.
+* Unsubscribe from Cate WebAPI state changes (e.g. indirectly by stopping state polls)
+* Cate WebAPI will be shutdown only if it has exclusively been created for the GUI.
 
-## ECT CLI
+## Cate CLI
 
-Some ECT CLI commands require or imply state and therefore rely on a running ECT WebAPI. Any command that requires a running ECT WebAPI will either reuse an existing one (headless or not) or start a new one before it executes. It will shutdown the ECT WebAPI if has created it. As this is very inefficient, there could be commands that actually start and stop a ECT WebAPI instance so that it can be reused for a session. Even a GUI can launched on an ECT WebAPI that has been created from the CLI:
+Some Cate CLI commands require or imply state and therefore rely on a running Cate WebAPI. Any command that requires a running Cate WebAPI will either reuse an existing one (headless or not) or start a new one before it executes. It will shutdown the Cate WebAPI if has created it. As this is very inefficient, there could be commands that actually start and stop a Cate WebAPI instance so that it can be reused for a session. Even a GUI can launched on an Cate WebAPI that has been created from the CLI:
 
-* `ect webapi start`
-* `ect webapi stop`
-* `ect webapi list`
+* `cate webapi start`
+* `cate webapi stop`
+* `cate webapi list`
 
 These commands may have options that allow to start/stop the WS on a given port, e.g. to create multiple WebAPI service instances. Commands that require the WebAPI may then also have options to use a specific WebAPI service instance at a given port. 
 
 See [[CLI command overview]].
 
-## ECT Workspace API (Python)
+## Cate Workspace API (Python)
 
 ### WorkspaceManager
 
@@ -80,4 +80,3 @@ See [[CLI command overview]].
 * get_var(name): WorkspaceVar
 * set_var(name, op, *args): WorkspaceVar
 * get_var_names(): List[string]
-
