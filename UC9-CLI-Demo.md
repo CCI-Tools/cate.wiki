@@ -17,14 +17,14 @@ A climate scientist wishes to analyse potential correlations between Ozone and C
 Use `ds list` to list available products. You can filter them according to some name.
 
 ```shell
-ect ds list -n ozone
+cate ds list -n ozone
 ```
     3 data sources found
        1: esacci.OZONE.day.L3S.TC.GOME-2.Metop-A.MERGED.fv0100.r1
        2: esacci.OZONE.day.L3S.TC.GOME.ERS-2.MERGED.fv0100.r1
        3: esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1
 ```shell
-ect ds list -n cloud
+cate ds list -n cloud
 ```
 ```shell
 14 data sources found
@@ -45,7 +45,7 @@ ect ds list -n cloud
 ```
 Create a new workspace.
 
-    ect ws new
+    cate ws new
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.50ms
 INFO:tornado.access:200 GET /ws/new?description=&base_dir=%2Fhome%2Fccitbx%2FDesktop&save=False (127.0.0.1) 0.66ms
@@ -53,13 +53,13 @@ Workspace created.
 ```
 Open the desired datasets, by providing their name and desired time-span.
 
-    ect res open cl07 esacci.CLOUD.mon.L3C.CLD_PRODUCTS.AVHRR.NOAA-17.AVHRR_NOAA.1-0.r1 2007-01-01 2007-12-30
+    cate res open cl07 esacci.CLOUD.mon.L3C.CLD_PRODUCTS.AVHRR.NOAA-17.AVHRR_NOAA.1-0.r1 2007-01-01 2007-12-30
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.48ms
 Resource "cl07" set.
 INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core/cl07 (127.0.0.1) 1386.67ms
 ```
-    ect res open oz07 esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007-01-01 2007-12-30
+    cate res open oz07 esacci.OZONE.mon.L3.NP.multi-sensor.multi-platform.MERGED.fv0002.r1 2007-01-01 2007-12-30
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.49ms
 Resource "oz07" set.
@@ -67,16 +67,16 @@ INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-co
 ```
 ### 2. Dataset variable selection
 
-To select particular geophysical quantities to work with, use the 'select_var' operation together with `ect res set` command:
+To select particular geophysical quantities to work with, use the 'select_var' operation together with `cate res set` command:
 
-    ect res set cc_tot select_var ds=cl07 var=cc_total
+    cate res set cc_tot select_var ds=cl07 var=cc_total
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.60ms
 Executing 2 workflow step(s): done   
 Resource "cc_tot" set.
 INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core/cc_tot (127.0.0.1) 7.61ms
 ```
-    ect res set oz_tot select_var ds=oz07 var=O3_du_tot
+    cate res set oz_tot select_var ds=oz07 var=O3_du_tot
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.54ms
 Executing 2 workflow step(s): done   
@@ -86,7 +86,7 @@ Resource "oz_tot" set.
 
 We can plot the datasets and save the plots using the `plot_map` operation:
 
-    ect ws run plot_map ds=cc_tot var=cc_total file=fig1.png
+    cate ws run plot_map ds=cc_tot var=cc_total file=fig1.png
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.70ms
 Running operation 'plot_map': [------------------------------]   0% Executing 4 workflow 
@@ -94,22 +94,22 @@ Running operation 'plot_map': Executing 4 workflow step(s)
 Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 2065.44ms
 ```
-![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig1.png)
+![](https://github.com/CCI-Tools/cate-core/blob/master/doc/source/_static/quick_start/fig1.png)
 
-    ect ws run plot_map ds=oz_tot var=O3_du_tot file=fig2.png
+    cate ws run plot_map ds=oz_tot var=O3_du_tot file=fig2.png
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.68ms
 Running operation 'plot_map': Executing 4 workflow step(s)                                      
 Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 492.28ms
 ```
-![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig2.png) 
+![](https://github.com/CCI-Tools/cate-core/blob/master/doc/source/_static/quick_start/fig2.png) 
 
 ### 3. Co-Register the datasets
 
-The datasets now have different lat/lon definitions. This can be verified by using `ect res print`
+The datasets now have different lat/lon definitions. This can be verified by using `cate res print`
 
-    ect res print cc_tot
+    cate res print cc_tot
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.59ms
 <xarray.Dataset>
@@ -127,7 +127,7 @@ Data variables:
     cc_total      (time, lat, lon) float64 0.1076 0.3423 0.2857 0.2318 ...
 INFO:tornado.access:200 GET /ws/res/print/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core?res_name_or_expr=cc_tot (127.0.0.1) 16.48ms
 ```
-    ect res print oz_tot
+    cate res print oz_tot
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.48ms
 <xarray.Dataset>
@@ -143,7 +143,7 @@ Data variables:
 INFO:tornado.access:200 GET /ws/res/print/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core?res_name_or_expr=oz_tot (127.0.0.1) 9.27ms
 ```
 
-    ect op list --tag geom
+    cate op list --tag geom
 ```shell
 2 operations found
    1: coregister
@@ -151,11 +151,11 @@ INFO:tornado.access:200 GET /ws/res/print/%2Fhome%2Fccitbx%2FDevelopment%2Fect-c
 ```
 
 will list all commands that have a tag that matches '*geom*'.
-To find out more about a particular operation, use `ect op info`
+To find out more about a particular operation, use `cate op info`
 
-    ect op info coregister
+    cate op info coregister
 ```shell
-Operation ect.ops.coregistration.coregister
+Operation cate.ops.coregistration.coregister
 ===========================================
 
 Perform coregistration of two datasets by resampling the slave dataset unto the
@@ -196,16 +196,16 @@ Output:
       The slave dataset resampled on the grid of the master
 ```
 
-To carry out coregistration, use `ect res set` again with appropriate operation parameters
+To carry out coregistration, use `cate res set` again with appropriate operation parameters
 
-    ect res set cc_tot_res coregister ds_master=oz_tot ds_slave=cc_tot
+    cate res set cc_tot_res coregister ds_master=oz_tot ds_slave=cc_tot
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.50ms
 Executing 5 workflow step(s): done   
 Resource "cc_tot_res" set.
 INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core/cc_tot_res (127.0.0.1) 2964.39ms
 ```
-    ect ws run plot_map ds=cc_tot_res var=cc_total file=fig3.png
+    cate ws run plot_map ds=cc_tot_res var=cc_total file=fig3.png
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.50ms
 Running operation 'plot_map': [------------------------------]   0% Executing 5 workflow step(s)/home/ccitbx/miniconda3/envs/ect_env/lib/python3.5/site-packages/matplotlib/artist.py:221: MatplotlibDeprecationWarning: This has been deprecated in mpl 1.5, please use the
@@ -216,20 +216,20 @@ Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 661.99ms
 ```
 
-![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig3.png)
+![](https://github.com/CCI-Tools/cate-core/blob/master/doc/source/_static/quick_start/fig3.png)
 
 ### 4. Spatial Filtering
 
 To filter the datasets to contain only a particular region use the `subset_spatial` operation.
 
-    ect res set oz_africa subset_spatial ds=oz_tot lat_min=-40 lat_max=40 lon_min=-20 lon_max=60
+    cate res set oz_africa subset_spatial ds=oz_tot lat_min=-40 lat_max=40 lon_min=-20 lon_max=60
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.49ms
 Executing 3 workflow step(s): done   
 Resource "oz_africa" set.
 INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core/oz_africa (127.0.0.1) 5.55ms
 ```
-    ect res set cc_africa subset_spatial ds=cc_tot_res lat_min=-40 lat_max=40 lon_min=-20 lon_max=60
+    cate res set cc_africa subset_spatial ds=cc_tot_res lat_min=-40 lat_max=40 lon_min=-20 lon_max=60
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.61ms
 Executing 6 workflow step(s): done   
@@ -237,7 +237,7 @@ Resource "cc_africa" set.
 INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core/cc_africa (127.0.0.1) 6.69ms
 ```
 
-    ect ws run plot_map ds=cc_africa var=cc_total file=fig4.png
+    cate ws run plot_map ds=cc_africa var=cc_total file=fig4.png
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.55ms
 Running operation 'plot_map': Executing 7 workflow step(s)                                      
@@ -245,34 +245,34 @@ Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 512.15ms
 ```
 
-![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig4.png)
+![](https://github.com/CCI-Tools/cate-core/blob/master/doc/source/_static/quick_start/fig4.png)
 
-    ect ws run plot_map ds=cc_africa var=cc_total lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig5.png
+    cate ws run plot_map ds=cc_africa var=cc_total lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig5.png
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.63ms
 Running operation 'plot_map': Executing 7 workflow step(s)                                      
 Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 451.17ms
 ```
-![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig5.png)
+![](https://github.com/CCI-Tools/cate-core/blob/master/doc/source/_static/quick_start/fig5.png)
 
 ### 5. Temporal Filtering 
 
 To further filter the datasets to contain only a particular time-span, use `subset_temporal` operation
 
-    ect res set oz_africa_janoct subset_temporal ds=oz_africa time_min='2007-01-01' time_max='2007-10-30'
-    ect res set cc_africa_janoct subset_temporal ds=cc_africa time_min='2007-01-01' time_max='2007-10-30'
+    cate res set oz_africa_janoct subset_temporal ds=oz_africa time_min='2007-01-01' time_max='2007-10-30'
+    cate res set cc_africa_janoct subset_temporal ds=cc_africa time_min='2007-01-01' time_max='2007-10-30'
 
 If on Linux, quotes enclosing datetime strings should be additionally escaped:
 
-    ect res set oz_africa_janoct subset_temporal ds=oz_africa time_min=\'2007-01-01\' time_max=\'2007-10-30\'
+    cate res set oz_africa_janoct subset_temporal ds=oz_africa time_min=\'2007-01-01\' time_max=\'2007-10-30\'
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.52ms
 Executing 4 workflow step(s): done   
 Resource "oz_africa_janoct" set.
 INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core/oz_africa_janoct (127.0.0.1) 8.37ms
 ```
-    ect res set cc_africa_janoct subset_temporal ds=cc_africa time_min=\'2007-01-01\' time_max=\'2007-10-30\'
+    cate res set cc_africa_janoct subset_temporal ds=cc_africa time_min=\'2007-01-01\' time_max=\'2007-10-30\'
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.60ms
 Executing 7 workflow step(s): done   
@@ -284,14 +284,14 @@ INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-co
 
 We'll extract spatial mean timeseries from both datasets using `tseries_mean` operation.
 
-    ect res set cc_africa_ts tseries_mean ds=cc_africa_janoct var=cc_total
+    cate res set cc_africa_ts tseries_mean ds=cc_africa_janoct var=cc_total
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.80ms
 Executing 8 workflow step(s): done   
 Resource "cc_africa_ts" set.
 INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core/cc_africa_ts (127.0.0.1) 13.74ms
 ```
-    ect res set oz_africa_ts tseries_mean ds=oz_africa_janoct var=O3_du_tot
+    cate res set oz_africa_ts tseries_mean ds=oz_africa_janoct var=O3_du_tot
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.52ms
 Executing 5 workflow step(s): done   
@@ -303,38 +303,38 @@ This creates datasets that contain mean and std variables for both time-series.
 
 ### 7. Time Series Plot
 
-To plot the time-series and save the plot `plot_1D` operation can be used together with `ect ws run` operation:
+To plot the time-series and save the plot `plot_1D` operation can be used together with `cate ws run` operation:
 
-    ect ws run plot_1D ds=cc_africa_ts var=cc_total file=fig6.png
+    cate ws run plot_1D ds=cc_africa_ts var=cc_total file=fig6.png
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.59ms
 Running operation 'plot_1D': Executing 11 workflow step(s)                                      
 Operation 'plot_1D' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 543.42ms
 ```
-![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig6.png)
+![](https://github.com/CCI-Tools/cate-core/blob/master/doc/source/_static/quick_start/fig6.png)
 
-    ect ws run plot_1D ds=oz_africa_ts var=O3_du_tot file=fig7.png
+    cate ws run plot_1D ds=oz_africa_ts var=O3_du_tot file=fig7.png
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.47ms
 Running operation 'plot_1D': Executing 11 workflow step(s)                                      
 Operation 'plot_1D' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 395.39ms
-(ect_env)ccitbx@ccitbx-VirtualBox:~/Development/ect-core$ 
+(ect_env)ccitbx@ccitbx-VirtualBox:~/Development/cate-core$ 
 ```
 
-![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig7.png)
+![](https://github.com/CCI-Tools/cate-core/blob/master/doc/source/_static/quick_start/fig7.png)
 
 ### 8. Product-Moment Correlation (Pearson)
 
 To carry out Pearson correlation on the mean time-series, `pearson_correlation` operation can be used.
 
-    ect op list --tag correlation
+    cate op list --tag correlation
 ```shell
 One operation found
    1: pearson_correlation
 ```
-    ect res set pearson pearson_correlation ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total var_x=O3_du_tot file=pearson.txt
+    cate res set pearson pearson_correlation ds_y=cc_africa_ts ds_x=oz_africa_ts var_y=cc_total var_x=O3_du_tot file=pearson.txt
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.49ms
 Executing 12 workflow step(s): done   
@@ -342,9 +342,9 @@ Resource "pearson" set.
 INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core/pearson (127.0.0.1) 32.45ms
 ```
 
-This will calculate the correlation coefficient along with the associated p_value for both mean time-series, as well as save the information in the given file. We can view the result using `ect res print`:
+This will calculate the correlation coefficient along with the associated p_value for both mean time-series, as well as save the information in the given file. We can view the result using `cate res print`:
 
-    ect res print pearson
+    cate res print pearson
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.54ms
 <xarray.Dataset>
@@ -360,14 +360,14 @@ Attributes:
 
 If both variables provided to the pearson_correlation operation have time/lat/lon dimensions and the lat/lon definition is the same, a pixel by pixel correlation will be carried out and result in the creation of two variables of the same lat/lon dimension - corr_coeff and p_value that can then be plotted on a map.
 
-    ect res set pearson_map pearson_correlation ds_y=cc_africa_janoct ds_x=oz_africa_janoct var_y=cc_total var_x=O3_du_tot
+    cate res set pearson_map pearson_correlation ds_y=cc_africa_janoct ds_x=oz_africa_janoct var_y=cc_total var_x=O3_du_tot
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.56ms
 Executing 10 workflow step(s): done   
 Resource "pearson_map" set.
 INFO:tornado.access:200 POST /ws/res/set/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core/pearson_map (127.0.0.1) 6491.09ms
 ```
-    ect ws run plot_map ds=pearson_map var=corr_coef lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig8.png
+    cate ws run plot_map ds=pearson_map var=corr_coef lat_min=-40 lat_max=40 lon_min=-20 lon_max=60 file=fig8.png
 ```shell
 INFO:tornado.access:200 GET / (127.0.0.1) 0.62ms
 Running operation 'plot_map': [------------------------------]   0% Executing 13 workflow step(s)/home/ccitbx/miniconda3/envs/ect_env/lib/python3.5/site-packages/matplotlib/artist.py:221: MatplotlibDeprecationWarning: This has been deprecated in mpl 1.5, please use the
@@ -378,4 +378,4 @@ Operation 'plot_map' executed.
 INFO:tornado.access:200 POST /ws/run_op/%2Fhome%2Fccitbx%2FDevelopment%2Fect-core (127.0.0.1) 458.77ms
 ```
 
-![](https://github.com/CCI-Tools/ect-core/blob/master/doc/source/_static/quick_start/fig8.png)
+![](https://github.com/CCI-Tools/cate-core/blob/master/doc/source/_static/quick_start/fig8.png)
