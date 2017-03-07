@@ -2,15 +2,13 @@ We currently have 4 repositories for Cate for which we have setup automatic buil
 Jobs on the build servers are triggers once a git push happens on the respective repository.
 
 * [cate-core](https://github.com/CCI-Tools/cate-core)
-  * build and execute tests
-  * **_NO_** artifacts
-  * [![Build Status](https://travis-ci.org/CCI-Tools/cate-core.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-core)
-  * _AppVeyor_
+  * build and execute tests, **_NO_** artifacts
+    * [![Build Status](https://travis-ci.org/CCI-Tools/cate-core.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-core)
+    * _AppVeyor_
 * [cate-desktop](https://github.com/CCI-Tools/cate-desktop)
-  * build and execute tests
-  * **_NO_** artifacts
-  * _Travis_
-  * _AppVeyor_
+  * build and execute tests, **_NO_** artifacts
+    * _Travis_
+    * _AppVeyor_
 * [cate-conda](https://github.com/CCI-Tools/cate-conda)
   * build conda packages `conda build recipe`
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-conda.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-conda)
@@ -20,10 +18,8 @@ Jobs on the build servers are triggers once a git push happens on the respective
     * cate-cli [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate-cli/badges/version.svg)](https://anaconda.org/ccitools/cate-cli)
     * cate-util [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate-util/badges/version.svg)](https://anaconda.org/ccitools/cate-util)
 * [cate-installer](https://github.com/CCI-Tools/cate-installer)
-  * build _custom_ miniconda `constructor installer`
-  * build electron installer `npm dist`
-  * [![Build Status](https://travis-ci.org/CCI-Tools/cate-installer.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-installer)
-  * [![Build status](https://ci.appveyor.com/api/projects/status/4ej06e61s9ae8f33/branch/master?svg=true)](https://ci.appveyor.com/project/forman/cate-installer/branch/master)
+  * build _custom_ miniconda `constructor installer`, build electron installer `npm dist`
+    * [![Build Status](https://travis-ci.org/CCI-Tools/cate-installer.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-installer)
+    * [![Build status](https://ci.appveyor.com/api/projects/status/4ej06e61s9ae8f33/branch/master?svg=true)](https://ci.appveyor.com/project/forman/cate-installer/branch/master)
   * upload cate-core installer to FTP
   * upload electron installer to FTP
- 
