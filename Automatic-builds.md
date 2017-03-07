@@ -4,17 +4,17 @@ Jobs on the build servers are triggers once a git push happens on the respective
 * [cate-core](https://github.com/CCI-Tools/cate-core)
   * build and execute tests
   * **_NO_** artifacts
-  * Travis [![Build Status](https://travis-ci.org/CCI-Tools/cate-core.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-core)
-  * AppVeyor
+  * [![Build Status](https://travis-ci.org/CCI-Tools/cate-core.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-core)
+  * _AppVeyor_
 * [cate-desktop](https://github.com/CCI-Tools/cate-desktop)
   * build and execute tests
   * **_NO_** artifacts
-  * Travis
-  * AppVeyor
+  * _Travis_
+  * _AppVeyor_
 * [cate-conda](https://github.com/CCI-Tools/cate-conda)
   * build conda package `conda build recipe`
-    * Travis [![Build Status](https://travis-ci.org/CCI-Tools/cate-conda.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-conda)
-    * AppVeyor [![Build status](https://ci.appveyor.com/api/projects/status/oqup2pgne4h9xa4t?svg=true)](https://ci.appveyor.com/project/ccitools/cate-conda)
+    * [![Build Status](https://travis-ci.org/CCI-Tools/cate-conda.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-conda)
+    * [![Build status](https://ci.appveyor.com/api/projects/status/oqup2pgne4h9xa4t?svg=true)](https://ci.appveyor.com/project/ccitools/cate-conda)
   * upload conda packages to [anaconda](https://anaconda.org/ccitools/dashboard)
     * cate [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate/badges/version.svg)](https://anaconda.org/ccitools/cate)
     * cate-cli [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate-cli/badges/version.svg)](https://anaconda.org/ccitools/cate-cli)
@@ -22,8 +22,8 @@ Jobs on the build servers are triggers once a git push happens on the respective
 * [cate-installer](https://github.com/CCI-Tools/cate-installer)
   * build _custom_ miniconda `constructor installer`
   * build electron installer `npm dist`
-    * Travis
-    * AppVeyor
+    * _Travis_
+    * _AppVeyor_
   * upload cate-core installer to FTP
   * upload electron installer to FTP
  
