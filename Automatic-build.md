@@ -1,4 +1,4 @@
-We currently have 4 repositories for CATE for which we have setup automatic builds on travis and appveyor.
+We currently have 4 repositories for Cate for which we have setup automatic builds on travis and appveyor.
 * [cate-core](https://github.com/CCI-Tools/cate-core)
   * build and execute tests
   * **_NO_** artifacts
