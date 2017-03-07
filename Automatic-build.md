@@ -11,6 +11,12 @@ We currently have 4 repositories for CATE for which we have setup automatic buil
 * [cate-conda](https://github.com/CCI-Tools/cate-conda)
   * build conda package `conda build recipe`
   * upload to a [anaconda](https://anaconda.org/ccitools/dashboard)
-    * conda-util [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate-util/badges/version.svg)](https://anaconda.org/ccitools/cate-util)
+    * cate [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate/badges/version.svg)](https://anaconda.org/ccitools/cate)
+    * cate-cli [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate-cli/badges/version.svg)](https://anaconda.org/ccitools/cate-cli)
+    * cate-util [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate-util/badges/version.svg)](https://anaconda.org/ccitools/cate-util)
 * [cate-installer](https://github.com/CCI-Tools/cate-installer)
+  * build _custom_ miniconda `constructor installer`
+  * build electron installer `npm dist`
+  * upload cate-core installer to FTP
+  * upload electron installer to FTP
  
