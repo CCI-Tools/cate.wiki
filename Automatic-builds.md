@@ -5,6 +5,7 @@ Jobs on the build servers are triggers once a git push happens on the respective
   * build and execute tests, **_NO_** artifacts
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-core.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-core)
     * [![Build status](https://ci.appveyor.com/api/projects/status/leugvo8fq7nx6kym?svg=true)](https://ci.appveyor.com/project/ccitools/cate-core)
+  * Documentation
     * [![Documentation Status](https://readthedocs.org/projects/ect-core/badge/?version=latest)](http://ect-core.readthedocs.io/en/latest/?badge=latest)
 * [cate-desktop](https://github.com/CCI-Tools/cate-desktop)
   * build and execute tests, **_NO_** artifacts
