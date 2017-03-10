@@ -4,13 +4,13 @@ Jobs on the build servers are triggers once a git push happens on the respective
 * [cate-core](https://github.com/CCI-Tools/cate-core)
   * build and execute tests, **_NO_** artifacts
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-core.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-core)
-    * [![Build status](https://ci.appveyor.com/api/projects/status/leugvo8fq7nx6kym?svg=true)](https://ci.appveyor.com/project/ccitools/cate-core)
+    * last: [![Build status](https://ci.appveyor.com/api/projects/status/leugvo8fq7nx6kym?svg=true)](https://ci.appveyor.com/project/ccitools/cate-core)  master branch: [![Build status](https://ci.appveyor.com/api/projects/status/leugvo8fq7nx6kym/branch/master?svg=true)](https://ci.appveyor.com/project/ccitools/cate-core/branch/master)
   * [Documentation on readthedocs](http://ect-core.readthedocs.io/en/latest/?badge=latest)
     * [![Documentation Status](https://readthedocs.org/projects/ect-core/badge/?version=latest)](https://readthedocs.org/projects/ect-core/builds/)
 * [cate-desktop](https://github.com/CCI-Tools/cate-desktop)
   * build and execute tests, **_NO_** artifacts
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-desktop.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-desktop)
-    * [![Build status](https://ci.appveyor.com/api/projects/status/5fxybbffvfjkdtbk?svg=true)](https://ci.appveyor.com/project/ccitools/cate-desktop)
+    * last: [![Build status](https://ci.appveyor.com/api/projects/status/5fxybbffvfjkdtbk?svg=true)](https://ci.appveyor.com/project/ccitools/cate-desktop) master branch: [![Build status](https://ci.appveyor.com/api/projects/status/5fxybbffvfjkdtbk/branch/master?svg=true)](https://ci.appveyor.com/project/ccitools/cate-desktop/branch/master)
 * [cate-conda](https://github.com/CCI-Tools/cate-conda)
   * build conda packages `conda build recipe`
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-conda.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-conda)
@@ -22,6 +22,6 @@ Jobs on the build servers are triggers once a git push happens on the respective
 * [cate-installer](https://github.com/CCI-Tools/cate-installer)
   * build _custom_ miniconda `constructor installer`, build electron installer `npm dist`
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-installer.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-installer)
-    * [![Build status](https://ci.appveyor.com/api/projects/status/4ej06e61s9ae8f33/branch/master?svg=true)](https://ci.appveyor.com/project/forman/cate-installer/branch/master)
+    * [![Build status](https://ci.appveyor.com/api/projects/status/4ej06e61s9ae8f33/branch/master?svg=true)](https://ci.appveyor.com/project/forman/cate-installer/branch/master) 
   * upload cate-core installer to FTP
   * upload electron installer to FTP
