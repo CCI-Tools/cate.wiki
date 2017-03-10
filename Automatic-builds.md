@@ -22,6 +22,6 @@ Jobs on the build servers are triggers once a git push happens on the respective
 * [cate-installer](https://github.com/CCI-Tools/cate-installer)
   * build _custom_ miniconda `constructor installer`, build electron installer `npm dist`
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-installer.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-installer)
-    * [![Build status](https://ci.appveyor.com/api/projects/status/4ej06e61s9ae8f33/branch/master?svg=true)](https://ci.appveyor.com/project/forman/cate-installer/branch/master) 
+    * [![Build status](https://ci.appveyor.com/api/projects/status/sc52gjejowpgmatb/branch/master?svg=true)](https://ci.appveyor.com/project/ccitools/cate-installer/branch/master) 
   * upload cate-core installer to FTP
   * upload electron installer to FTP
