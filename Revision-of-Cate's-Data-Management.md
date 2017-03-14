@@ -1,4 +1,4 @@
-Current `DataSource` API:
+This is the current `DataSource` API (of Cate v0.7):
 
 
     class DataSource(metaclass=ABCMeta):
