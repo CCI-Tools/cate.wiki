@@ -9,5 +9,4 @@ If we'd rely on remote data access services only then it would consequently make
 
 The main problem with the local data approach occurs with analyses that focus on the time dimension. To perform a regional time series analysis, even if it is at a single latitude-longitude point, users must currently download all files of a CCI dataset that fall in the considered time range.
 
-In future releases of the ECT, this problem must be tackled.
 
