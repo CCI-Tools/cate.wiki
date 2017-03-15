@@ -86,4 +86,8 @@ Considering point 1 to 5, here is the new `DataSource` API:
 * `make_local` ignores `protocol` parameter. `xarray`/`geopandas` ops may be performed if subset parameters given. New files are being written. (Note, `make_local` for local data sources without subset parameters is just a file copy).
 
 
+### Rename `LocalFilePatternDataStore` and `LocalFilePatternDataSource` to `LocalDataStore` and `LocalDataSource`
+
+For obvious reasons our local data store/sources are not bound to file *patterns*, instead they just comprise local files.
+
 
