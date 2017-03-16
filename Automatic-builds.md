@@ -24,4 +24,4 @@ Jobs on the build servers are triggers once a git push happens on the respective
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-installer.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-installer)
     * [![Build status](https://ci.appveyor.com/api/projects/status/sc52gjejowpgmatb/branch/master?svg=true)](https://ci.appveyor.com/project/ccitools/cate-installer/branch/master) 
   * upload cate-core installer to FTP
-  * upload electron installer to FTP **_TODO_**
+  * upload electron installer to FTP
