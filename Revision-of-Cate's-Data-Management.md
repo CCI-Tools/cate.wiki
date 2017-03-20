@@ -1,3 +1,5 @@
+Related issue: https://github.com/CCI-Tools/cate-core/issues/153
+
 This is the current `DataSource` API (of Cate v0.7):
 
 
