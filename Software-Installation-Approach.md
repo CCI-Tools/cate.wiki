@@ -32,3 +32,24 @@ Setup resources, for each platform:
   * use the electron packager https://github.com/electron-userland/electron-packager
     * Using a Docker container, https://www.docker.com/
     * For Windows, we could use NullSoft Install System, http://nsis.sourceforge.net/Main_Page
+
+Bundling the frontend and the backend installer
+===============================================
+
+To get the complete software stack to the user two different installers are rquired:
+* The backend (python), created by using `constructor` to build a miniconda like installer
+* the frontend (web-based), created by `electron-builder`
+
+We discussed about the advantages and disadvantages of shipping two installers to the user or of bundling them into a single one. We decided on shipping two distinctive installers for the frontend and the backend after weighting the following arguments:
+
+| bundle | not bundle| 
+|--------|-----------|
+| :heavy_plus_sign: easier for users | :heavy_minus_sign: Users have to install core |
+| :heavy_minus_sign: large GUI installer size | :heavy_plus_sign: can use core independent of GUI |
+| :heavy_minus_sign: core will be installed with current user permissions | :heavy_plus_sign: can have updates of GUI independent of core, smaller installer size |
+| :heavy_minus_sign: takes a lot of time to install core | :heavy_plus_sign: users can install core with extra privileges |
+|   | :heavy_plus_sign: light weight installation |
+
+Size of installers:
+* backend 400 MB
+* frontend (<100MB)
