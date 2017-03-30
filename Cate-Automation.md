@@ -25,3 +25,6 @@ Jobs on the build servers are triggers once a git push happens on the respective
     * [![Build status](https://ci.appveyor.com/api/projects/status/sc52gjejowpgmatb/branch/master?svg=true)](https://ci.appveyor.com/project/ccitools/cate-installer/branch/master) 
   * upload cate-core installer to FTP
   * upload electron installer to FTP
+    * Server : ftp.brockmann-consult.de
+    * User : ccitbx
+    * Directory : software/${OS}/
