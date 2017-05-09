@@ -1,10 +1,11 @@
-The following tags are used to annotate operation in Cate
+Every Cate built-in operation should have at least one tag, which must be the name of its module within the `cate.ops` package.
 
-* `io` for I/O operations
+Other tags may be added from the following list:
+
+* `utility` for any utility operations
+* `internal` for internal operations, they will not be shown in user interfaces
 * `geometric` for geometric operations
-* `plot` for plotting operations
-* `graphical` or `visualisation` for any graphical output
+* 'point' for operations that operate on single lon,lat points
 * `spatial` for predominantly spatial operations
 * `temporal` for predominantly temporal operations
-* 'subset' for operations whose output is a subset of the input
-* 'point' for operations that operate on single lon,lat points
+* `filter` for operations that filter out things from an input to create an output
