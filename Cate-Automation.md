@@ -16,7 +16,7 @@ Jobs on the build servers are triggers once a git push happens on the respective
   * build conda packages `conda build recipe`
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-conda.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-conda)
     * [![Build status](https://ci.appveyor.com/api/projects/status/oqup2pgne4h9xa4t?svg=true)](https://ci.appveyor.com/project/ccitools/cate-conda)
-  * upload conda packages to [anaconda](https://anaconda.org/ccitools/dashboard)
+  * upload conda packages to [Anaconda Cloud](https://anaconda.org/ccitools/dashboard)
     * cate [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate/badges/version.svg)](https://anaconda.org/ccitools/cate)
     * cate-cli [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate-cli/badges/version.svg)](https://anaconda.org/ccitools/cate-cli)
     * cate-util [![Anaconda-Server Badge](https://anaconda.org/ccitools/cate-util/badges/version.svg)](https://anaconda.org/ccitools/cate-util)
