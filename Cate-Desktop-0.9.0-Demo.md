@@ -118,5 +118,5 @@ In LAYERS panel:
 
 ## Step 6 - Write Correlations
 
-Select operation `write_netcdf` for `res_6`.
+Select operation `write_netcdf4` for `res_6`.
 
