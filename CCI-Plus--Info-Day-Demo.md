@@ -41,16 +41,42 @@ Once more in **OPERATIONS** panel:
    * region: `-20,20,30,70` (Europe + North Africa)
    * Press *Apply* button --> `res_4`
 
+In **LAYERS** panel:
+
+1. Select color map `blues`
+
 ### Step 3 - Coregistration
 
 In **OPERATIONS** panel:
 
 1. Find `cor`
-2. Select `coregistration`
-3. Press *Apply* --> *Add Operation Step - coregistration* dialog opens. In the dialog:
-   * ds: `res_1` (*Aerosol*)
-   * region: `-20,20,30,70` (Europe + North Africa)
-   * Press *Apply* button --> `res_3`
+2. Select `coregister`
+3. Press *Apply* --> *Add Operation Step - coregister* dialog opens. In the dialog:
+   * ds_master: `res_3` (*Aerosol*)
+   * ds_slave: `res_4` (*Cloud*)
+
+
+### Step 3 - Coregistration
+
+In **OPERATIONS** panel:
+
+1. Find `cor`
+2. Select `coregister`
+3. Press *Apply* --> *Add Operation Step - coregister* dialog opens. In the dialog:
+   * ds_master: `res_3` (*Aerosol*)
+   * ds_slave: `res_4` (*Cloud*)
+   * Press *Apply* button --> `res_5`
+
+### Step 3 - Coregistration
+
+In **OPERATIONS** panel:
+
+1. Find `cor`
+2. Select `coregister`
+3. Press *Apply* --> *Add Operation Step - coregister* dialog opens. In the dialog:
+   * ds_master: `res_3` (*Aerosol*)
+   * ds_slave: `res_4` (*Cloud*)
+   * Press *Apply* button --> `res_5`
 
 In LAYERS panel:
 
@@ -59,7 +85,7 @@ In LAYERS panel:
 In OPERATIONS panel
 
 1. Find "cor"
-2. Select "coregistration"
+2. Select "coregister"
 3. "res_3"
 3. "res_4"
 5. Apply --> res_5
