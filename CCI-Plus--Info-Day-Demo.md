@@ -67,32 +67,30 @@ In **OPERATIONS** panel:
    * ds_slave: `res_4` (*Cloud*)
    * Press *Apply* button --> `res_5`
 
-### Step 3 - Coregistration
+### Step 4 - Find Correlation
 
 In **OPERATIONS** panel:
 
 1. Find `cor`
-2. Select `coregister`
-3. Press *Apply* --> *Add Operation Step - coregister* dialog opens. In the dialog:
-   * ds_master: `res_3` (*Aerosol*)
-   * ds_slave: `res_4` (*Cloud*)
-   * Press *Apply* button --> `res_5`
+2. Select `pearson_correlation`
+3. Press *Apply* --> *Add Operation Step - pearson_correlation* dialog opens. In the dialog:
+   * ds_x: `res_3` (*Aerosol*)
+   * ds_y: `res_5` (*Cloud* coregistered with *Aerosol*)
+   * var_x: `absorbing_aerosol_index`
+   * var_y: `cfc` (cloud fraction coverage)
+   * Press *Apply* button --> `res_6`
 
 In LAYERS panel:
 
-1. select color map ""
+1. Select color map. e.g. "bone"
+2. Select *Alpha blending*
+3. Adjust *Display range*
+4. 
 
-In OPERATIONS panel
+### Step 5 - Write Correlations
 
-1. Find "cor"
-2. Select "coregister"
-3. "res_3"
-3. "res_4"
-5. Apply --> res_5
+`write_netcdf`
 
+### Step 6 - Save Workspace
 
-1. Find "cor"
-2. Select "pearson_corellation"
-3. "res_3"
-3. "res_5"
-5. Apply --> res_6
+From main menu, select *File* / *Save Workspace*
