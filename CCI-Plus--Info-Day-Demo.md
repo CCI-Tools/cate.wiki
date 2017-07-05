@@ -1,4 +1,4 @@
-### Step 1 - Get Data
+## Step 1 - Get Data
 
 In **DATA SOURCES** panel:
 
@@ -21,7 +21,7 @@ Once more in **DATA SOURCES** panel:
    * Select to open it after download
    * Press *Download and Open Local* button --> `res_2`
 
-### Step 2 - Subsets
+## Step 2 - Subsets
 
 In **OPERATIONS** panel:
 
@@ -41,23 +41,45 @@ Once more in **OPERATIONS** panel:
    * region: `-20,20,30,70` (Europe + North Africa)
    * Press *Apply* button --> `res_4`
 
+## Step 3 - Time Series
+
+### Visualization through time
+
+Make two views first:
+
+1. In **VIEWS** panel, press *New World View* button --> new **World View (2)**.
+2. In **World View (2)**, click the *Split Vertical* icon on the top-right.
+
+There should now be two globes side-by-side.
+
+In **WORKSPACE* panel, make sure `res_4` is selected.
+
 In **LAYERS** panel:
 
 1. Select color map `blues`
 2. Move *Index into time* slider
 
-### Step 3 - Coregistration
+### Time series plots
 
-In **OPERATIONS** panel:
+In **PLACEMARKS** panel:
 
-1. Find `cor`
-2. Select `coregister`
-3. Press *Apply* --> *Add Operation Step - coregister* dialog opens. In the dialog:
-   * ds_master: `res_3` (*Aerosol*)
-   * ds_slave: `res_4` (*Cloud*)
+1. Press *Click a point...* button
+2. Click point in 3D globe, e.g. next to Rome
+
+Create plots:
+
+1. Click tab of **World View (1)** --> active view
+2. Select aerosol subset step
+3. In **VARIABLES** panel, click *Create time series...* button --> plot appears after **World View (1)**
+4. Click the *Split Horizontal* icon on the top-right of the view --> plot is shown below **World View (1)**.
+
+1. Click tab of **World View (2)** --> active view
+2. Select cloud subset step
+3. In **VARIABLES** panel, click *Create time series...* button --> plot appears after **World View (2)**
+4. Click the *Split Horizontal* icon on the top-right of the view --> plot is shown below **World View (2)**.
 
 
-### Step 3 - Coregistration
+## Step 4 - Coregistration
 
 In **OPERATIONS** panel:
 
@@ -68,7 +90,7 @@ In **OPERATIONS** panel:
    * ds_slave: `res_4` (*Cloud*)
    * Press *Apply* button --> `res_5`
 
-### Step 4 - Find Correlation
+## Step 5 - Find Correlation
 
 In **OPERATIONS** panel:
 
@@ -81,16 +103,15 @@ In **OPERATIONS** panel:
    * var_y: `cfc` (cloud fraction coverage)
    * Press *Apply* button --> `res_6`
 
+Note: This will take 30-60 secs, because the op is not yet optimised. It also still lacks a progress indicator.
+
 In LAYERS panel:
 
 1. Select color map. e.g. "bone"
 2. Select *Alpha blending*
 3. Adjust *Display range*
 
-### Step 5 - Write Correlations
+## Step 6 - Write Correlations
 
-`write_netcdf`
+Select operation `write_netcdf` for `res_6`.
 
-### Step 6 - Save Workspace
-
-From main menu, select *File* / *Save Workspace*
