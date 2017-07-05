@@ -44,6 +44,7 @@ Once more in **OPERATIONS** panel:
 In **LAYERS** panel:
 
 1. Select color map `blues`
+2. Move *Index into time* slider
 
 ### Step 3 - Coregistration
 
@@ -85,7 +86,6 @@ In LAYERS panel:
 1. Select color map. e.g. "bone"
 2. Select *Alpha blending*
 3. Adjust *Display range*
-4. 
 
 ### Step 5 - Write Correlations
 
