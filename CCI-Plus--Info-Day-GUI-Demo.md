@@ -1,3 +1,8 @@
+Requires
+
+* Installed Cate Core 0.9.0dev3
+* Installed Cate Desktop 0.9.0-dev.3
+
 ## Step 1 - Get Data
 
 In **DATA SOURCES** panel:
