@@ -9,3 +9,7 @@ Other tags may be added from the following list:
 * `spatial` for predominantly spatial operations
 * `temporal` for predominantly temporal operations
 * `filter` for operations that filter out things from an input to create an output
+
+I was recently asked which of the operations are relevant for *climate science*. Therefore, it may be good to have also the tag
+
+* `climate` for operations typically used in climate analyses   
