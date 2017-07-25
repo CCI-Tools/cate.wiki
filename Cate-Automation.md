@@ -29,3 +29,6 @@ Jobs on the build servers are triggers once a git push happens on the respective
     * Server : ftp.brockmann-consult.de
     * User : ccitbx
     * Directory : software/${OS}/
+  * Manually create release with artifacts and notes on Github:
+    * Internal releases [![GitHub release](https://img.shields.io/github/release/CCI-Tools/cate-core/all.svg)](https://github.com/CCI-Tools/cate-core/releases)
+    * Public releases [![GitHub release](https://img.shields.io/github/release/CCI-Tools/cate-core.svg)](https://github.com/CCI-Tools/cate-core/releases)
