@@ -1,4 +1,4 @@
-Every Cate built-in operation should have at least one tag, which must be the name of its module within the `cate.ops` package.
+Every Cate built-in operation should have at least one tag, which can be the name of its module within the `cate.ops` package.
 
 Other tags may be added from the following list:
 
