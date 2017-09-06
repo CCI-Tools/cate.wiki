@@ -1,4 +1,4 @@
-Every Cate built-in operation should have at least one tag, which can be the name of its module within the `cate.ops` package. For operations in io.py either `input` our `output` tag should be used instead of the module name.
+Every Cate built-in operation should have at least one tag, which can be the name of its module within the `cate.ops` package. For operations in `io.py` either `input` our `output` tag should be used instead of the module name.
 
 Other tags may be added from the following list:
 
