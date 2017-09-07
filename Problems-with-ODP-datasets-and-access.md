@@ -1,4 +1,6 @@
-This page lists issues with individual ODP datasets
+This page lists various issues with ODP datasets and data access.
+
+# Datasets
 
 ## ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci)
 Ambiguous temporal coverage.
@@ -15,3 +17,8 @@ See [#268](https://github.com/CCI-Tools/cate-core/issues/268)
 ## esacci.CLOUD.day.L3U.CLD_PRODUCTS.multi-sensor.Envisat.MERISAATSR_ENVISAT.1-0.r1
 Missing!
 See [#338](https://github.com/CCI-Tools/cate-core/issues/338)
+
+# Data Access
+
+## [SSL: CERTIFICATE_VERIFY_FAILED] when accessing ESA ODP via HTTPS
+See [#64](https://github.com/CCI-Tools/cate-core/issues/64)
