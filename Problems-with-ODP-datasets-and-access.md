@@ -18,6 +18,9 @@ See [#268](https://github.com/CCI-Tools/cate-core/issues/268)
 Missing!
 See [#338](https://github.com/CCI-Tools/cate-core/issues/338)
 
+## esacci.OC.*.L3S.*
+All on the CSW available oc-cci dataset are in sinusoidal format. Gridded data is only available on the FTP.
+
 # Data Access
 
 ## [SSL: CERTIFICATE_VERIFY_FAILED] when accessing ESA ODP via HTTPS
