@@ -18,7 +18,7 @@ See [#268](https://github.com/CCI-Tools/cate-core/issues/268)
 Missing!
 See [#338](https://github.com/CCI-Tools/cate-core/issues/338)
 
-## esacci.OC.*.L3S.*
+## esacci.OC...L3S...r2
 All on the CSW available oc-cci dataset are in sinusoidal format. Gridded data is only available on the FTP.
 
 # Data Access
