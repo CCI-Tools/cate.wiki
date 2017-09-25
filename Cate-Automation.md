@@ -1,13 +1,13 @@
 We currently have 4 repositories for Cate for which we have setup automatic builds on travis and appveyor.
 Jobs on the build servers are triggers once a git push happens on the respective repository.
 
-* [cate-core](https://github.com/CCI-Tools/cate-core) [![GitHub issues](https://img.shields.io/github/issues/CCI-Tools/cate-core.svg)](https://github.com/CCI-Tools/cate-core/issues) [![GitHub pull requests](https://img.shields.io/github/issues-pr/CCI-Tools/cate-core.svg)](https://github.com/CCI-Tools/cate-core/pulls)
+* [cate](https://github.com/CCI-Tools/cate) [![GitHub issues](https://img.shields.io/github/issues/CCI-Tools/cate.svg)](https://github.com/CCI-Tools/cate/issues) [![GitHub pull requests](https://img.shields.io/github/issues-pr/CCI-Tools/cate.svg)](https://github.com/CCI-Tools/cate/pulls)
   * build and execute tests, **_NO_** artifacts
-    * [![Build Status](https://travis-ci.org/CCI-Tools/cate-core.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-core)
-    * last: [![Build status](https://ci.appveyor.com/api/projects/status/leugvo8fq7nx6kym?svg=true)](https://ci.appveyor.com/project/ccitools/cate-core)  master branch: [![Build status](https://ci.appveyor.com/api/projects/status/leugvo8fq7nx6kym/branch/master?svg=true)](https://ci.appveyor.com/project/ccitools/cate-core/branch/master)
+    * [![Build Status](https://travis-ci.org/CCI-Tools/cate.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate)
+    * last: [![Build status](https://ci.appveyor.com/api/projects/status/leugvo8fq7nx6kym?svg=true)](https://ci.appveyor.com/project/ccitools/cate)  master branch: [![Build status](https://ci.appveyor.com/api/projects/status/leugvo8fq7nx6kym/branch/master?svg=true)](https://ci.appveyor.com/project/ccitools/cate/branch/master)
   * [Documentation on readthedocs](http://ect-core.readthedocs.io/en/latest/?badge=latest)
     * [![Documentation Status](https://readthedocs.org/projects/ect-core/badge/?version=latest)](https://readthedocs.org/projects/ect-core/builds/)
-  * test coverage [![codecov.io](https://codecov.io/github/CCI-Tools/cate-core/coverage.svg?branch=master)](https://codecov.io/github/CCI-Tools/cate-core?branch=master)
+  * test coverage [![codecov.io](https://codecov.io/github/CCI-Tools/cate/coverage.svg?branch=master)](https://codecov.io/github/CCI-Tools/cate?branch=master)
 * [cate-desktop](https://github.com/CCI-Tools/cate-desktop) [![GitHub pull requests](https://img.shields.io/github/issues-pr/CCI-Tools/cate-desktop.svg)](https://github.com/CCI-Tools/cate-desktop/pulls)
   * build and execute tests, **_NO_** artifacts
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-desktop.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-desktop)
@@ -30,5 +30,5 @@ Jobs on the build servers are triggers once a git push happens on the respective
     * User : ccitbx
     * Directory : software/${OS}/
   * Manually create release with artifacts and notes on Github:
-    * Internal releases [![GitHub release](https://img.shields.io/github/release/CCI-Tools/cate-core/all.svg)](https://github.com/CCI-Tools/cate-core/releases)
-    * Public releases [![GitHub release](https://img.shields.io/github/release/CCI-Tools/cate-core.svg)](https://github.com/CCI-Tools/cate-core/releases)
+    * Internal releases [![GitHub release](https://img.shields.io/github/release/CCI-Tools/cate/all.svg)](https://github.com/CCI-Tools/cate/releases)
+    * Public releases [![GitHub release](https://img.shields.io/github/release/CCI-Tools/cate.svg)](https://github.com/CCI-Tools/cate/releases)
