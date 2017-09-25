@@ -8,7 +8,7 @@ Jobs on the build servers are triggers once a git push happens on the respective
   * [Documentation on readthedocs](http://ect-core.readthedocs.io/en/latest/?badge=latest)
     * [![Documentation Status](https://readthedocs.org/projects/ect-core/badge/?version=latest)](https://readthedocs.org/projects/ect-core/builds/)
   * test coverage [![codecov.io](https://codecov.io/github/CCI-Tools/cate-core/coverage.svg?branch=master)](https://codecov.io/github/CCI-Tools/cate-core?branch=master)
-* [cate-desktop](https://github.com/CCI-Tools/cate-desktop) [![GitHub issues](https://img.shields.io/github/issues/CCI-Tools/cate-desktop.svg)](https://github.com/CCI-Tools/cate-desktop/issues) [![GitHub pull requests](https://img.shields.io/github/issues-pr/CCI-Tools/cate-desktop.svg)](https://github.com/CCI-Tools/cate-desktop/pulls)
+* [cate-desktop](https://github.com/CCI-Tools/cate-desktop) [![GitHub pull requests](https://img.shields.io/github/issues-pr/CCI-Tools/cate-desktop.svg)](https://github.com/CCI-Tools/cate-desktop/pulls)
   * build and execute tests, **_NO_** artifacts
     * [![Build Status](https://travis-ci.org/CCI-Tools/cate-desktop.svg?branch=master)](https://travis-ci.org/CCI-Tools/cate-desktop)
     * last: [![Build status](https://ci.appveyor.com/api/projects/status/5fxybbffvfjkdtbk?svg=true)](https://ci.appveyor.com/project/ccitools/cate-desktop) master branch: [![Build status](https://ci.appveyor.com/api/projects/status/5fxybbffvfjkdtbk/branch/master?svg=true)](https://ci.appveyor.com/project/ccitools/cate-desktop/branch/master)
