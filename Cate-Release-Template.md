@@ -4,9 +4,14 @@ Create an issue named "Release {version}" and use this template:
 
 - [ ] Make sure [cate/CHANGES.md](https://github.com/CCI-Tools/cate/blob/master/cate/CHANGES.md) is complete
 - [ ] Make sure [cate-desktop/CHANGES.md](https://github.com/CCI-Tools/cate/blob/master/cate-desktop/CHANGES.md) is complete
-- [ ] Fix version number in [cate/version.py](https://github.com/CCI-Tools/cate/blob/master/cate/version.py) 
+- [ ] Ensure version number in [cate/version.py](https://github.com/CCI-Tools/cate/blob/master/cate/version.py) is ok and [PEP440](https://www.python.org/dev/peps/pep-0440/)-compatible. Commit and push. 
+- [ ] Ensure version number in [cate-desktop/package.json](https://github.com/CCI-Tools/cate-desktop/blob/master/package.json) and [cate-desktop/app/package.json](https://github.com/CCI-Tools/cate-desktop/blob/master/app/package.json) are ok and [SemVer](http://semver.org/)-compatible. 
+- [ ] Ensure `APP_CLI_VERSION_RANGE` in [cate-desktop/src/main/appenv.ts](https://github.com/CCI-Tools/cate-desktop/blob/master/src/main/appenv.ts) is ok and [node-semver](https://github.com/npm/node-semver)-compatible. Commit and push. 
+- [ ] Smoke-test Cate CLI and Cate Desktop build from local sources.
+- [ ] Ensure builds on Travis and AppVeyor are green. See [Cate Automation].
 - [ ] Adapt version number refs in [cate-conda](https://github.com/CCI-Tools/cate-conda), commit + push. As commit message use "{version}, b{build-no}". This will deploy `cate-cli` to Anaconda Cloud, channel `ccitools`. 
 - [ ] Once `cate-cli` is available in Anaconda channel, adapt version number refs in [cate-conda](https://github.com/CCI-Tools/cate-conda), commit + push. As commit message use "{version}, b{build-no}". This will copy installers to `ftp.brockmann-consult.de`, user `ccitbx`. 
+- [ ] Download installers and smoke-test on Windows, Mac OS X and Linux.
 - [ ] Draft a new release on [cate/releases](https://github.com/CCI-Tools/cate/releases). Reuse name, tag, and text of previous release as template. Tag name must be "v{version}".
 - [ ] Upload installers to draft release.
 - [ ] Release.
