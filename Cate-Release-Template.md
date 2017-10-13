@@ -10,7 +10,7 @@ Create an issue named "Release {version}" and use this template:
 - [ ] Smoke-test Cate CLI and Cate Desktop build from local sources.
 - [ ] Ensure builds on Travis and AppVeyor are green. See [Cate Automation].
 - [ ] Adapt version number refs in [cate-conda](https://github.com/CCI-Tools/cate-conda), commit + push. As commit message use "{version}, b{build-no}". This will deploy `cate-cli` to Anaconda Cloud, channel `ccitools`. 
-- [ ] Once `cate-cli` is available in Anaconda channel, adapt version number refs in [cate-conda](https://github.com/CCI-Tools/cate-conda), commit + push. As commit message use "{version}, b{build-no}". This will copy installers to `ftp.brockmann-consult.de`, user `ccitbx`. 
+- [ ] Once `cate-cli` is available in Anaconda channel, adapt version number refs in [cate-installer](https://github.com/CCI-Tools/cate-installer), commit + push. As commit message use "{version}, b{build-no}". This will copy installers to `ftp.brockmann-consult.de`, user `ccitbx`. 
 - [ ] Download installers and smoke-test on Windows, Mac OS X and Linux.
 - [ ] Draft a new release on [cate/releases](https://github.com/CCI-Tools/cate/releases). Reuse name, tag, and text of previous release as template. Tag name must be "v{version}".
 - [ ] Upload installers to draft release.
