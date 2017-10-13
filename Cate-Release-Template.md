@@ -16,7 +16,10 @@ Create an issue named "Release {version}" and use this template:
 - [ ] Upload installers to draft release.
 - [ ] Release.
 - [ ] Adapt docs to current version number in web page [cci-tools.github.io](http://cci-tools.github.io)
-- [ ] Adapt [cate/doc](https://github.com/CCI-Tools/cate/blob/master/doc) to current version number with special care on [user_manual/um_setup.rst](https://github.com/CCI-Tools/cate/blob/master/doc/source/user_manual/um_setup.rst). 
+- [ ] Adapt [cate/doc](https://github.com/CCI-Tools/cate/blob/master/doc) to current version number with special care on [user_manual/um_setup.rst](https://github.com/CCI-Tools/cate/blob/master/doc/source/user_manual/um_setup.rst).
+- [ ] Ensure that all operations listed in [cate/ops/__init__.py](https://github.com/CCI-Tools/cate/blob/master/cate/ops/__init__.py) are reference in [doc/source/api_reference.rst)
+](https://github.com/CCI-Tools/cate/blob/master/doc/source/api_reference.rst)
+- [ ] Check that the docs are build without errors in the [build logs for RTD](https://readthedocs.org/projects/ect-core/builds/)
 
 ---
 
