@@ -5,4 +5,6 @@
 - [ ] Once `cate-cli` is available in Anaconda channel, adapt version number refs in [cate-conda](https://github.com/CCI-Tools/cate-conda), commit + push. As commit message use "{version}, b{build-no}". This will copy installers to `ftp.brockmann-consult.de`, user `ccitbx`. 
 - [ ] Adapt docs to current version number in [user_manual/um_setup.rst](https://github.com/CCI-Tools/cate/blob/master/doc/source/user_manual/um_setup.rst)
 - [ ] Adapt docs to current version number in web page [cci-tools.github.io](http://cci-tools.github.io)
-- [ ] Release on GitHub, copy text from pervious release and adapt, if required.
+- [ ] Draft a new release on GitHub, create new draft. Use last release name, tag, text as template.
+- [ ] Upload installers to draft release
+- [ ] Release
