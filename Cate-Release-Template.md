@@ -16,13 +16,13 @@ Create an issue named "Release {version}" and use this template:
 - [ ] Upload installers to draft release.
 - [ ] Release.
 - [ ] Adapt docs to current version number in web page [cci-tools.github.io](http://cci-tools.github.io)
-- [ ] Update Cate docs in [cate/doc](https://github.com/CCI-Tools/cate/blob/master/doc) to match this release<sup>[1](#myfootnote1)</sup> with special care on [user_manual/um_setup.rst](https://github.com/CCI-Tools/cate/blob/master/doc/source/user_manual/um_setup.rst).
+- [ ] Update Cate docs in [cate/doc](https://github.com/CCI-Tools/cate/blob/master/doc) to match this release with special care on [user_manual/um_setup.rst](https://github.com/CCI-Tools/cate/blob/master/doc/source/user_manual/um_setup.rst).
 - [ ] Ensure that all operations listed in [cate/ops/\_\_init\_\_.py](https://github.com/CCI-Tools/cate/blob/master/cate/ops/__init__.py) are referenced in [doc/source/api_reference.rst](https://github.com/CCI-Tools/cate/blob/master/doc/source/api_reference.rst)
 - [ ] Check in the [build logs for RTD](https://readthedocs.org/projects/ect-core/builds/) that the doc builds are ok, see also [Cate Automation](https://github.com/CCI-Tools/cate/wiki/Cate-Automation).
 
 ---
 
 
-<a name="myfootnote1">1</a>: Note that it is ok to change [cate/doc](https://github.com/CCI-Tools/cate/blob/master/doc) after the release as it should refer to the latest, recent cate release. Any `cate/doc` updates that refer to not-yet-released changes should be made on an extra doc branch.
+Note that it is ok to change [cate/doc](https://github.com/CCI-Tools/cate/blob/master/doc) after the release as it should refer to the latest, recent cate release. Any `cate/doc` updates that refer to not-yet-released changes should be made on an extra doc branch.
 
 
