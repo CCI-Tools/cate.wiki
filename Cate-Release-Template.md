@@ -2,8 +2,7 @@
 - [ ] Make sure [cate-desktop/CHANGES.md](https://github.com/CCI-Tools/cate/blob/master/cate-desktop/CHANGES.md) is complete
 - [ ] Fix version number in [cate/version.py](https://github.com/CCI-Tools/cate/blob/master/cate/version.py) 
 - [ ] Adapt version number refs in [cate-conda](https://github.com/CCI-Tools/cate-conda), commit + push. As commit message use "{version}, b{build-no}". This will deploy `cate-cli` to Anaconda Cloud, channel `ccitools`. 
-- [ ] Adapt version number refs in [cate-conda](https://github.com/CCI-Tools/cate-installer), commit + push. As commit message use "{version}, b{build-no}". This will deploy `cate-cli` to Anaconda Cloud, channel `ccitools`. 
-- [ ] Once `cate-cli` is available in Anaconda channel, adapt version number refs in [cate-conda](https://github.com/CCI-Tools/cate-conda), commit + push. This will copy installers to `ftp.brockmann-consult.de`, user `ccitbx`. 
+- [ ] Once `cate-cli` is available in Anaconda channel, adapt version number refs in [cate-conda](https://github.com/CCI-Tools/cate-conda), commit + push. As commit message use "{version}, b{build-no}". This will copy installers to `ftp.brockmann-consult.de`, user `ccitbx`. 
 - [ ] Adapt docs to current version number in [user_manual/um_setup.rst](https://github.com/CCI-Tools/cate/blob/master/doc/source/user_manual/um_setup.rst)
 - [ ] Adapt docs to current version number in web page [cci-tools.github.io](http://cci-tools.github.io)
 - [ ] Release on GitHub, copy text from pervious release and adapt, if required.
