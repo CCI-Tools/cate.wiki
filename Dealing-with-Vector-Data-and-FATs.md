@@ -1,3 +1,5 @@
+See also [More-Glaciers-CCI-Use-Cases](https://github.com/CCI-Tools/cate/wiki/More-Glaciers-CCI-Use-Cases).
+
 # Problem Description
 
 We need to ingest ESRI Shapefiles into Cate Desktop so that geometries can be displayed and user can interact with them on the 3D globe.
@@ -10,21 +12,25 @@ The following facts have a major impact on the streaming and display performance
 * geometry data must be transformed from its source CRS to some target CRS used in the display. For example, source coordinates may be in UTM, but GeoJSON only supports EPSG-4326, and the display may be set to Polar Stereographic.
 * geometry data should be loaded only for the visible portion of the Earth and only for an adequate level of detail, i.e. hide all details that are not perceivable at the display's current zoom level.
 
-# Current solution
+# Current solution (on branch [477-nf-support_glaciers_cci](https://github.com/CCI-Tools/cate/tree/477-nf-support_glaciers_cci))
 
 ## Python back-end:
-
-We've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJSON from resources of type `fiona.Collection` at a given simplification level (`/res/geojson/<resource_name>/<zoom>`):
-
-* Simplification is performed on source CRS coordinates using an own implementation of the [Visvalingam’s algorithm](https://bost.ocks.org/mike/simplify/) powered by `numba` JIT compilation. But it still uses the pure Python `heapq` implementation of a min-heap, which makes it slow. We remove *P* percent of the polygon points where *P* = `100 * (2**-zoom)`
-* Transformation from the CRS used by the `fiona.Collection` object to EPSG-4326 as required by GeoJSON is done by `proj4` package.
-* Streaming is done by a Tornado request handler implemented as an asynchronous "co-routine" (we still have issues here with concurrent invocations!). 
-
-**Important note:** we'll use [Fiona](http://toblerity.org/fiona/) instead of [GeoPandas](http://geopandas.org/) because reading Shapefiles by means of a `fiona.Collection` is way faster (several 10x) than using a `pd.GeoDataFrame`. This means, Cate users must read Shapefiles using the `read_geo_data_collection()` operation rather than `read_geo_data_frame()`.
 
 In the Python back-end geo-data resource is either represented 
 * by the `gpd.GeoDataFrame`, the variable is represented by a `gpd.GeoSeries` or 
 * by the `fiona.Collection`, the variable is represented by a property within each collection record, which are [GeoJSON Feature](https://tools.ietf.org/html/rfc7946#section-3.2) objects.
+
+We currently provide the `read_geo_data_collection` operation which returns a `fiona.Collection` given a file path to a [supported vector data format](http://www.gdal.org/ogr_formats.html) such as GeoJSON (*.geojson) or Shapefile (*.shp) or zipped Shapefile directory. 
+
+**Important note:** we prefer using [Fiona](http://toblerity.org/fiona/) over [GeoPandas](http://geopandas.org/) because reading Shapefiles by means of a `fiona.Collection` is way faster (several 10x) than using a `pd.GeoDataFrame`. This means, Cate users should read Shapefiles using the `read_geo_data_collection()` operation rather than `read_geo_data_frame()` for maximum display performance.
+
+In addition, we've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJSON from resources of type `fiona.Collection` at a given level of detail (`/res/geojson/<resource_name>?level=<level>&...`):
+
+* Simplification is performed on source CRS coordinates using an own implementation of the [Visvalingam’s algorithm](https://bost.ocks.org/mike/simplify/) powered by `numba` JIT compilation. But it still uses the pure Python `heapq` implementation of a min-heap, which makes it slow. We remove a ratio of *p* polygon points where *p* = `2 ** -(num_levels - (level + 1))` and where `max_level=8` (hard-coded constant). If `level=0` we turn any geometry into a single point computed by the averages of longitudes and latitudes, respectively;
+* Transformation from the CRS used by the `fiona.Collection` object to EPSG-4326 as required by GeoJSON is done by `proj4` package;
+* Streaming is done by a Tornado request handler implemented as an asynchronous "co-routine" (we still have issues here with concurrent invocations!).
+
+An urgent problem is how we decide when to convert to points and when is it ok to stay with original geometries. Ideally, we would cluster the geometries, symbolize on low levels of detail until we reach the highest level of detail where we display the full geometries. An additional option would be to offer an extra clickable symbol (button) at highest highest level of detail that allows expanding into original geometry and collapsing into a symbol by clicking it.
 
 ## JavaScript front-end:
 
@@ -50,6 +56,25 @@ There is still **a lot of work to be done** to let users efficiently work with v
    * How a selected geometry shall appear
 * We must allow users to interact with geometry, e.g. select a point or polygon, and then to use a selected geometry as an input for operations that accept geometry objects (`subset_spatial`, `tseries_point`, etc).  
 
+# Remaining open issues
+
+* How to best implement a filter, e.g. `filter_geo_data_collection`, that will return a new Fiona collection. Fiona does not seem to support creating new in-memory collections.
+* Each collection must have its own layer and style. How to style the geometries for the display? 
+* Features of a collection must be selectable, so that we can use their geometry as input to other operations --> Features may be harmonized with our current implementation of *Placemarks* and the current *Countries* layer.
+
+The GeoJSON DataSource is currently downloaded for a selected variable:
+
+    export function getGeoJSONUrl(baseUrl: string, baseDir: string, layer: VariableVectorLayerState): string {
+        return baseUrl + `ws/res/geojson/${encodeURIComponent(baseDir)}/${encodeURIComponent(layer.resName)}?`
+            + `level=8`
+            + `&var=${encodeURIComponent(layer.varName)}`
+            + `&index=${encodeURIComponent((layer.varIndex || []).join())}`
+            + `&cmap=${encodeURIComponent(layer.colorMapName)}`
+            + `&min=${encodeURIComponent(layer.displayMin + '')}`
+            + `&max=${encodeURIComponent(layer.displayMax + '')}`;
+    }
+
+This means, if we change the selected variable, Cate Desktop will request a new GeoJSON DataSource! This is very inefficient and we should get rid of the variable-dependency. Color coding w.r.t. a selected variable shall be done in Cate Desktop. We also need to share a DataSource across multiple instances of the Cesium 3D globe, otherwise a 2nd globe will create download and keep in-memory a 2nd DataSource.
 
 # References and Resources
 
