@@ -1,5 +1,7 @@
 From Frank (Mail from 20.12.2017):
 
+See also [Vector-Data-and-FATs](https://github.com/CCI-Tools/cate/wiki/Vector-Data-and-FATs).
+
 ## Operations
 
 On a very basic level Cate needs to know where a glacier is (point coordinates in lon/lat) and then be able to extract for this point time-series of other ECVs (e.g. cloud cover). This is likely very easy to implement and would be super cool. 
