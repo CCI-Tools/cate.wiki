@@ -12,7 +12,9 @@ The following facts have a major impact on the streaming and display performance
 * geometry data must be transformed from its source CRS to some target CRS used in the display. For example, source coordinates may be in UTM, but GeoJSON only supports EPSG-4326, and the display may be set to Polar Stereographic.
 * geometry data should be loaded only for the visible portion of the Earth and only for an adequate level of detail, i.e. hide all details that are not perceivable at the display's current zoom level.
 
-# Current solution (on branch [477-nf-support_glaciers_cci](https://github.com/CCI-Tools/cate/tree/477-nf-support_glaciers_cci))
+# Current solution
+
+Note: This is implemented only in branch [477-nf-support_glaciers_cci](https://github.com/CCI-Tools/cate/tree/477-nf-support_glaciers_cci) in `cate` and `cate-desktop`.
 
 ## Python back-end:
 
