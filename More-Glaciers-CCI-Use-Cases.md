@@ -12,7 +12,7 @@ So basic operations are distance operations (on a sphere), database queries that
 
 ## Visualisation
 
-As mentioned before, there is maybe no need to draw the complete outline in Cate but just represent a glacier by a symbol at its coordinates. Showing also outlines can maybe be implemented at a certain level of magnification, e.g. when the width of the area shown is <100 km or larger than a certain zoom factor. We then need the possibility to overlay other ECV datasets to navigate through spatial patterns and then time series plots (x,y) with lines and maybe bar charts. 
+As mentioned before, there is maybe no need to draw the complete outline in Cate but just represent a glacier by a symbol at its coordinates. Showing also outlines can maybe be implemented at a certain level of magnification, e.g. when the width of the area shown is <100 km or larger than a certain zoom factor (see also http://www.wgms.ch/fogbrowser/, where point clustering is used). We then need the possibility to overlay other ECV datasets to navigate through spatial patterns and then time series plots (x,y) with lines and maybe bar charts. 
 
 The shape files of the glacier outlines are available from http://www.glims.org/RGI/rgi60_dl.html (maybe just download Central Europe) the latest FoG dataset from WGMS (http://wgms.ch/data_databaseversions/) is available here: http://dx.doi.org/10.5904/wgms-fog-2017-10. All datasets should finally be also available in the CCI ODP (but are not yet). As they are not very large (MB), it might be helpful for all operations to download them directly into the 'datasets folder' of the respective Cate user.
 
