@@ -14,6 +14,8 @@ The following facts have a major impact on the streaming and display performance
 * geometry data must be transformed from its source CRS to some target CRS used in the display. For example, source coordinates may be in UTM, but GeoJSON only supports EPSG-4326, and the display may be set to Polar Stereographic.
 * geometry data should be loaded only for the visible portion of the Earth and only for an adequate level of detail, i.e. hide all details that are not perceivable at the display's current zoom level.
 
+
+
 # Current solution
 
 Note: This is implemented only in branch [477-nf-support_glaciers_cci](https://github.com/CCI-Tools/cate/tree/477-nf-support_glaciers_cci) in `cate` and `cate-desktop`.
@@ -79,6 +81,19 @@ There is still **a lot of work to be done** to let users efficiently work with v
 * We must allow users to interact with geometry, e.g. select a point or polygon, and then to use a selected geometry as an input for operations that accept geometry objects (`subset_spatial`, `tseries_point`, etc). 
 
 For a complete list refer to issue [#477](https://github.com/CCI-Tools/cate/issues/477). 
+
+# Performance Results
+
+Data: `glaciers_cci_gi_rgi05_TM-ETM_1994-2009_v150505/cci_gi_greenland_2000.shp` (20280 polygons + FAT)
+
+Here are some performance numbers for Python WebAPI (`cate/webapi/rest.py`) for full polygons:
+* ~7s for reading from Shapefile with *Fiona* including coordinate transformation froma AEA to WGS84
+* ~20s for additional conversion of features to GeoJSON text
+* ~25s for additional actual writing to WebAPI output stream when transferring to Cate Desktop
+* ~45s for additional adding of features as polygon entities to Cesium 3D globe. Actual drawing in Cesium takes much longer (1-2 minutes)
+
+If we simplify to center points, the 45s drop down to 6s! Actual drawing in Cesium is done within a few seconds.
+
 
 # Remaining open issues
 
