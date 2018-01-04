@@ -76,7 +76,9 @@ There is still **a lot of work to be done** to let users efficiently work with v
    * For line data set the default stroke
    * For point data set the default symbol
    * How a selected geometry shall appear
-* We must allow users to interact with geometry, e.g. select a point or polygon, and then to use a selected geometry as an input for operations that accept geometry objects (`subset_spatial`, `tseries_point`, etc).  
+* We must allow users to interact with geometry, e.g. select a point or polygon, and then to use a selected geometry as an input for operations that accept geometry objects (`subset_spatial`, `tseries_point`, etc). 
+
+For a complete list refer to issue [#477](https://github.com/CCI-Tools/cate/issues/477). 
 
 # Remaining open issues
 
