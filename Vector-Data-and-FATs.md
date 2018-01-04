@@ -4,7 +4,9 @@ See also [More-Glaciers-CCI-Use-Cases](https://github.com/CCI-Tools/cate/wiki/Mo
 
 We need to ingest ESRI Shapefiles into Cate Desktop so that geometries can be displayed and user can interact with them on the 3D globe.
 
-While the Cate WebAPI can easily read and process shape files through *geopandas* and/or *fiona*, the challenge is to efficiently stream also very large Shapefiles into the display components of Cate Desktop. Note that e.g. the Glaciers CCI products contain ~80 MB of binary geometry coordinates.
+While the Cate WebAPI can easily read and process shape files through *GeoPandas* and/or *Fiona*, the challenge is to efficiently stream also very large Shapefiles into the display components of Cate Desktop. Note that e.g. the Glaciers CCI products contain ~80 MB of binary geometry coordinates.
+
+Note that *GeoPandas* internally uses *Fiona*, which again uses GDAL for reading/writing from/to geo-data files. The [supported vector data formats](http://www.gdal.org/ogr_formats.html) for both are therefore the ones supported by GDAL, e.g. GeoJSON (*.geojson), Shapefile (*.shp), or zipped Shapefile directory (*.zip). 
 
 The following facts have a major impact on the streaming and display performance and need to be addressed either in the back-end or front-end:
 
@@ -19,14 +21,32 @@ Note: This is implemented only in branch [477-nf-support_glaciers_cci](https://g
 ## Python back-end:
 
 In the Python back-end geo-data resource is either represented 
-* by the `gpd.GeoDataFrame`, the variable is represented by a `gpd.GeoSeries` or 
-* by the `fiona.Collection`, the variable is represented by a property within each collection record, which are [GeoJSON Feature](https://tools.ietf.org/html/rfc7946#section-3.2) objects.
+* by the `geopandas.GeoDataFrame` returned by the `read_geo_data_frame` operation, where the variable are the columns of the FAT represented by a `gpd.GeoSeries` or 
+* by the `fiona.Collection` returned by the `read_geo_data_collection` operation, where each variable is represented by a property within each collection record, which are [GeoJSON Feature](https://tools.ietf.org/html/rfc7946#section-3.2) objects.
 
-We currently provide the `read_geo_data_collection` operation which returns a `fiona.Collection` given a file path to a [supported vector data format](http://www.gdal.org/ogr_formats.html) such as GeoJSON (*.geojson) or Shapefile (*.shp) or zipped Shapefile directory. 
+### Data Model for Geo-Data / FATs
 
-**Important note:** we prefer using [Fiona](http://toblerity.org/fiona/) over [GeoPandas](http://geopandas.org/) because reading Shapefiles by means of a `fiona.Collection` is way faster (several 10x) than using a `pd.GeoDataFrame`. This means, Cate users should read Shapefiles using the `read_geo_data_collection()` operation rather than `read_geo_data_frame()` for maximum display performance.
+There are many pros and cons for representing a geo-data or FAT resource as either a `geopandas.GeoDataFrame` or a `fiona.Collection`.
 
-In addition, we've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJSON from resources of type `fiona.Collection` at a given level of detail (`/res/geojson/<resource_name>?level=<level>&...`):
+Pros and cons of using a `gpd.GeoDataFrame` as geo-data or FAT data model:
+
+1. (+) provides many ready-to-use functions, all the ones from Pandas so operations `fat_min`, `fat_max`, `fat_query` can be easily implemented in Cate. [GeoPandas geometry objects](http://geopandas.org/data_structures.html#geoseries) are actually [Shapely geometric objects](https://toblerity.org/shapely/manual.html#geometric-objects) which provide [numerous geometric functions](http://geopandas.org/geometric_manipulations.html) that can be used to implement Cate operations.
+2. (+) objects don't change state while reading records.
+3. (+) objects are compatible with a `pandas.DataFrame` thus can share operations with it. (`pandas.DataFrame` can be read from CSV/Excel files and are useful for e.g. in-situ data.)
+4. (-) objects hold all FAT data in-memory which makes it hard to deal with large geo-data resources.
+5. (-) objects must be converted to GeoJSON to be used as WebAPI response and for display in Cate Desktop. This is slow, because Fiona already converted any geo-data file to GeoJSON, then GeoPandas converted it into Pandas DataFrames plus Shapely geometry objects, which must be then transformed back to GeoJSON. (This is not only slow, but also stupid.)
+
+Pros and cons of using a `fiona.Collection` as geo-data or FAT data model:
+
+1. (-) *Fiona* uses a plain Python, GeoJSON representation for geo-data and FATs. Therefore also [Fiona geometry objects](http://geopandas.org/data_structures.html#geoseries) are GeoJSON geometry objects with no functionality. There are no ready-to-use functions, thus geometric operations and operations such as `fat_min`, `fat_max`, `fat_query` must be implemented in Cate 
+   * from-scratch (fast)
+   * by internally converting to `geopandas.GeoDataFrame` (slow)
+2. (-) objects change state while reading records, see [here](https://toblerity.org/fiona/manual.html#reading-vector-data) 
+3. (-) objects are not compatible with a `pandas.DataFrame` thus cannot share operations with it. (`pandas.DataFrame` can be read from CSV/Excel files and are useful for e.g. in-situ data.)
+4. (+) objects don't hold all FAT data in-memory, instead records are created while read which allows for fast streaming of large geo-data resources.
+5. (+) objects can be directly used as GeoJSON WebAPI response and for display in Cate Desktop. This is way faster (several 10x) than using a `geopandas.GeoDataFrame`.
+
+Regarding point 5, we've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJSON from resources of type `fiona.Collection` at a given level of detail (`/res/geojson/<resource_name>?level=<level>&...`):
 
 * Simplification is performed on source CRS coordinates using an own implementation of the [Visvalingam’s algorithm](https://bost.ocks.org/mike/simplify/) powered by `numba` JIT compilation. But it still uses the pure Python `heapq` implementation of a min-heap, which makes it slow. We remove a ratio of *p* polygon points where *p* = `2 ** -(num_levels - (level + 1))` and where `max_level=8` (hard-coded constant). If `level=0` we turn any geometry into a single point computed by the averages of longitudes and latitudes, respectively;
 * Transformation from the CRS used by the `fiona.Collection` object to EPSG-4326 as required by GeoJSON is done by `proj4` package;
