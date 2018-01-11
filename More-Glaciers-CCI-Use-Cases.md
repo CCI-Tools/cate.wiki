@@ -1,6 +1,6 @@
 From Frank (Mail from 20.12.2017):
 
-See also [Vector-Data-and-FATs](https://github.com/CCI-Tools/cate/wiki/Vector-Data-and-FATs).
+See also [Vector-Data-and-FATs](https://github.com/CCI-Tools/cate/wiki/Vector-Data-and-FATs) and [#477](https://github.com/CCI-Tools/cate/issues/477).
 
 ## Operations
 
