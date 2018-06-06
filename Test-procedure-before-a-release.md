@@ -13,4 +13,13 @@ The purpose of this document is to standardize the testing procedure after each 
 ## Test 06.06.2018
 ### MacOS
 * fresh install cate-2.0.0-dev.12
-* install cate-2.0.0-dev.10 and then update to cate-2.0.0-dev.12
+  * installation finished successfully, Cate Desktop started normally
+
+### Ubuntu 16.04 LTS
+* fresh install cate-2.0.0-dev.12
+  * installation finished successfully, Cate Desktop started normally
+  * [question] when saving workspace with specified directories, is it normal that nothing is stored in this directory? The tool is still able to restore the previous state, though.
+
+### Windows 10 Home
+* fresh install cate-2.0.0-dev.12
+  * installation finished successfully, Cate Desktop started normally
