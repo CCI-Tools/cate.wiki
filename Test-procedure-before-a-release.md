@@ -27,3 +27,4 @@ The purpose of this document is to standardize the testing procedure after each 
 * fresh install cate-2.0.0-dev.12
   * installation finished successfully, Cate Desktop started normally
   * error when downloading Aerosol data (as reported [here](https://github.com/CCI-Tools/cate/issues/664))
+* fresh install cate-1.0.0 + Cate Desktop 1.0.0, and then upgrade to cate-2.0.0-dev.12
