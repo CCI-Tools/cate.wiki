@@ -17,6 +17,7 @@ The purpose of this document is to standardize the testing procedure after each 
 * fresh install **cate-2.0.0-dev.12** (with Automatic setup)
   * installation finished successfully, Cate Desktop started normally
 * fresh install **cate-1.0.0** + **Cate Desktop 1.0.0**, and then upgrade to **cate-2.0.0-dev.12** (with Automatic setup)
+  * installation finished successfully, Cate Desktop started normally
 
 ### Ubuntu 16.04 LTS
 * fresh install **cate-2.0.0-dev.12** (with Automatic setup)
@@ -24,9 +25,11 @@ The purpose of this document is to standardize the testing procedure after each 
   * [question] when saving workspace with specified directories, is it normal that nothing is stored in this directory? The tool is still able to restore the previous state, though.
   * error when downloading Aerosol data (as reported [here](https://github.com/CCI-Tools/cate/issues/664))
 * fresh install **cate-1.0.0** + **Cate Desktop 1.0.0**, and then upgrade to **cate-2.0.0-dev.12** (with Automatic setup)
+  * installation finished successfully, Cate Desktop started normally
 
 ### Windows 10 Home
 * fresh install **cate-2.0.0-dev.12** (with Automatic setup)
   * installation finished successfully, Cate Desktop started normally
   * error when downloading Aerosol data (as reported [here](https://github.com/CCI-Tools/cate/issues/664))
 * fresh install **cate-1.0.0** + **Cate Desktop 1.0.0**, and then upgrade to **cate-2.0.0-dev.12** (with Automatic setup)
+  * installation finished successfully, Cate Desktop started normally
